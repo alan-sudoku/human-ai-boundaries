@@ -1,6 +1,6 @@
 # Human–AI Boundaries
 
-> **Status: Working Draft (`draft/v0-extraction`)** — Active pre-release workspace. Structure, claims, and formal definitions are under iterative development.
+> **Status: `v0.1.0`** — Initial standalone specification release. Core modules, operational criteria, and falsifiability hinges are frozen for `v0.1.0`; open empirical questions (`appendices/open_questions.md`) and active counter-model `@ATK-FTS` remain open for investigation.
 
 A modular, Git-native specification of operational human–AI boundaries structured as a [proseDAG](https://github.com/prosedag/prosedag) dependency graph.
 
