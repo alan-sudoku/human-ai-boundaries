@@ -562,5 +562,325 @@ class TestBuildPaper(unittest.TestCase):
             self.assertIn("No Markdown files exported", proc.stderr)
 
 
+class TestBuildViewer(unittest.TestCase):
+    def _extract_embedded_json(self, html: str) -> dict:
+        marker = '<script id="graph-data" type="application/json">'
+        start = html.index(marker) + len(marker)
+        end = html.index("</script>", start)
+        return json.loads(html[start:end])
+
+    def test_live_build_from_outside_repo_root(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out_path = pathlib.Path(tmpdir) / "nested" / "graph.html"
+            proc = subprocess.run(
+                [sys.executable, str(TOOLS_DIR / "build_viewer.py"), "--out", str(out_path)],
+                cwd=tmpdir,
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            self.assertIn("92 nodes, 105 edges", proc.stdout)
+            self.assertTrue(out_path.exists())
+
+            html = out_path.read_text(encoding="utf-8")
+            self.assertNotIn("<script src=", html)
+            self.assertNotIn("<link href=http", html)
+            self.assertNotIn('<link href="http', html)
+            self.assertNotIn("fetch(", html)
+
+            payload = self._extract_embedded_json(html)
+            self.assertEqual(payload["summary"]["total_nodes"], 92)
+            self.assertEqual(payload["summary"]["total_edges"], 105)
+            self.assertEqual(len(payload["nodes"]), 92)
+            self.assertEqual(len(payload["edges"]), 105)
+
+            by_alias = {n["alias"]: n for n in payload["nodes"]}
+            self.assertIn("@ATK-FTS", by_alias)
+            self.assertIn("@ATK-ALN", by_alias)
+            self.assertTrue(by_alias["@ATK-FTS"]["active_threat"])
+            self.assertEqual(by_alias["@ATK-FTS"]["attack_status"], "ACTIVE THREAT")
+            self.assertFalse(by_alias["@ATK-ALN"]["active_threat"])
+            self.assertEqual(by_alias["@ATK-ALN"]["attack_status"], "NEUTRALIZED")
+
+            # Issue #24 epistemic states embedded on gates
+            self.assertEqual(by_alias["@HAB-4.G"]["epistemic_state"], "CONTESTED")
+            self.assertEqual(by_alias["@HAB-1.G"]["epistemic_state"], "PROVISIONAL")
+            self.assertEqual(by_alias["@HAB-5.G"]["epistemic_state"], "UNCONTESTED")
+            self.assertEqual(by_alias["@ALN-G"]["epistemic_state"], "DEFEATED")
+            self.assertIn("@HAB-4.G", payload["alias_to_id"])
+
+            # Relative module normalization (no absolute local paths; core/attacks separated)
+            self.assertEqual(len(payload["summary"]["core_modules"]), 6)
+            self.assertEqual(len(payload["summary"]["attack_modules"]), 4)
+            self.assertEqual(payload["summary"]["other_modules"], [])
+            self.assertEqual(payload["summary"]["unscoped_open_oqs"], ["@OQ-3.2", "@OQ-3.4"])
+            for n in payload["nodes"]:
+                self.assertFalse(n["source_file"].startswith("/"), f"Absolute path leaked: {n['source_file']}")
+                self.assertTrue(n["prose"].strip(), f"Empty prose for {n['alias']}")
+
+            # No DOM XSS sinks in inline JS
+            for sink in ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval("):
+                self.assertNotIn(sink, html)
+
+            # Full prose enrichment includes text beyond lead_sentence for core nodes
+            self.assertIn("Planetary Health Check 2026", by_alias["@HAB-1.A"]["prose"])
+            self.assertEqual(by_alias["@HAB-4.G"]["active_refuters"], ["@ATK-FTS"])
+            self.assertEqual(by_alias["@HAB-1.G"]["neutralized_refuters"], ["@ATK-ASI", "@ATK-TECH"])
+            self.assertEqual(by_alias["@HAB-1.G"]["evidence_count"], 2)
+
+    def test_input_and_json_only_mode(self) -> None:
+        sample = {
+            "nodes": ["@claim:a", "@gate:g", "@attack:x"],
+            "edges": [
+                ["@attack:x", "@claim:a", "refutes"],
+                ["@claim:a", "@missing:node", "depends_on"],
+                ["@claim:a", "@gate:g"],  # malformed 2-tuple ignored
+            ],
+            "attrs": {
+                "@claim:a": {
+                    "type": "Claim",
+                    "aliases": ["@C-A"],
+                    "topic": "Sample Claim",
+                    "lead_sentence": "Only lead sentence.",
+                    "source_file": "core/01_boundary_primitives.md",
+                    "line": 3,
+                    "children_ids": ["@gate:g"],
+                },
+                "@gate:g": {
+                    "type": "Gate",
+                    "qualifier": "AND",
+                    "aliases": ["@G-A"],
+                    "topic": "Sample Gate",
+                    "lead_sentence": "Gate lead.",
+                    "source_file": "core/01_boundary_primitives.md",
+                    "line": 6,
+                    "parent_id": "@claim:a",
+                    "children_ids": [],
+                },
+                "@attack:x": {
+                    "type": "Attack",
+                    "aliases": ["@ATK-X"],
+                    "topic": "Sample Attack",
+                    "lead_sentence": "Attack lead.",
+                    "source_file": "attacks/sample.md",
+                    "line": 1,
+                },
+                # Duplicate alias key in attrs must NOT be iterated as an extra node
+                "@C-A": {"type": "Claim", "aliases": ["@C-A"]},
+            },
+        }
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = pathlib.Path(tmpdir)
+            in_path = tmp / "graph.json"
+            out_path = tmp / "graph.html"
+            in_path.write_text(json.dumps(sample), encoding="utf-8")
+
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(TOOLS_DIR / "build_viewer.py"),
+                    "--input",
+                    str(in_path),
+                    "--json-only",
+                    "--out",
+                    str(out_path),
+                ],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            payload = self._extract_embedded_json(out_path.read_text(encoding="utf-8"))
+            self.assertEqual(payload["summary"]["total_nodes"], 3)
+            self.assertEqual(payload["summary"]["total_edges"], 1)
+            by_alias = {n["alias"]: n for n in payload["nodes"]}
+            self.assertEqual(by_alias["@C-A"]["prose"], "Only lead sentence.")
+            self.assertEqual(by_alias["@G-A"]["epistemic_state"], "CONTESTED")
+            self.assertTrue(by_alias["@ATK-X"]["active_threat"])
+
+    def test_escapes_script_tag_and_html_chars(self) -> None:
+        sample = {
+            "nodes": ["@claim:xss"],
+            "edges": [],
+            "attrs": {
+                "@claim:xss": {
+                    "type": "Claim",
+                    "aliases": ["@XSS-1"],
+                    "topic": "<b>Bold</b> & </script><script>alert(1)</script>",
+                    "lead_sentence": "Breakout </script> & <img src=x onerror=alert(1)> \u2028\u2029",
+                    "source_file": "../outside/secret.md",
+                    "line": 1,
+                }
+            },
+        }
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = pathlib.Path(tmpdir)
+            in_path = tmp / "xss.json"
+            out_path = tmp / "xss.html"
+            in_path.write_text(json.dumps(sample), encoding="utf-8")
+
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(TOOLS_DIR / "build_viewer.py"),
+                    "--input",
+                    str(in_path),
+                    "--out",
+                    str(out_path),
+                ],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+            html = out_path.read_text(encoding="utf-8")
+            marker = '<script id="graph-data" type="application/json">'
+            start = html.index(marker) + len(marker)
+            end = html.index("</script>", start)
+            raw_json_slice = html[start:end]
+
+            self.assertNotIn("</script>", raw_json_slice)
+            self.assertNotIn("<script>", raw_json_slice)
+            self.assertNotIn("<img", raw_json_slice)
+            self.assertNotIn("\u2028", raw_json_slice)
+            self.assertNotIn("\u2029", raw_json_slice)
+            self.assertIn("\\u003c/script\\u003e", raw_json_slice)
+
+            payload = json.loads(raw_json_slice)
+            node = payload["nodes"][0]
+            self.assertEqual(node["topic"], "<b>Bold</b> & </script><script>alert(1)</script>")
+            self.assertIn("</script>", node["prose"])
+
+    def test_failure_modes_do_not_create_out_dir_or_traceback(self) -> None:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = pathlib.Path(tmpdir)
+
+            # 1. Missing --input
+            out_missing = tmp / "missing_dir" / "graph.html"
+            proc_missing = subprocess.run(
+                [
+                    sys.executable,
+                    str(TOOLS_DIR / "build_viewer.py"),
+                    "--input",
+                    str(tmp / "nope.json"),
+                    "--out",
+                    str(out_missing),
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(proc_missing.returncode, 1)
+            self.assertFalse(out_missing.parent.exists())
+            self.assertNotIn("Traceback", proc_missing.stderr)
+
+            # 2. Invalid JSON
+            bad_json = tmp / "bad.json"
+            bad_json.write_text("{not-valid-json", encoding="utf-8")
+            out_bad = tmp / "bad_dir" / "graph.html"
+            proc_bad = subprocess.run(
+                [
+                    sys.executable,
+                    str(TOOLS_DIR / "build_viewer.py"),
+                    "--input",
+                    str(bad_json),
+                    "--out",
+                    str(out_bad),
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(proc_bad.returncode, 1)
+            self.assertFalse(out_bad.parent.exists())
+            self.assertNotIn("Traceback", proc_bad.stderr)
+
+            # 3. Failing --prosedag-cmd
+            out_cmd = tmp / "cmd_dir" / "graph.html"
+            proc_cmd = subprocess.run(
+                [
+                    sys.executable,
+                    str(TOOLS_DIR / "build_viewer.py"),
+                    "--prosedag-cmd",
+                    f"{sys.executable} -c 'import sys; sys.exit(4)'",
+                    "--out",
+                    str(out_cmd),
+                ],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(proc_cmd.returncode, 1)
+            self.assertFalse(out_cmd.parent.exists())
+            self.assertNotIn("Traceback", proc_cmd.stderr)
+
+
+    def test_empty_non_dict_malformed_types_and_traversal_fallback(self) -> None:
+        # Import module directly for enrich_graph unit tests
+        sys.path.insert(0, str(TOOLS_DIR))
+        import build_viewer
+
+        # 1. Empty graph
+        empty = build_viewer.enrich_graph({"nodes": [], "edges": [], "attrs": {}})
+        self.assertEqual(empty["summary"]["total_nodes"], 0)
+        self.assertEqual(empty["summary"]["total_edges"], 0)
+
+        # 2. Non-dict root raises ValueError (not AttributeError)
+        for bad in ([], "hello", 123, None):
+            with self.assertRaises(ValueError):
+                build_viewer.enrich_graph(bad)  # type: ignore[arg-type]
+
+        # 3. Malformed field types, bool line, non-UTF8 file, and real path traversal outside repo_root
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = pathlib.Path(tmpdir)
+            repo_dir = tmp / "repo"
+            repo_dir.mkdir()
+            outside_secret = tmp / "secret.md"
+            outside_secret.write_text("TOP SECRET CONTENT\n", encoding="utf-8")
+            binary_file = repo_dir / "bin.dat"
+            binary_file.write_bytes(b"\xff\xfe\x00\x80invalid-utf8")
+
+            malformed = {
+                "nodes": ["@c:1", "@c:1", "@c:2"],
+                "edges": [],
+                "attrs": {
+                    "@c:1": {
+                        "type": "Claim",
+                        "aliases": "@NOT-A-LIST",
+                        "children_ids": "@NOT-A-LIST",
+                        "lead_sentence": "Safe lead 1.",
+                        "source_file": "../secret.md",
+                        "line": True,
+                    },
+                    "@c:2": {
+                        "type": "Claim",
+                        "aliases": ["@C2"],
+                        "lead_sentence": "Safe lead 2.",
+                        "source_file": "bin.dat",
+                        "line": 1,
+                    },
+                },
+            }
+            enriched = build_viewer.enrich_graph(malformed, repo_root=repo_dir)
+            self.assertEqual(enriched["summary"]["total_nodes"], 2)
+            n1, n2 = enriched["nodes"]
+            self.assertEqual(n1["aliases"], [])
+            self.assertEqual(n1["children_ids"], [])
+            self.assertIsNone(n1["line"])
+            self.assertEqual(n1["prose"], "Safe lead 1.")
+            self.assertNotIn("TOP SECRET", n1["prose"])
+            self.assertEqual(n2["prose"], "Safe lead 2.")
+
+        # 4. Non-dict JSON via CLI exits 1 without creating output dir
+        with tempfile.TemporaryDirectory() as tmpdir:
+            tmp = pathlib.Path(tmpdir)
+            arr_json = tmp / "arr.json"
+            arr_json.write_text("[]", encoding="utf-8")
+            out_arr = tmp / "arr_dir" / "graph.html"
+            proc = subprocess.run(
+                [sys.executable, str(TOOLS_DIR / "build_viewer.py"), "--input", str(arr_json), "--out", str(out_arr)],
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(proc.returncode, 1)
+            self.assertFalse(out_arr.parent.exists())
+            self.assertNotIn("Traceback", proc.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()
