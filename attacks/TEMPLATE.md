@@ -1,6 +1,6 @@
 # Attack Template
 
-Copy the block below into a new file under `attacks/` (for example, `attacks/atk_my_critique.md`), replace `@TARGET-ID` with a declared node alias from `core/`, and validate with `prosedag`.
+Copy the block below into a new file under `attacks/` (for example, `attacks/atk_my_critique.md`), replace `@TARGET-ID` with a declared node alias from `core/`, and validate with `python3 tools/prosedag_cli.py . --config config/graph_config.json check --strict-metadata --strict-qualifiers`.
 
 ```markdown
 # Attack: <Short Critique Title>
@@ -9,4 +9,5 @@ Copy the block below into a new file under `attacks/` (for example, `attacks/atk
 > [meta: status] active
 
 - **Evidence (Supporting Observation) [@EV-CUSTOM-1]:** Empirical or formal basis for the critique.
+  > [meta: status] active
 ```

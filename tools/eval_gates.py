@@ -2,7 +2,7 @@
 """Evaluate live AND/OR gate survivability (including falsification gates) from a proseDAG JSON export.
 
 Usage:
-    prosedag . --config config/graph_config.json export --format json | python3 tools/eval_gates.py
+    python3 tools/prosedag_cli.py . --config config/graph_config.json export --format json | python3 tools/eval_gates.py
     python3 tools/eval_gates.py --input dag_export.json --json
 """
 
