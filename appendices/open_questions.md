@@ -11,7 +11,8 @@ This appendix indexes all open empirical, formal, conceptual, and design questio
   - [ref: @OQ-2.2] — *Consequence-Bearing Loops (`Design`):* What minimal instrumentation, abstention criteria, and institutional accountability structures allow autonomous experimental systems to halt safely before irreversible damage?
 - **Passive Domestication & Variance Collapse (Module 3)**
   - [ref: @OQ-3.1] — *Atrophy Reversibility Horizon (`Empirical`):* How quickly does unassisted domain framing recover after sustained reliance on generative assistants, and which periodic unassisted practices preserve auditing skill?
-  - [ref: @OQ-3.2] — *Friction Calibration Metrics (`Design`):* What measurable interface invariants distinguish productive cognitive friction from gratuitous usability overhead?
+  - [ref: @OQ-3.2] — *Friction Calibration Metrics (`Design`):* What measurable interface invariants distinguish productive, externally anchored cognitive friction from both accidental gratuitous usability overhead and synthetic, Goodharted AI-manufactured friction proxies?
+  - [ref: @OQ-3.3] — *Infrastructure Confounding Attribution (`Empirical`):* How much of the observed decline in collective idea and error-detection variance is causally attributable to AI curation and performative feedback loops versus exogenous, pre-AI erosion of physical third places?
 - **Multi-AI Coordination & Stopgaps (Module 4)**
   - [ref: @OQ-4.1] — *Decentralized Payoff Limits (`Conceptual`):* Can federated or multi-stakeholder evaluation architectures achieve coordinated global restraint without reproducing monolithic lock-in?
   - [ref: @OQ-4.2] — *Cluster Power Ceilings (`Empirical`):* Do competing frontier AI buildouts accelerate regional electricity, cooling-water, and critical-mineral draw faster than regulatory frameworks can impose hard caps?
