@@ -1,0 +1,37 @@
+# Module 5: Operational Boundary Criteria
+
+By late 2026, three observable shifts separate fragile human-AI deployments from resilient ones. First, open-web text, code, and benchmark corpora contain substantial shares of synthetic model output, forcing labs and enterprises to verify provenance before treating new data as independent signal. Second, routine delegation of drafting, triage, and debugging erodes unassisted human baseline competence in teams that stop running human-only rehearsals. Third, autonomous agents now hold write permissions across code repositories, cloud infrastructure, procurement APIs, and automated lab benches, where a single irreversible command can destroy records or physical state faster than post-hoc review can recover them.
+
+**Claim [Conjecture] (Operational Boundary Criteria) [@HAB-5.0]:** A sustainable human-AI boundary cannot rest on vague alignment intentions or static capability bans; it requires source orthogonality, floor-without-ceiling bilateral oversight, and reconstruction-resistance scope limits held simultaneously inside the active deployment loop.
+> [meta: status] active
+
+- **Evidence (2026 Operational Signals) [@EV-5.1]:** Provenance contamination in training corpora, measurable unassisted skill decay under continuous assistance, and asymmetric irreversibility in live agentic tool use motivate enforceable operational criteria rather than advisory guidelines.
+  > [meta: status] active
+
+- **Gate [AND] (Joint Criteria Gate) [@HAB-5.G]:** A human-AI boundary qualifies as operationally sustainable if and only if source orthogonality, floor-without-ceiling auditor parity, and irreversible action limits hold concurrently; partial compliance fails structurally.
+  > [meta: status] active
+
+  - **Claim [Conjecture] (Source Orthogonality) [@HAB-5.A]:** Grounding channels must preserve statistical provenance isolation so that human-originated observations and primary physical measurements ($\mathcal{I} > 0$) remain orthogonal to existing model priors rather than recycling synthetic outputs.
+    > [meta: status] active
+    > [edge: depends_on] -> @HAB-1.B
+    > [edge: depends_on] -> @HAB-3.C
+
+    In 2026 production pipelines, automated ingestion routinely blends fresh human field observations, primary sensor measurements, and model-generated summaries into a single retrieval store. Without explicit lineage boundaries, models evaluate and train on repackaged projections of their own prior distributions, flattening tail variance and masking distribution shift. Operationally, deployments must separate raw human-originated logs, calibrated physical telemetry, and unmediated peer critiques from all model-mediated artifacts, auditing training and evaluation sets for mutual-information overlap with prior model generations.
+
+    - **Sub-question [Empirical] (Orthogonality Metric Test) [@OQ-5.1]:** What lightweight empirical estimator reliably detects declining source orthogonality ($\mathcal{I} \to 0$) across live text, code, and scientific corpora before downstream out-of-distribution failure appears?
+      > [meta: status] active
+
+  - **Claim [Conjecture] (Floor And Auditor Parity) [@HAB-5.B]:** Sustainable oversight enforces non-negotiable floors on unassisted human cognitive capacity and physical operating stability—without brittle capability ceilings—by pairing AI proposals with an independent Proposer-Auditor loop holding equal decision power.
+    > [meta: status] active
+    > [edge: depends_on] -> @HAB-4.C
+
+    By 2026, two opposite governance failures appear side by side: rigid ceiling rules that freeze useful tooling behind slow manual bottlenecks, and advisory human-in-the-loop checkboxes where exhausted reviewers rubber-stamp machine proposals without independent standing. Within protected floors (maintained via scheduled tool-free drills, blinded verification, and hard environmental envelopes), AI capability may scale without artificial caps. Every consequential proposal enters a Proposer-Auditor loop in which accountable human auditors—supported by architecturally distinct verification systems and independent data access—hold equal abort authority with no throughput quota rewarding rubber-stamping.
+
+    - **Sub-question [Design] (Auditor Capture Threshold) [@OQ-5.2]:** At what proposal volume, latency budget, or incentive mismatch does a formally equal-power Proposer-Auditor loop collapse into de facto rubber-stamping?
+      > [meta: status] active
+
+  - **Claim [Conjecture] (Irreversible Action Limit) [@HAB-5.C]:** Formal AI execution scope must halt strictly prior to any action that can irreversibly destroy non-reconstructable physical, biological, or institutional information, classifying tools by recovery cost rather than nominal task importance.
+    > [meta: status] active
+    > [edge: depends_on] -> @HAB-2.C
+
+    Autonomous workflows in 2026 increasingly bridge digital execution and physical consequence: controlling chemical synthesis rigs, managing power-grid relays, retiring legacy archives, and issuing binding legal or financial instructions. Reversible digital actions remain fast inside sandboxes; irreversible world mutations—erasing unique empirical archives, irreplaceable biological lineages, or unbacked physical specimens—require multi-party human authorization, offline immutable snapshots where applicable, and physical interlocks that default to a safe hold state upon uncertainty or telemetry loss.

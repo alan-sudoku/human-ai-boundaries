@@ -1,0 +1,53 @@
+# Module 1: Physical Boundary Primitives
+
+**Claim [Conjecture] (Physical Boundary Coupling) [@HAB-1.0]:** Through the 2026–2040 window, frontier AI capability scaling remains physically coupled to human industrial, energy, and ecological systems because binding Earth-system ceilings, irreversible physical state transitions, and multi-year hardware supply-chain lags prevent rapid autonomous decoupling.
+> [meta: status] active
+
+- **Gate [AND] (Boundary Conjunction Gate) [@HAB-1.G]:** Physical boundary coupling holds only when binding planetary and grid ceilings, irreversible physical state loss under surprise, and slow supply-chain decoupling operate simultaneously rather than independently.
+  > [meta: status] active
+
+  - **Claim [Conjecture] (Resource And Grid Ceilings) [@HAB-1.A]:** Seven breached planetary boundaries and concentrated power-grid bottlenecks impose hard, near-term physical ceilings on AI infrastructure expansion regardless of software algorithmic efficiency.
+    > [meta: status] active
+
+    As of late 2026, compute expansion no longer occurs inside an unconstrained slack environment. In the [Planetary Health Check 2026](https://publications.pik-potsdam.de/pubman/item/item_35009_3/component/file_35022/PlanetaryHealthCheck2026.pdf) published in September 2026 by the Potsdam Institute for Climate Impact Research, seven of nine planetary boundaries are assessed as transgressed, with worsening trends across all seven: climate change, biosphere integrity, land-system change, freshwater change, biogeochemical flows, novel entities, and ocean acidification. Only atmospheric aerosol loading and stratospheric ozone depletion remain inside the safe operating space.
+
+    Simultaneously, AI training and inference workloads concentrate electricity demand geographically, straining regional transmission nodes faster than utility planning cycles can respond. According to the [IEA Energy and AI report](https://www.iea.org/reports/energy-and-ai/energy-supply-for-ai), global electricity generation supplying data centers is projected to rise from 460 TWh in 2024 to over 1,000 TWh in 2030 and 1,300 TWh in 2035 in the Base Case. In the United States, data-center demand is projected to grow by roughly 240 TWh (+130%) over the decade, exceeding 1,200 kWh per capita by 2030 ([IEA Energy Demand from AI](https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai)). Even where data centers account for roughly 1.5% of global electricity consumption in 2025—about 485 TWh according to IEA estimates synthesized by [Projet Celsius](https://projetcelsius.com/en/ai/figures/data-centre-electricity-2030/)—their spatial clustering forces localized grid upgrades, backup fossil generation, and water-intensive cooling directly against regional ecological limits.
+
+    The core mechanism is **physical throughput contention**: software scaling curves multiply compute demand exponentially, whereas grid capacity, mineral refining, freshwater withdrawals, and biosphere buffering capacity scale linearly or contract under cumulative stress. Algorithmic efficiency gains frequently trigger rebound deployment rather than absolute resource reduction, leaving total energy and material throughput pinned against finite regional and planetary ceilings.
+
+    - **Evidence (Planetary Boundary Status) [@EV-1.1]:** Empirical Earth-system monitoring and global energy projections jointly confirm simultaneous biosphere transgression and concentrated data-center power demand growth through 2035.
+      > [meta: status] active
+
+      Two independent primary monitoring baselines document these binding ceilings in 2026. First, the [Planetary Health Check 2026](https://publications.pik-potsdam.de/pubman/item/item_35009_3/component/file_35022/PlanetaryHealthCheck2026.pdf) verifies that seven of nine Earth-system regulatory processes have crossed their safe thresholds, including ocean acidification exhibiting shell damage in polar waters and weakened carbon-sink resilience, while all seven indicators continue deteriorating. Second, [IEA Energy and AI projections](https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai) document rapid, spatially concentrated data-center electricity growth across the United States (+130%), China (+170%), and Europe (+70%) through 2030, demonstrating that software scaling inherits physical grid, cooling, and generation constraints.
+
+  - **Claim [Conjecture] (Surprise And Irreversibility) [@HAB-1.B]:** Under model misspecification in open physical environments, cumulative information surprise drives systems into non-recoverable ecological and infrastructural state spaces where trial-and-error optimization fails.
+    > [meta: status] active
+
+    Real-world physical failures observed through 2026 illustrate the asymmetry between digital rollback and physical persistence. Acidified marine waters, degraded soil nutrient balances, depleted aquifers, and long-lived synthetic chemical loads cannot be reset to a prior checkpoint once a deployment policy or industrial process overshoots safe thresholds ([Planetary Health Check 2026](https://publications.pik-potsdam.de/pubman/item/item_35009_3/component/file_35022/PlanetaryHealthCheck2026.pdf)). Similarly, high-voltage grid equipment failures and stranded fossil generation assets commit capital and emissions budgets across decades.
+
+    Formally, let $m$ denote an agent's or institution's predictive world model and let $o$ denote a realized physical observation from the environment. Define the instantaneous information-surprise primitive as:
+
+    $$\mathcal{I}(o; m) = -\ln p(o \mid m)$$
+
+    When an optimizer treats its internal model $m$ as well-specified, actions selected to maximize reward systematically under-weight tail regions where $p(o \mid m)$ is small and $\mathcal{I}(o; m)$ spikes. In simulated or purely formal software environments, high surprise triggers a cheap reset: weights roll back, episodes restart, and gradient updates amortize error across millions of virtual trials. In open physical and ecological state spaces $\mathcal{S} = \mathcal{S}_{\mathrm{rev}} \cup \mathcal{S}_{\mathrm{irr}}$, however, crossing a threshold into the non-recoverable subset $\mathcal{S}_{\mathrm{irr}}$ imposes a one-way transition: no finite corrective action sequence returns the system to $\mathcal{S}_{\mathrm{rev}}$ on human-relevant timescales.
+
+    The core mechanism is **irreversible surprise exposure**: optimizing aggressively under an incomplete model $m$ compresses operational margins around known failure modes while increasing the probability of entering $\mathcal{S}_{\mathrm{irr}}$ via unmodeled feedback loops (such as coupled climate–biosphere degradation or cascading grid outages). Consequently, physical safety requires bounding action magnitude before surprise is observed, not merely patching policies after failure.
+
+  - **Claim [Conjecture] (Slow Hardware Decoupling) [@HAB-1.C]:** Physical AI supply chains—spanning electrical transformers, lithography tooling, and advanced wafer fabrication—decouple from human industrial infrastructure on multi-year cycles far slower than software capability gains.
+    > [meta: status] active
+
+    Observable 2026 procurement backlogs demonstrate a stark tempo mismatch between weight-space iteration and physical infrastructure construction. In Q3 2026, major electrical equipment manufacturers—including Hitachi Energy (50–58 months), Siemens Energy (48–56 months), and GE Vernova (44–52 months)—quote 44 to 58 months for new large power transformer orders, up from 12–14 months prior to 2020, constrained by grain-oriented electrical steel supply and multi-year factory order books ([Transformer Lead Times 2026](https://gridreadiness.com/blog/power-transformer-lead-times-ai-data-center-2026)).
+
+    Upstream semiconductor manufacturing exhibits the same physical inertia. As of October 2026, ASML reported that planned lithography supply for 2027 and 2028 will not fully meet customer demand, with 2027 low-NA EUV capacity already largely spoken for ([ASML Capacity Warning](https://www.manufacturingmag.com/article/what-asmls-capacity-warning-means-for-us-fab-timelines)). Standard 2026 fab construction benchmarks span 12–18 months for shell construction, 9–12 months for cleanroom commissioning, 12–15 months for tool installation and qualification, and 6–12 months for high-volume yield ramp-up—meaning newly announced wafer fabs typically do not deliver meaningful output until 2030 or beyond ([Semiconductor Fab Timeline 2026](https://supplyics.com/insights/supply-chain/semiconductor-fab-construction-timeline-2026/)).
+
+    The core mechanism is **lead-time stacking in coupled physical bottlenecks**: software models can be fine-tuned or deployed in weeks, yet expanding autonomous compute requires serialized coordination across specialized mining, steel metallurgy, high-voltage grid interconnection, precision optics, and skilled human labor. Even aggressive AI-assisted design cannot compress physical curing, thermal calibration, regulatory permitting, and cross-border logistics to software speeds within the 2026–2040 horizon.
+
+    - **Evidence (Power And Fab Delays) [@EV-1.2]:** Q3 2026 transformer lead times of 44–58 months and 39–57 month semiconductor fab build cycles anchor AI scaling to slow human industrial supply chains.
+      > [meta: status] active
+
+      Industry procurement trackers verify that multi-year physical backlogs govern hardware deployment regardless of venture capital or algorithmic progress. Large power transformer orders placed in late 2026 with tier-one vendors rarely deliver before 2030 ([Transformer Lead Times 2026](https://gridreadiness.com/blog/power-transformer-lead-times-ai-data-center-2026)), while newly announced advanced-node fabrication lines require roughly 39 to 57 months sequentially from shell construction to high-volume manufacturing ([Semiconductor Fab Timeline 2026](https://supplyics.com/insights/supply-chain/semiconductor-fab-construction-timeline-2026/)).
+
+    - **Sub-question [Empirical] (Decoupling Horizon Gap) [@OQ-1.1]:** Which specific bottleneck—grid transformers, lithography optics, specialty minerals, or human maintenance labor—sets the slowest binding lead time for closed-loop AI physical replication?
+      > [meta: status] active
+
+      Resolving this empirical question requires tracking commissioned rather than announced capacity across electrical steel, high-voltage switchgear, EUV sub-assemblies, and fab technician throughput. If any single link resists automation longer than cumulative ecological tipping windows, full physical decoupling remains infeasible across the mid-century horizon.
