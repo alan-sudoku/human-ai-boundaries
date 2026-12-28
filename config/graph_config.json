@@ -1,0 +1,31 @@
+{
+  "types": ["Claim", "Gate", "Evidence", "Attack", "Rebuttal", "Sub-question"],
+  "qualifiers": {
+    "Claim": ["Derived", "Conjecture"],
+    "Gate": ["AND", "OR"],
+    "Sub-question": ["Empirical", "Formal", "Conceptual", "Design"]
+  },
+  "relations": [
+    "supports",
+    "refutes",
+    "supersedes",
+    "depends_on",
+    "supported_by",
+    "probed_by",
+    "contains"
+  ],
+  "metadata": {
+    "*": {
+      "status": {
+        "values": ["active", "scoped", "pruned"]
+      }
+    }
+  },
+  "containment_defaults": [
+    { "parent": "Claim", "child": "Gate", "relation": "depends_on" },
+    { "parent": "Gate", "child": "Claim", "relation": "depends_on" },
+    { "parent": "Claim", "child": "Evidence", "relation": "supported_by" },
+    { "parent": "Claim", "child": "Sub-question", "relation": "probed_by" },
+    { "parent": "*", "child": "*", "relation": "contains" }
+  ]
+}
