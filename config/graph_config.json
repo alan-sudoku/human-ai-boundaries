@@ -77,6 +77,16 @@
       "relation": "probed_by"
     },
     {
+      "parent": "Attack",
+      "child": "Gate",
+      "relation": "depends_on"
+    },
+    {
+      "parent": "Rebuttal",
+      "child": "Evidence",
+      "relation": "supported_by"
+    },
+    {
       "parent": "*",
       "child": "*",
       "relation": "contains"
