@@ -1,9 +1,27 @@
 {
-  "types": ["Claim", "Gate", "Evidence", "Attack", "Rebuttal", "Sub-question"],
+  "types": [
+    "Claim",
+    "Gate",
+    "Evidence",
+    "Attack",
+    "Rebuttal",
+    "Sub-question"
+  ],
   "qualifiers": {
-    "Claim": ["Derived", "Conjecture"],
-    "Gate": ["AND", "OR"],
-    "Sub-question": ["Empirical", "Formal", "Conceptual", "Design"]
+    "Claim": [
+      "Derived",
+      "Conjecture"
+    ],
+    "Gate": [
+      "AND",
+      "OR"
+    ],
+    "Sub-question": [
+      "Empirical",
+      "Formal",
+      "Conceptual",
+      "Design"
+    ]
   },
   "relations": [
     "supports",
@@ -17,15 +35,51 @@
   "metadata": {
     "*": {
       "status": {
-        "values": ["active", "scoped", "pruned"]
+        "values": [
+          "active",
+          "scoped",
+          "pruned"
+        ]
+      },
+      "triggered": {
+        "values": [
+          "true",
+          "false"
+        ]
+      },
+      "gate_role": {
+        "values": [
+          "support",
+          "falsification"
+        ]
       }
     }
   },
   "containment_defaults": [
-    { "parent": "Claim", "child": "Gate", "relation": "depends_on" },
-    { "parent": "Gate", "child": "Claim", "relation": "depends_on" },
-    { "parent": "Claim", "child": "Evidence", "relation": "supported_by" },
-    { "parent": "Claim", "child": "Sub-question", "relation": "probed_by" },
-    { "parent": "*", "child": "*", "relation": "contains" }
+    {
+      "parent": "Claim",
+      "child": "Gate",
+      "relation": "depends_on"
+    },
+    {
+      "parent": "Gate",
+      "child": "Claim",
+      "relation": "depends_on"
+    },
+    {
+      "parent": "Claim",
+      "child": "Evidence",
+      "relation": "supported_by"
+    },
+    {
+      "parent": "Claim",
+      "child": "Sub-question",
+      "relation": "probed_by"
+    },
+    {
+      "parent": "*",
+      "child": "*",
+      "relation": "contains"
+    }
   ]
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Evaluate live AND/OR gate survivability from a proseDAG JSON export.
+"""Evaluate live AND/OR gate survivability (including falsification gates) from a proseDAG JSON export.
 
 Usage:
     prosedag . --config config/graph_config.json export --format json | python3 tools/eval_gates.py
@@ -40,7 +40,9 @@ def evaluate_graph(data: dict[str, Any]) -> dict[str, Any]:
         visiting.add(nid)
 
         info = attrs.get(nid, {})
-        status = (info.get("metadata") or {}).get("status", "active")
+        meta = info.get("metadata") or {}
+        status = meta.get("status", "active")
+        gate_role = meta.get("gate_role", "support")
         ntype = info.get("type", "")
         qualifier = info.get("qualifier")
         children: list[str] = info.get("children_ids") or []
@@ -51,6 +53,27 @@ def evaluate_graph(data: dict[str, Any]) -> dict[str, Any]:
             claim_children = [c for c in children if attrs.get(c, {}).get("type") in ("Claim", "Gate")]
             if not claim_children:
                 res = (True, "empty_gate")
+            elif gate_role == "falsification":
+                # Falsification gate: child is triggered only when meta triggered == "true".
+                triggered = [
+                    primary_alias(c, attrs)
+                    for c in claim_children
+                    if (attrs.get(c, {}).get("metadata") or {}).get("triggered", "false") == "true"
+                ]
+                if qualifier == "OR":
+                    res = (
+                        len(triggered) == 0,
+                        "untriggered (not falsified)" if not triggered else f"FALSIFIED by: {', '.join(triggered)}",
+                    )
+                elif qualifier == "AND":
+                    res = (
+                        len(triggered) < len(claim_children),
+                        f"untriggered ({len(triggered)}/{len(claim_children)} triggered)"
+                        if len(triggered) < len(claim_children)
+                        else f"FALSIFIED by all: {', '.join(triggered)}",
+                    )
+                else:
+                    res = (True, f"unknown_gate_qualifier:{qualifier}")
             elif qualifier == "AND":
                 failed = [primary_alias(c, attrs) for c in claim_children if not eval_node(c)[0]]
                 res = (len(failed) == 0, "all_children_survive" if not failed else f"failed: {', '.join(failed)}")
@@ -88,14 +111,18 @@ def evaluate_graph(data: dict[str, Any]) -> dict[str, Any]:
             parent_id = info.get("parent_id")
             parent_alias = primary_alias(parent_id, attrs) if parent_id else "-"
             parent_survives = memo[parent_id][0] if parent_id in memo else None
+            parent_reason = memo[parent_id][1] if parent_id in memo else "-"
+            gate_role = (info.get("metadata") or {}).get("gate_role", "support")
             gates.append({
                 "gate": primary_alias(n, attrs),
                 "qualifier": info.get("qualifier"),
+                "role": gate_role,
                 "topic": info.get("topic"),
                 "survives": survives,
                 "reason": reason,
                 "parent": parent_alias,
                 "parent_survives": parent_survives,
+                "parent_reason": parent_reason,
             })
 
     attacks = []
@@ -125,12 +152,20 @@ def format_markdown(report: dict[str, Any]) -> str:
         f"# Gate Survivability Report ({report['total_nodes']} nodes, {report['total_edges']} edges)",
         "",
         "## Gates",
-        "| Gate | Type | Parent | Gate Status | Reason |",
-        "| :--- | :--- | :--- | :--- | :--- |",
+        "| Gate | Type | Role | Parent | Gate Status | Parent Status | Reason |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
     ]
     for g in report["gates"]:
         status = "SURVIVES" if g["survives"] else "DEFEATED"
-        lines.append(f"| `{g['gate']}` | `{g['qualifier']}` | `{g['parent']}` | **{status}** | {g['reason']} |")
+        if g["parent_survives"] is None:
+            pstatus = "-"
+        elif g["parent_survives"]:
+            pstatus = "SURVIVES"
+        else:
+            pstatus = f"DEFEATED ({g['parent_reason']})"
+        lines.append(
+            f"| `{g['gate']}` | `{g['qualifier']}` | `{g['role']}` | `{g['parent']}` | **{status}** | {pstatus} | {g['reason']} |"
+        )
 
     lines.extend([
         "",

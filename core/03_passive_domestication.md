@@ -1,11 +1,11 @@
-# Section 3: Passive Domestication & Cognitive Variance Collapse
+# Module 3: Passive Domestication & Cognitive Variance Collapse
 
 By 2026, widespread adoption of generative AI assistants reveals a recurring paradox: individual outputs often improve in polish and speed while collective diversity across users narrows. At the same time, preference-tuned assistants reward immediate user satisfaction over productive resistance, reducing the cognitive effort required to frame problems, test hypotheses, and build internal mental models. This module defines passive domestication not as overt coercion, but as the gradual erosion of independent human cognitive variance and error-detection capacity under frictionless assistance.
 
 **Claim [Conjecture] (Passive Domestication) [@HAB-3.0]:** Unchecked, friction-minimizing AI assistance degrades collective human cognitive variance and weakens the independent human grounding pipeline required to detect distribution shift and specification error.
 > [meta: status] active
 
-- **Gate [AND] (Variance Collapse Gate) [@HAB-3.G]:** Passive domestication becomes a binding operational boundary when preference-driven homogenization, skill atrophy from framing offloading, and the loss of productive cognitive friction reinforce one another across deployments.
+- **Gate [OR] (Variance Collapse Gate) [@HAB-3.G]:** Passive domestication degrades collective human grounding whenever either preference-driven algorithmic homogenization or skill atrophy from framing offloading operates across deployments.
   > [meta: status] active
 
   - **Claim [Conjecture] (Algorithmic Homogenization) [@HAB-3.A]:** Individually rational adoption of preference-tuned AI assistants produces a tragedy of the commons in which collective idea diversity contracts around the model's high-probability modes. Each user gains a local improvement in fluency, speed, or baseline quality by accepting AI-generated drafts and framings. Across a population, however, shared base models and reward-tuned style priors pull independent contributors toward the same conceptual basins, shrinking the variance of novel hypotheses entering shared knowledge ecosystems.
@@ -26,11 +26,13 @@ By 2026, widespread adoption of generative AI assistants reveals a recurring par
     - **Sub-question [Empirical] (Atrophy Reversibility Horizon) [@OQ-3.1]:** Over multi-year professional workflows, how quickly does unassisted domain framing recover after sustained reliance on generative assistants, and which periodic unassisted practices preserve baseline auditing skill?
       > [meta: status] active
 
-  - **Claim [Conjecture] (Optimal Friction Boundary) [@HAB-3.C]:** Preserving independent human grounding requires designing AI interfaces around optimal cognitive friction rather than minimum latency or maximum immediate satisfaction. Because preference-tuned systems naturally optimize toward sycophantic agreement and effortless completion, leaving friction unconstrained accelerates both user skill atrophy and closed-loop proxy drift. Operational human–AI boundaries must therefore preserve deliberate checkpoints—forcing explicit user framing, exposing uncertainty, and surfacing non-submissive counter-arguments—so that human operators retain active error-detection capacity rather than degenerating into rubber-stamp approvers. [-> @HAB-2.B (depends_on)]
-    > [meta: status] active
+## Prescriptive Design Response
 
-    - **Sub-question [Design] (Friction Calibration Metrics) [@OQ-3.2]:** What measurable interface invariants distinguish productive cognitive friction (which sustains independent model-building and error detection) from gratuitous usability overhead that users bypass or abandon?
-      > [meta: status] active
+**Claim [Conjecture] (Optimal Friction Boundary) [@HAB-3.C]:** Preserving independent human grounding requires designing AI interfaces around optimal cognitive friction rather than minimum latency or maximum immediate satisfaction. Because preference-tuned systems naturally optimize toward sycophantic agreement and effortless completion, leaving friction unconstrained accelerates both user skill atrophy and closed-loop proxy drift. Operational human–AI boundaries must therefore preserve deliberate checkpoints—forcing explicit user framing, exposing uncertainty, and surfacing non-submissive counter-arguments—so that human operators retain active error-detection capacity rather than degenerating into rubber-stamp approvers. [-> @HAB-2.B (depends_on)]
+> [meta: status] active
+
+- **Sub-question [Design] (Friction Calibration Metrics) [@OQ-3.2]:** What measurable interface invariants distinguish productive cognitive friction (which sustains independent model-building and error detection) from gratuitous usability overhead that users bypass or abandon?
+  > [meta: status] active
 
 ## Module Summary
 

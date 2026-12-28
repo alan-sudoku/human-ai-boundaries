@@ -15,9 +15,11 @@ This appendix indexes all open empirical, formal, conceptual, and design questio
 - **Multi-AI Coordination & Stopgaps (Module 4)**
   - [ref: @OQ-4.1] — *Decentralized Payoff Limits (`Conceptual`):* Can federated or multi-stakeholder evaluation architectures achieve coordinated global restraint without reproducing monolithic lock-in?
   - [ref: @OQ-4.2] — *Cluster Power Ceilings (`Empirical`):* Do competing frontier AI buildouts accelerate regional electricity, cooling-water, and critical-mineral draw faster than regulatory frameworks can impose hard caps?
+  - [ref: @OQ-4.3] — *Threshold Ordering Risk (`Empirical`):* Can AI systems derive cooperative restraint ($T_d$) before self-generating open-world novelty ($T_s$), or does proxy evidence point to reversal ($T_s \le T_d$)?
 - **Operational Boundary Criteria (Module 5)**
-  - [ref: @OQ-5.1] — *Orthogonality Metric Test (`Empirical`):* What lightweight empirical estimator reliably detects declining source orthogonality ($\mathcal{I} \to 0$) before out-of-distribution failure appears?
+  - [ref: @OQ-5.1] — *Orthogonality Circularity (`Formal`):* Given self-referentiality against a continuously updating model $m$, can any non-circular estimator or proxy reliably detect declining source orthogonality ($\mathcal{I} \to 0$) before out-of-distribution failure?
   - [ref: @OQ-5.2] — *Auditor Capture Threshold (`Design`):* At what proposal volume, latency budget, or incentive mismatch does a formally equal-power Proposer–Auditor loop collapse into de facto rubber-stamping?
+  - [ref: @OQ-5.3] — *Parity Bootstrapping (`Conceptual`):* How is equal abort authority bootstrapped and enforced against competitive lab or state incentives before an auditor loop exists?
 - **Falsifiability Hinges (Module 6)**
   - [ref: @OQ-6.1] — *Metrology Drift Benchmark (`Empirical`):* What multi-site experimental protocol rigorously tests autonomous metrology closure versus disguised reliance on hidden human maintenance?
   - [ref: @OQ-6.2] — *Decoupling Energy Margin (`Empirical`):* At the total-system boundary, does aggregate net energy intensity per unit of verified real-world capability trend downward faster than deployment volume expands?

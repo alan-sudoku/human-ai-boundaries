@@ -18,7 +18,7 @@ By late 2026, three observable shifts separate fragile human-AI deployments from
 
     In 2026 production pipelines, automated ingestion routinely blends fresh human field observations, primary sensor measurements, and model-generated summaries into a single retrieval store. Without explicit lineage boundaries, models evaluate and train on repackaged projections of their own prior distributions, flattening tail variance and masking distribution shift. Operationally, deployments must separate raw human-originated logs, calibrated physical telemetry, and unmediated peer critiques from all model-mediated artifacts, auditing training and evaluation sets for mutual-information overlap with prior model generations.
 
-    - **Sub-question [Empirical] (Orthogonality Metric Test) [@OQ-5.1]:** What lightweight empirical estimator reliably detects declining source orthogonality ($\mathcal{I} \to 0$) across live text, code, and scientific corpora before downstream out-of-distribution failure appears?
+    - **Sub-question [Formal] (Orthogonality Circularity) [@OQ-5.1]:** Because computing information gain ($\mathcal{I} = -\ln p(o \mid m)$) against a continuously updating model $m$ is self-referential, can any non-circular formal estimator or heuristic proxy reliably detect declining source orthogonality ($\mathcal{I} \to 0$) before out-of-distribution failure appears?
       > [meta: status] active
 
   - **Claim [Conjecture] (Floor And Auditor Parity) [@HAB-5.B]:** Sustainable oversight enforces non-negotiable floors on unassisted human cognitive capacity and physical operating stability—without brittle capability ceilings—by pairing AI proposals with an independent Proposer-Auditor loop holding equal decision power.
@@ -28,6 +28,9 @@ By late 2026, three observable shifts separate fragile human-AI deployments from
     By 2026, two opposite governance failures appear side by side: rigid ceiling rules that freeze useful tooling behind slow manual bottlenecks, and advisory human-in-the-loop checkboxes where exhausted reviewers rubber-stamp machine proposals without independent standing. Within protected floors (maintained via scheduled tool-free drills, blinded verification, and hard environmental envelopes), AI capability may scale without artificial caps. Every consequential proposal enters a Proposer-Auditor loop in which accountable human auditors—supported by architecturally distinct verification systems and independent data access—hold equal abort authority with no throughput quota rewarding rubber-stamping.
 
     - **Sub-question [Design] (Auditor Capture Threshold) [@OQ-5.2]:** At what proposal volume, latency budget, or incentive mismatch does a formally equal-power Proposer-Auditor loop collapse into de facto rubber-stamping?
+      > [meta: status] active
+
+    - **Sub-question [Conceptual] (Parity Bootstrapping) [@OQ-5.3]:** How is equal abort authority bootstrapped and enforced against competitive lab or state incentives—via external statutory/institutional power, or through self-enforcing technical interlocks—before an auditor loop already exists?
       > [meta: status] active
 
   - **Claim [Conjecture] (Irreversible Action Limit) [@HAB-5.C]:** Formal AI execution scope must halt strictly prior to any action that can irreversibly destroy non-reconstructable physical, biological, or institutional information, classifying tools by recovery cost rather than nominal task importance.

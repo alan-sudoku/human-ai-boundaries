@@ -1,6 +1,6 @@
 # Symbol Registry
 
-Canonical workspace alias registry for `human-ai-boundaries`. All 85 aliases are ASCII-only and globally unique across `core/` and `attacks/`.
+Canonical workspace alias registry for `human-ai-boundaries`. All 87 aliases are ASCII-only and globally unique across `core/` and `attacks/`.
 
 ## Namespace Conventions
 
@@ -17,7 +17,7 @@ Canonical workspace alias registry for `human-ai-boundaries`. All 85 aliases are
 | Alias | File | Type | Topic |
 | :--- | :--- | :--- | :--- |
 | `@HAB-1.0` | `core/01_boundary_primitives.md` | `Claim [Conjecture]` | Physical Boundary Coupling |
-| `@HAB-1.G` | `core/01_boundary_primitives.md` | `Gate [AND]` | Boundary Conjunction Gate |
+| `@HAB-1.G` | `core/01_boundary_primitives.md` | `Gate [OR]` | Boundary Coupling Gate |
 | `@HAB-1.A` | `core/01_boundary_primitives.md` | `Claim [Conjecture]` | Resource And Grid Ceilings |
 | `@EV-1.1` | `core/01_boundary_primitives.md` | `Evidence` | Planetary Boundary Status |
 | `@HAB-1.B` | `core/01_boundary_primitives.md` | `Claim [Conjecture]` | Surprise And Irreversibility |
@@ -25,7 +25,7 @@ Canonical workspace alias registry for `human-ai-boundaries`. All 85 aliases are
 | `@EV-1.2` | `core/01_boundary_primitives.md` | `Evidence` | Power And Fab Delays |
 | `@OQ-1.1` | `core/01_boundary_primitives.md` | `Sub-question [Empirical]` | Decoupling Horizon Gap |
 | `@HAB-2.0` | `core/02_verifiable_split.md` | `Claim [Conjecture]` | Verifiable Grounding Split |
-| `@HAB-2.G` | `core/02_verifiable_split.md` | `Gate [AND]` | Non-Substitutability Gate |
+| `@HAB-2.G` | `core/02_verifiable_split.md` | `Gate [OR]` | Non-Substitutability Gate |
 | `@HAB-2.A` | `core/02_verifiable_split.md` | `Claim [Conjecture]` | Verifiable Domain Split |
 | `@EV-2.1` | `core/02_verifiable_split.md` | `Evidence` | Verifier Self-Play Gains |
 | `@HAB-2.B` | `core/02_verifiable_split.md` | `Claim [Conjecture]` | Closed-Loop Drift |
@@ -35,7 +35,7 @@ Canonical workspace alias registry for `human-ai-boundaries`. All 85 aliases are
 | `@HAB-2.C` | `core/02_verifiable_split.md` | `Claim [Conjecture]` | Physical Embedding Gap |
 | `@OQ-2.2` | `core/02_verifiable_split.md` | `Sub-question [Design]` | Consequence-Bearing Loops |
 | `@HAB-3.0` | `core/03_passive_domestication.md` | `Claim [Conjecture]` | Passive Domestication |
-| `@HAB-3.G` | `core/03_passive_domestication.md` | `Gate [AND]` | Variance Collapse Gate |
+| `@HAB-3.G` | `core/03_passive_domestication.md` | `Gate [OR]` | Variance Collapse Gate |
 | `@HAB-3.A` | `core/03_passive_domestication.md` | `Claim [Conjecture]` | Algorithmic Homogenization |
 | `@EV-3.1` | `core/03_passive_domestication.md` | `Evidence` | Homogenization Experiments |
 | `@HAB-3.B` | `core/03_passive_domestication.md` | `Claim [Conjecture]` | Framing Offloading Atrophy |
@@ -50,15 +50,17 @@ Canonical workspace alias registry for `human-ai-boundaries`. All 85 aliases are
 | `@OQ-4.1` | `core/04_multi_ai_coordination.md` | `Sub-question [Conceptual]` | Decentralized Payoff Limits |
 | `@HAB-4.B` | `core/04_multi_ai_coordination.md` | `Claim [Conjecture]` | Competing-AI Overshoot |
 | `@OQ-4.2` | `core/04_multi_ai_coordination.md` | `Sub-question [Empirical]` | Cluster Power Ceilings |
+| `@OQ-4.3` | `core/04_multi_ai_coordination.md` | `Sub-question [Empirical]` | Threshold Ordering Risk |
 | `@HAB-4.C` | `core/04_multi_ai_coordination.md` | `Claim [Conjecture]` | Pre-Threshold Stopgaps |
 | `@EV-4.1` | `core/04_multi_ai_coordination.md` | `Evidence` | Sycophancy And Governance |
 | `@HAB-5.0` | `core/05_operational_criteria.md` | `Claim [Conjecture]` | Operational Boundary Criteria |
 | `@EV-5.1` | `core/05_operational_criteria.md` | `Evidence` | 2026 Operational Signals |
 | `@HAB-5.G` | `core/05_operational_criteria.md` | `Gate [AND]` | Joint Criteria Gate |
 | `@HAB-5.A` | `core/05_operational_criteria.md` | `Claim [Conjecture]` | Source Orthogonality |
-| `@OQ-5.1` | `core/05_operational_criteria.md` | `Sub-question [Empirical]` | Orthogonality Metric Test |
+| `@OQ-5.1` | `core/05_operational_criteria.md` | `Sub-question [Formal]` | Orthogonality Circularity |
 | `@HAB-5.B` | `core/05_operational_criteria.md` | `Claim [Conjecture]` | Floor And Auditor Parity |
 | `@OQ-5.2` | `core/05_operational_criteria.md` | `Sub-question [Design]` | Auditor Capture Threshold |
+| `@OQ-5.3` | `core/05_operational_criteria.md` | `Sub-question [Conceptual]` | Parity Bootstrapping |
 | `@HAB-5.C` | `core/05_operational_criteria.md` | `Claim [Conjecture]` | Irreversible Action Limit |
 | `@HAB-6.0` | `core/06_falsifiability_hinges.md` | `Claim [Conjecture]` | Thesis Falsifiability Rules |
 | `@HAB-6.G` | `core/06_falsifiability_hinges.md` | `Gate [OR]` | Falsification Disjunction |
