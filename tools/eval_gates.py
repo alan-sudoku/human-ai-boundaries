@@ -19,24 +19,33 @@ def primary_alias(node_id: str, attrs: dict[str, Any]) -> str:
     return aliases[0] if aliases else node_id
 
 
+def _is_triggered(meta: dict[str, Any]) -> bool:
+    val = meta.get("triggered", "false")
+    if isinstance(val, bool):
+        return val
+    return str(val).strip().lower() == "true"
+
+
 def evaluate_graph(data: dict[str, Any]) -> dict[str, Any]:
     nodes: list[str] = data.get("nodes", [])
     attrs: dict[str, Any] = data.get("attrs", {})
     edges: list[list[str]] = data.get("edges", [])
 
+    node_set = set(nodes)
     refuted_by: dict[str, list[str]] = {n: [] for n in nodes}
     for src, dst, rel in edges:
-        if rel == "refutes" and dst in refuted_by:
+        if rel == "refutes" and src in node_set and dst in refuted_by:
             refuted_by[dst].append(src)
 
     memo: dict[str, tuple[bool, str]] = {}
     visiting: set[str] = set()
 
-    def eval_node(nid: str) -> tuple[bool, str]:
+    def eval_node(nid: str) -> tuple[bool, str, bool]:
         if nid in memo:
-            return memo[nid]
+            survives, reason = memo[nid]
+            return survives, reason, False
         if nid in visiting:
-            return True, "cycle_guard"
+            return True, "cycle_guard", True
         visiting.add(nid)
 
         info = attrs.get(nid, {})
@@ -46,49 +55,95 @@ def evaluate_graph(data: dict[str, Any]) -> dict[str, Any]:
         ntype = info.get("type", "")
         qualifier = info.get("qualifier")
         children: list[str] = info.get("children_ids") or []
+        tainted = False
 
         if status == "pruned":
             res = (False, "pruned")
         elif ntype == "Gate":
-            claim_children = [c for c in children if attrs.get(c, {}).get("type") in ("Claim", "Gate")]
-            if not claim_children:
-                res = (True, "empty_gate")
-            elif gate_role == "falsification":
-                # Falsification gate: child is triggered only when meta triggered == "true".
-                triggered = [
-                    primary_alias(c, attrs)
-                    for c in claim_children
-                    if (attrs.get(c, {}).get("metadata") or {}).get("triggered", "false") == "true"
-                ]
-                if qualifier == "OR":
-                    res = (
-                        len(triggered) == 0,
-                        "untriggered (not falsified)" if not triggered else f"FALSIFIED by: {', '.join(triggered)}",
-                    )
+            active_refuters: list[str] = []
+            for r in refuted_by.get(nid, []):
+                r_survives, _, r_tainted = eval_node(r)
+                tainted = tainted or r_tainted
+                if r_survives:
+                    active_refuters.append(primary_alias(r, attrs))
+
+            if active_refuters:
+                res = (False, f"refuted_by: {', '.join(active_refuters)}")
+            else:
+                claim_children = [c for c in children if attrs.get(c, {}).get("type") in ("Claim", "Gate")]
+                if not claim_children:
+                    res = (True, "empty_gate")
+                elif gate_role == "falsification":
+                    active_children = [
+                        c
+                        for c in claim_children
+                        if (attrs.get(c, {}).get("metadata") or {}).get("status", "active") != "pruned"
+                    ]
+                    if not active_children:
+                        res = (True, "empty_gate")
+                    else:
+                        triggered = [
+                            primary_alias(c, attrs)
+                            for c in active_children
+                            if _is_triggered(attrs.get(c, {}).get("metadata") or {})
+                        ]
+                        if qualifier == "OR":
+                            res = (
+                                len(triggered) == 0,
+                                "untriggered (not falsified)"
+                                if not triggered
+                                else f"FALSIFIED by: {', '.join(triggered)}",
+                            )
+                        elif qualifier == "AND":
+                            res = (
+                                len(triggered) < len(active_children),
+                                f"untriggered ({len(triggered)}/{len(active_children)} triggered)"
+                                if len(triggered) < len(active_children)
+                                else f"FALSIFIED by all: {', '.join(triggered)}",
+                            )
+                        else:
+                            res = (True, f"unknown_gate_qualifier:{qualifier}")
                 elif qualifier == "AND":
+                    failed: list[str] = []
+                    for c in claim_children:
+                        c_survives, _, c_tainted = eval_node(c)
+                        tainted = tainted or c_tainted
+                        if not c_survives:
+                            failed.append(primary_alias(c, attrs))
                     res = (
-                        len(triggered) < len(claim_children),
-                        f"untriggered ({len(triggered)}/{len(claim_children)} triggered)"
-                        if len(triggered) < len(claim_children)
-                        else f"FALSIFIED by all: {', '.join(triggered)}",
+                        len(failed) == 0,
+                        "all_children_survive" if not failed else f"failed: {', '.join(failed)}",
+                    )
+                elif qualifier == "OR":
+                    passing: list[str] = []
+                    for c in claim_children:
+                        c_survives, _, c_tainted = eval_node(c)
+                        tainted = tainted or c_tainted
+                        if c_survives:
+                            passing.append(primary_alias(c, attrs))
+                    res = (
+                        len(passing) > 0,
+                        f"active: {', '.join(passing)}" if passing else "all_children_failed",
                     )
                 else:
                     res = (True, f"unknown_gate_qualifier:{qualifier}")
-            elif qualifier == "AND":
-                failed = [primary_alias(c, attrs) for c in claim_children if not eval_node(c)[0]]
-                res = (len(failed) == 0, "all_children_survive" if not failed else f"failed: {', '.join(failed)}")
-            elif qualifier == "OR":
-                passing = [primary_alias(c, attrs) for c in claim_children if eval_node(c)[0]]
-                res = (len(passing) > 0, f"active: {', '.join(passing)}" if passing else "all_children_failed")
-            else:
-                res = (True, f"unknown_gate_qualifier:{qualifier}")
         else:
             child_gates = [c for c in children if attrs.get(c, {}).get("type") == "Gate"]
-            failed_gates = [primary_alias(g, attrs) for g in child_gates if not eval_node(g)[0]]
+            failed_gates: list[str] = []
+            for g in child_gates:
+                g_survives, _, g_tainted = eval_node(g)
+                tainted = tainted or g_tainted
+                if not g_survives:
+                    failed_gates.append(primary_alias(g, attrs))
             if failed_gates:
                 res = (False, f"gate_failed: {', '.join(failed_gates)}")
             else:
-                active_refuters = [primary_alias(r, attrs) for r in refuted_by.get(nid, []) if eval_node(r)[0]]
+                active_refuters = []
+                for r in refuted_by.get(nid, []):
+                    r_survives, _, r_tainted = eval_node(r)
+                    tainted = tainted or r_tainted
+                    if r_survives:
+                        active_refuters.append(primary_alias(r, attrs))
                 if active_refuters:
                     res = (False, f"refuted_by: {', '.join(active_refuters)}")
                 elif status == "scoped":
@@ -97,21 +152,24 @@ def evaluate_graph(data: dict[str, Any]) -> dict[str, Any]:
                     res = (True, "active")
 
         visiting.remove(nid)
-        memo[nid] = res
-        return res
+        if not tainted:
+            memo[nid] = res
+        return res[0], res[1], tainted
 
+    results: dict[str, tuple[bool, str]] = {}
     for n in nodes:
-        eval_node(n)
+        survives, reason, _ = eval_node(n)
+        results[n] = (survives, reason)
 
     gates = []
     for n in sorted(nodes, key=lambda x: primary_alias(x, attrs)):
         info = attrs.get(n, {})
         if info.get("type") == "Gate":
-            survives, reason = memo[n]
+            survives, reason = results[n]
             parent_id = info.get("parent_id")
             parent_alias = primary_alias(parent_id, attrs) if parent_id else "-"
-            parent_survives = memo[parent_id][0] if parent_id in memo else None
-            parent_reason = memo[parent_id][1] if parent_id in memo else "-"
+            parent_survives = results[parent_id][0] if parent_id in results else None
+            parent_reason = results[parent_id][1] if parent_id in results else "-"
             gate_role = (info.get("metadata") or {}).get("gate_role", "support")
             gates.append({
                 "gate": primary_alias(n, attrs),
@@ -129,7 +187,7 @@ def evaluate_graph(data: dict[str, Any]) -> dict[str, Any]:
     for n in sorted(nodes, key=lambda x: primary_alias(x, attrs)):
         info = attrs.get(n, {})
         if info.get("type") == "Attack":
-            survives, reason = memo[n]
+            survives, reason = results[n]
             targets = [primary_alias(dst, attrs) for src, dst, rel in edges if src == n and rel == "refutes"]
             attacks.append({
                 "attack": primary_alias(n, attrs),
@@ -187,8 +245,20 @@ def main() -> int:
     parser.add_argument("--json", action="store_true", help="Output machine-readable JSON.")
     args = parser.parse_args()
 
-    raw = open(args.input, encoding="utf-8").read() if args.input else sys.stdin.read()
-    data = json.loads(raw)
+    try:
+        if args.input:
+            with open(args.input, encoding="utf-8") as fh:
+                raw = fh.read()
+        else:
+            raw = sys.stdin.read()
+        data = json.loads(raw)
+    except OSError as exc:
+        print(f"Error reading input: {exc}", file=sys.stderr)
+        return 1
+    except json.JSONDecodeError as exc:
+        print(f"Error parsing JSON input: {exc}", file=sys.stderr)
+        return 1
+
     report = evaluate_graph(data)
 
     if args.json:

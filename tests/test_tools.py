@@ -88,6 +88,101 @@ class TestEvalGates(unittest.TestCase):
         self.assertTrue(gates["@G-AND"]["survives"])
         self.assertEqual(gates["@G-AND"]["reason"], "untriggered (1/2 triggered)")
 
+    def test_refutes_directly_targeting_gate(self) -> None:
+        data = {
+            "nodes": ["@a:1", "@g:1", "@c:1"],
+            "edges": [["@a:1", "@g:1", "refutes"]],
+            "attrs": {
+                "@a:1": {"type": "Attack", "aliases": ["@A1"]},
+                "@g:1": {"type": "Gate", "qualifier": "AND", "aliases": ["@G1"], "children_ids": ["@c:1"]},
+                "@c:1": {"type": "Claim", "aliases": ["@C1"]},
+            },
+        }
+        report = eval_gates.evaluate_graph(data)
+        self.assertFalse(report["gates"][0]["survives"])
+        self.assertEqual(report["gates"][0]["reason"], "refuted_by: @A1")
+
+    def test_falsification_ignores_pruned_and_accepts_bool_triggered(self) -> None:
+        data = {
+            "nodes": ["@g:pruned", "@c:pruned", "@g:bool", "@c:bool"],
+            "edges": [],
+            "attrs": {
+                "@g:pruned": {
+                    "type": "Gate",
+                    "qualifier": "OR",
+                    "aliases": ["@G-PRUNED"],
+                    "metadata": {"gate_role": "falsification"},
+                    "children_ids": ["@c:pruned"],
+                },
+                "@c:pruned": {
+                    "type": "Claim",
+                    "aliases": ["@C-PRUNED"],
+                    "metadata": {"status": "pruned", "triggered": "true"},
+                },
+                "@g:bool": {
+                    "type": "Gate",
+                    "qualifier": "OR",
+                    "aliases": ["@G-BOOL"],
+                    "metadata": {"gate_role": "falsification"},
+                    "children_ids": ["@c:bool"],
+                },
+                "@c:bool": {
+                    "type": "Claim",
+                    "aliases": ["@C-BOOL"],
+                    "metadata": {"triggered": True},
+                },
+            },
+        }
+        report = eval_gates.evaluate_graph(data)
+        gates = {g["gate"]: g for g in report["gates"]}
+        self.assertTrue(gates["@G-PRUNED"]["survives"])
+        self.assertEqual(gates["@G-PRUNED"]["reason"], "empty_gate")
+        self.assertFalse(gates["@G-BOOL"]["survives"])
+        self.assertEqual(gates["@G-BOOL"]["reason"], "FALSIFIED by: @C-BOOL")
+
+    def test_dangling_refutes_source_is_ignored(self) -> None:
+        data = {
+            "nodes": ["@g:1", "@c:1"],
+            "edges": [["@attack:missing", "@c:1", "refutes"]],
+            "attrs": {
+                "@g:1": {"type": "Gate", "qualifier": "AND", "aliases": ["@G1"], "children_ids": ["@c:1"]},
+                "@c:1": {"type": "Claim", "aliases": ["@C1"]},
+            },
+        }
+        report = eval_gates.evaluate_graph(data)
+        self.assertTrue(report["gates"][0]["survives"])
+        self.assertEqual(report["gates"][0]["reason"], "all_children_survive")
+
+    def test_mutual_refutation_cycle_is_order_independent(self) -> None:
+        attrs = {
+            "@a:1": {"type": "Attack", "aliases": ["@A"]},
+            "@a:2": {"type": "Attack", "aliases": ["@B"]},
+        }
+        edges = [["@a:1", "@a:2", "refutes"], ["@a:2", "@a:1", "refutes"]]
+        rep_ab = eval_gates.evaluate_graph({"nodes": ["@a:1", "@a:2"], "edges": edges, "attrs": attrs})
+        rep_ba = eval_gates.evaluate_graph({"nodes": ["@a:2", "@a:1"], "edges": edges, "attrs": attrs})
+        self.assertEqual(rep_ab["attacks"], rep_ba["attacks"])
+
+    def test_cli_handles_missing_file_and_invalid_json_cleanly(self) -> None:
+        proc_missing = subprocess.run(
+            [sys.executable, str(TOOLS_DIR / "eval_gates.py"), "--input", "/nonexistent/graph.json"],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(proc_missing.returncode, 1)
+        self.assertIn("Error reading input", proc_missing.stderr)
+        self.assertNotIn("Traceback", proc_missing.stderr)
+
+        proc_bad_json = subprocess.run(
+            [sys.executable, str(TOOLS_DIR / "eval_gates.py")],
+            input="{not-json",
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(proc_bad_json.returncode, 1)
+        self.assertIn("Error parsing JSON input", proc_bad_json.stderr)
+        self.assertNotIn("Traceback", proc_bad_json.stderr)
+
     def test_snapshot_invariants_and_cli_json(self) -> None:
         snapshot = REPO_ROOT / "dist" / "graph.json"
         proc = subprocess.run(
