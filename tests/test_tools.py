@@ -219,8 +219,8 @@ class TestEvalGates(unittest.TestCase):
             check=True,
         )
         report = json.loads(proc.stdout)
-        self.assertEqual(report["total_nodes"], 87)
-        self.assertEqual(report["total_edges"], 100)
+        self.assertEqual(report["total_nodes"], 92)
+        self.assertEqual(report["total_edges"], 105)
 
         attacks = {a["attack"]: a for a in report["attacks"]}
         self.assertTrue(attacks["@ATK-FTS"]["active_threat"])
@@ -235,7 +235,7 @@ class TestEvalGates(unittest.TestCase):
     def test_format_markdown(self) -> None:
         data = json.loads(self._export_live_graph_json())
         md = eval_gates.format_markdown(eval_gates.evaluate_graph(data))
-        self.assertIn("# Gate Survivability Report (87 nodes, 100 edges)", md)
+        self.assertIn("# Gate Survivability Report (92 nodes, 105 edges)", md)
         self.assertIn("## Adversarial Counter-Models", md)
         self.assertIn("`@ATK-FTS`", md)
 
