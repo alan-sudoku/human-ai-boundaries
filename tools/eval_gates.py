@@ -26,6 +26,56 @@ def _is_triggered(meta: dict[str, Any]) -> bool:
     return str(val).strip().lower() == "true"
 
 
+def _is_pruned(attrs: dict[str, Any], node_id: str) -> bool:
+    return (attrs.get(node_id, {}).get("metadata") or {}).get("status", "active") == "pruned"
+
+
+def _classify_epistemic_state(
+    survives: bool,
+    reason: str,
+    gate_role: str,
+    active_refuters: list[str],
+    neutralized_refuters: list[str],
+    open_oqs: list[str],
+) -> str:
+    """Classify a gate into an open-world epistemic state.
+
+    States:
+    - PRUNED: gate itself is marked metadata.status == "pruned".
+    - FALSIFIED: falsification gate failed because a falsification hinge fired (triggered: true).
+    - DEFEATED: gate failed due to direct refutation or failed children.
+    - CONTESTED: gate survives, and >=1 active (surviving, non-pruned) refuter targets a
+      non-pruned node within the gate's containment scope (gate, parent, or descendants).
+    - UNCONTESTED: gate survives, and zero refuters (active or neutralized) touch its scope.
+    - PROVISIONAL: gate survives, withstood >=1 neutralized refuter (no active refuters),
+      and has >0 open @OQ-* nodes probing its scope.
+    - WITHSTOOD: gate survives, withstood >=1 neutralized refuter (no active refuters),
+      and has 0 currently logged open @OQ-* nodes.
+    """
+    if not survives:
+        if reason == "pruned":
+            return "PRUNED"
+        if gate_role == "falsification" and reason.startswith("FALSIFIED"):
+            return "FALSIFIED"
+        return "DEFEATED"
+    if active_refuters:
+        return "CONTESTED"
+    if not neutralized_refuters:
+        return "UNCONTESTED"
+    if open_oqs:
+        return "PROVISIONAL"
+    return "WITHSTOOD"
+
+
+def _format_epistemic_label(gate: dict[str, Any]) -> str:
+    state = gate["epistemic_state"]
+    oq_count = len(gate["open_oqs"])
+    if state in ("CONTESTED", "PROVISIONAL", "UNCONTESTED") and oq_count > 0:
+        noun = "open OQ" if oq_count == 1 else "open OQs"
+        return f"{state} ({oq_count} {noun})"
+    return state
+
+
 def evaluate_graph(data: dict[str, Any]) -> dict[str, Any]:
     nodes: list[str] = data.get("nodes", [])
     attrs: dict[str, Any] = data.get("attrs", {})
@@ -33,9 +83,44 @@ def evaluate_graph(data: dict[str, Any]) -> dict[str, Any]:
 
     node_set = set(nodes)
     refuted_by: dict[str, list[str]] = {n: [] for n in nodes}
-    for src, dst, rel in edges:
-        if rel == "refutes" and src in node_set and dst in refuted_by:
+    probed_by: dict[str, list[str]] = {n: [] for n in nodes}
+    supported_by: dict[str, list[str]] = {n: [] for n in nodes}
+
+    for edge in edges:
+        if not isinstance(edge, (list, tuple)) or len(edge) != 3:
+            continue
+        src, dst, rel = edge
+        if src not in node_set or dst not in node_set:
+            continue
+        if rel == "refutes":
             refuted_by[dst].append(src)
+        elif rel == "probed_by":
+            probed_by[src].append(dst)
+        elif rel == "supported_by":
+            supported_by[src].append(dst)
+
+    def collect_gate_scope(gate_id: str, parent_id: str | None) -> set[str]:
+        """Collect non-pruned containment scope (gate, parent claim/attack, recursive children).
+
+        Cross-module Claim->Claim depends_on citations are intentionally excluded so
+        epistemic counts reflect direct containment scope rather than transitive citations.
+        Assumes at most one Gate per parent node (current repo invariant).
+        """
+        if _is_pruned(attrs, gate_id):
+            return set()
+        scope: set[str] = {gate_id}
+        if parent_id and parent_id in node_set and not _is_pruned(attrs, parent_id):
+            scope.add(parent_id)
+        stack: list[str] = [gate_id]
+        visited: set[str] = {gate_id}
+        while stack:
+            cur = stack.pop()
+            for nxt in attrs.get(cur, {}).get("children_ids") or []:
+                if nxt in node_set and nxt not in visited and not _is_pruned(attrs, nxt):
+                    visited.add(nxt)
+                    scope.add(nxt)
+                    stack.append(nxt)
+        return scope
 
     memo: dict[str, tuple[bool, str]] = {}
     visiting: set[str] = set()
@@ -161,6 +246,7 @@ def evaluate_graph(data: dict[str, Any]) -> dict[str, Any]:
         survives, reason, _ = eval_node(n)
         results[n] = (survives, reason)
 
+    scoped_oq_ids: set[str] = set()
     gates = []
     for n in sorted(nodes, key=lambda x: primary_alias(x, attrs)):
         info = attrs.get(n, {})
@@ -171,24 +257,73 @@ def evaluate_graph(data: dict[str, Any]) -> dict[str, Any]:
             parent_survives = results[parent_id][0] if parent_id in results else None
             parent_reason = results[parent_id][1] if parent_id in results else "-"
             gate_role = (info.get("metadata") or {}).get("gate_role", "support")
+
+            scope = collect_gate_scope(n, parent_id)
+            active_refuter_ids: set[str] = set()
+            neutralized_refuter_ids: set[str] = set()
+            oq_ids: set[str] = set()
+            evidence_ids: set[str] = set()
+
+            for member in scope:
+                for refuter in refuted_by.get(member, []):
+                    if _is_pruned(attrs, refuter):
+                        continue
+                    if results.get(refuter, (False, ""))[0]:
+                        active_refuter_ids.add(refuter)
+                    else:
+                        neutralized_refuter_ids.add(refuter)
+                for oq in probed_by.get(member, []):
+                    if attrs.get(oq, {}).get("type") == "Sub-question" and not _is_pruned(attrs, oq):
+                        oq_ids.add(oq)
+                for ev in supported_by.get(member, []):
+                    if attrs.get(ev, {}).get("type") == "Evidence" and not _is_pruned(attrs, ev):
+                        evidence_ids.add(ev)
+
+            scoped_oq_ids.update(oq_ids)
+            active_refuters = sorted({primary_alias(r, attrs) for r in active_refuter_ids})
+            neutralized_refuters = sorted({primary_alias(r, attrs) for r in neutralized_refuter_ids})
+            open_oqs = sorted({primary_alias(o, attrs) for o in oq_ids})
+            evidence_aliases = {primary_alias(e, attrs) for e in evidence_ids}
+            epistemic_state = _classify_epistemic_state(
+                survives, reason, gate_role, active_refuters, neutralized_refuters, open_oqs
+            )
+
             gates.append({
                 "gate": primary_alias(n, attrs),
                 "qualifier": info.get("qualifier"),
                 "role": gate_role,
                 "topic": info.get("topic"),
                 "survives": survives,
+                "epistemic_state": epistemic_state,
+                "active_refuters": active_refuters,
+                "neutralized_refuters": neutralized_refuters,
+                "open_oqs": open_oqs,
+                "evidence_count": len(evidence_aliases),
                 "reason": reason,
                 "parent": parent_alias,
                 "parent_survives": parent_survives,
                 "parent_reason": parent_reason,
             })
 
+    all_open_oq_ids = {
+        n
+        for n in nodes
+        if attrs.get(n, {}).get("type") == "Sub-question" and not _is_pruned(attrs, n)
+    }
+    unscoped_open_oqs = sorted({primary_alias(o, attrs) for o in (all_open_oq_ids - scoped_oq_ids)})
+
     attacks = []
     for n in sorted(nodes, key=lambda x: primary_alias(x, attrs)):
         info = attrs.get(n, {})
         if info.get("type") == "Attack":
             survives, reason = results[n]
-            targets = [primary_alias(dst, attrs) for src, dst, rel in edges if src == n and rel == "refutes"]
+            targets = [
+                primary_alias(dst, attrs)
+                for edge in edges
+                if isinstance(edge, (list, tuple)) and len(edge) == 3
+                for src, dst, rel in [edge]
+                if src == n and rel == "refutes"
+            ]
             attacks.append({
                 "attack": primary_alias(n, attrs),
                 "topic": info.get("topic"),
@@ -202,6 +337,7 @@ def evaluate_graph(data: dict[str, Any]) -> dict[str, Any]:
         "total_edges": len(edges),
         "gates": gates,
         "attacks": attacks,
+        "unscoped_open_oqs": unscoped_open_oqs,
     }
 
 
@@ -210,11 +346,15 @@ def format_markdown(report: dict[str, Any]) -> str:
         f"# Gate Survivability Report ({report['total_nodes']} nodes, {report['total_edges']} edges)",
         "",
         "## Gates",
-        "| Gate | Type | Role | Parent | Gate Status | Parent Status | Reason |",
-        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
+        "| Gate | Type | Role | Parent | Gate Status | Epistemic State | Refuters (A/N) | OQs | EV | Parent Status | Reason |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
     ]
     for g in report["gates"]:
         status = "SURVIVES" if g["survives"] else "DEFEATED"
+        epistemic = _format_epistemic_label(g)
+        refuters_cell = f"{len(g['active_refuters'])}/{len(g['neutralized_refuters'])}"
+        oq_cell = str(len(g["open_oqs"]))
+        ev_cell = str(g["evidence_count"])
         if g["parent_survives"] is None:
             pstatus = "-"
         elif g["parent_survives"]:
@@ -222,8 +362,16 @@ def format_markdown(report: dict[str, Any]) -> str:
         else:
             pstatus = f"DEFEATED ({g['parent_reason']})"
         lines.append(
-            f"| `{g['gate']}` | `{g['qualifier']}` | `{g['role']}` | `{g['parent']}` | **{status}** | {pstatus} | {g['reason']} |"
+            f"| `{g['gate']}` | `{g['qualifier']}` | `{g['role']}` | `{g['parent']}` | **{status}** | **{epistemic}** | {refuters_cell} | {oq_cell} | {ev_cell} | {pstatus} | {g['reason']} |"
         )
+
+    unscoped = report.get("unscoped_open_oqs") or []
+    if unscoped:
+        rendered = ", ".join(f"`{o}`" for o in unscoped)
+        lines.extend([
+            "",
+            f"_Note: Open OQs outside gate containment scopes: {rendered}._",
+        ])
 
     lines.extend([
         "",
