@@ -8,7 +8,7 @@ Quick reference for AI sessions inspecting, querying, or editing this `proseDAG`
 - `config/symbol_registry.md` — Canonical alias index (`91` ASCII-only aliases across `core/` and `attacks/`).
 - `core/01_boundary_primitives.md` .. `06_falsifiability_hinges.md` — Six standalone thesis modules.
 - `attacks/` — Zero-touch adversarial counter-models (`rival_01`–`rival_03`, `atk_false_ts_illusion`) and `TEMPLATE.md`.
-- `appendices/` — Non-edge `[ref: ...]` catalogs (`open_questions.md`, `threat_models.md`).
+- `appendices/` — Non-edge `[ref: ...]` catalogs (`open_questions.md`, `threat_models.md`, `retraction_log.md`).
 - `tools/prosedag_cli.py` — Vendored standalone `proseDAG` runner (MIT license in `tools/LICENSE.prosedag`; no `prosedag` install needed).
 - `tools/eval_gates.py` — Live `AND`/`OR` gate survivability and attack-status evaluator.
 - `tools/build_paper.py` — Compiles `core/01..06` into a linear Markdown paper via `proseDAG` export.
