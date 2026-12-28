@@ -1,6 +1,6 @@
 # Symbol Registry
 
-Canonical workspace alias registry for `human-ai-boundaries`. All 89 aliases are ASCII-only and globally unique across `core/` and `attacks/`.
+Canonical workspace alias registry for `human-ai-boundaries`. All 92 aliases are ASCII-only and globally unique across `core/` and `attacks/`.
 
 ## Namespace Conventions
 
@@ -46,6 +46,7 @@ Canonical workspace alias registry for `human-ai-boundaries`. All 89 aliases are
 | `@OQ-3.1` | `core/03_passive_domestication.md` | `Sub-question [Empirical]` | Atrophy Reversibility Horizon |
 | `@HAB-3.C` | `core/03_passive_domestication.md` | `Claim [Conjecture]` | Optimal Friction Boundary |
 | `@OQ-3.2` | `core/03_passive_domestication.md` | `Sub-question [Design]` | Friction Calibration Metrics |
+| `@OQ-3.4` | `core/03_passive_domestication.md` | `Sub-question [Empirical]` | Tension-Resolution Trade-off |
 | `@HAB-4.0` | `core/04_multi_ai_coordination.md` | `Claim [Conjecture]` | Multi-AI Coordination Trap |
 | `@HAB-4.G` | `core/04_multi_ai_coordination.md` | `Gate [AND]` | Dual Failure Structure |
 | `@HAB-4.A` | `core/04_multi_ai_coordination.md` | `Claim [Conjecture]` | Monolithic Lock-In Risk |

@@ -8,7 +8,7 @@ A modular, Git-native specification of operational human–AI boundaries structu
 
 - `AGENTS.md` — Onboarding guide and structural invariants for AI sessions inspecting or editing the graph.
 - `config/graph_config.json` — Active `proseDAG` ontology (node types, qualifiers, relations, `status`/`triggered`/`gate_role` metadata, containment defaults).
-- `config/symbol_registry.md` — Canonical workspace alias registry (`87` aliases: `@HAB-*`, `@EV-*`, `@OQ-*`, `@ATK-*`, `@REB-*`, `@<slug>-G`, `@<slug>-P*`).
+- `config/symbol_registry.md` — Canonical workspace alias registry (`92` aliases: `@HAB-*`, `@EV-*`, `@OQ-*`, `@ATK-*`, `@REB-*`, `@<slug>-G`, `@<slug>-P*`).
 - `core/` — Six standalone core modules (`01`–`06`) covering physical primitives, the verifiable split, passive domestication, multi-AI coordination, operational criteria, and falsifiability hinges.
 - `attacks/` — Zero-touch adversarial counter-models (`rival_01`–`rival_03`, `atk_false_ts_illusion`) and a copy-paste `TEMPLATE.md`.
 - `appendices/` — Indexed open-questions catalog (`open_questions.md`), operational threat models (`threat_models.md`), and retraction log (`retraction_log.md`).
