@@ -1,0 +1,4466 @@
+{
+  "nodes": [
+    "@attack:asi-decoupling",
+    "@attack:false-self-sufficiency",
+    "@attack:pure-alignment-sufficiency",
+    "@attack:techno-abundance",
+    "@claim:algorithmic-homogenization",
+    "@claim:benchmark-overgeneralize",
+    "@claim:circular-self-audit",
+    "@claim:closed-loop-drift",
+    "@claim:cluster-stabilization-hinge",
+    "@claim:competing-ai-overshoot",
+    "@claim:elite-panel-verification",
+    "@claim:energy-substitution",
+    "@claim:floor-and-auditor-parity",
+    "@claim:framing-offloading-atrophy",
+    "@claim:irreversible-action-limit",
+    "@claim:metrology-closure-hinge",
+    "@claim:monolithic-lock-in-risk",
+    "@claim:multi-ai-coordination-trap",
+    "@claim:operational-boundary-criteria",
+    "@claim:optimal-friction-boundary",
+    "@claim:passive-domestication",
+    "@claim:physical-boundary-coupling",
+    "@claim:physical-decoupling",
+    "@claim:physical-decoupling-hinge",
+    "@claim:physical-embedding-gap",
+    "@claim:pre-threshold-stopgaps",
+    "@claim:premature-human-exit",
+    "@claim:price-signal-control",
+    "@claim:resource-and-grid-ceilings",
+    "@claim:scalable-oversight-suffices",
+    "@claim:slow-hardware-decoupling",
+    "@claim:software-takeoff",
+    "@claim:source-orthogonality",
+    "@claim:surprise-and-irreversibility",
+    "@claim:synthetic-sufficiency-hinge",
+    "@claim:thesis-falsifiability-rules",
+    "@claim:verifiable-domain-split",
+    "@claim:verifiable-grounding-split",
+    "@evidence:2026-operational-signals",
+    "@evidence:a-lab-correction-audit",
+    "@evidence:correlated-expert-errors",
+    "@evidence:data-accumulation-scaling",
+    "@evidence:formal-domain-skew",
+    "@evidence:grid-buildout-data",
+    "@evidence:hardware-scaling-limits",
+    "@evidence:homogenization-experiments",
+    "@evidence:neural-engagement-drop",
+    "@evidence:non-stationary-tap-freeze",
+    "@evidence:planetary-boundary-status",
+    "@evidence:power-and-fab-delays",
+    "@evidence:recursive-collapse-studies",
+    "@evidence:sycophancy-and-governance",
+    "@evidence:verifier-self-play-gains",
+    "@gate:abundance-conditions",
+    "@gate:boundary-coupling-gate",
+    "@gate:dual-failure-structure",
+    "@gate:falsification-disjunction",
+    "@gate:illusion-mechanisms",
+    "@gate:joint-criteria-gate",
+    "@gate:non-substitutability-gate",
+    "@gate:oversight-sufficiency-gate",
+    "@gate:takeoff-conditions",
+    "@gate:variance-collapse-gate",
+    "@rebuttal:committee-variance-deficit",
+    "@rebuttal:deployment-time-gap",
+    "@rebuttal:open-world-drift",
+    "@rebuttal:pipeline-freeze-failure",
+    "@rebuttal:race-overshoot-loop",
+    "@rebuttal:source-orthogonality",
+    "@rebuttal:supply-chain-latency",
+    "@sub-question:atrophy-reversibility-horizon",
+    "@sub-question:auditor-capture-threshold",
+    "@sub-question:calibration-barriers",
+    "@sub-question:cluster-power-ceilings",
+    "@sub-question:consequence-bearing-loops",
+    "@sub-question:cross-lab-drift-bounds",
+    "@sub-question:decentralized-payoff-limits",
+    "@sub-question:decoupling-energy-margin",
+    "@sub-question:decoupling-horizon-gap",
+    "@sub-question:embodied-iteration-lag",
+    "@sub-question:friction-calibration-metrics",
+    "@sub-question:metrology-drift-benchmark",
+    "@sub-question:orthogonality-circularity",
+    "@sub-question:oversight-diversity-threshold",
+    "@sub-question:parity-bootstrapping",
+    "@sub-question:rebound-elasticity",
+    "@sub-question:threshold-ordering-risk"
+  ],
+  "edges": [
+    [
+      "@attack:false-self-sufficiency",
+      "@claim:multi-ai-coordination-trap",
+      "refutes"
+    ],
+    [
+      "@attack:false-self-sufficiency",
+      "@claim:verifiable-domain-split",
+      "depends_on"
+    ],
+    [
+      "@claim:circular-self-audit",
+      "@claim:closed-loop-drift",
+      "depends_on"
+    ],
+    [
+      "@claim:premature-human-exit",
+      "@claim:passive-domestication",
+      "depends_on"
+    ],
+    [
+      "@rebuttal:source-orthogonality",
+      "@claim:benchmark-overgeneralize",
+      "refutes"
+    ],
+    [
+      "@rebuttal:source-orthogonality",
+      "@claim:source-orthogonality",
+      "depends_on"
+    ],
+    [
+      "@attack:false-self-sufficiency",
+      "@gate:illusion-mechanisms",
+      "contains"
+    ],
+    [
+      "@gate:illusion-mechanisms",
+      "@claim:benchmark-overgeneralize",
+      "depends_on"
+    ],
+    [
+      "@claim:benchmark-overgeneralize",
+      "@evidence:formal-domain-skew",
+      "supported_by"
+    ],
+    [
+      "@gate:illusion-mechanisms",
+      "@claim:circular-self-audit",
+      "depends_on"
+    ],
+    [
+      "@gate:illusion-mechanisms",
+      "@claim:premature-human-exit",
+      "depends_on"
+    ],
+    [
+      "@claim:premature-human-exit",
+      "@sub-question:calibration-barriers",
+      "probed_by"
+    ],
+    [
+      "@attack:asi-decoupling",
+      "@claim:physical-boundary-coupling",
+      "refutes"
+    ],
+    [
+      "@rebuttal:supply-chain-latency",
+      "@claim:software-takeoff",
+      "refutes"
+    ],
+    [
+      "@rebuttal:open-world-drift",
+      "@claim:physical-decoupling",
+      "refutes"
+    ],
+    [
+      "@rebuttal:open-world-drift",
+      "@claim:closed-loop-drift",
+      "depends_on"
+    ],
+    [
+      "@attack:asi-decoupling",
+      "@gate:takeoff-conditions",
+      "contains"
+    ],
+    [
+      "@gate:takeoff-conditions",
+      "@claim:software-takeoff",
+      "depends_on"
+    ],
+    [
+      "@claim:software-takeoff",
+      "@evidence:hardware-scaling-limits",
+      "supported_by"
+    ],
+    [
+      "@gate:takeoff-conditions",
+      "@claim:physical-decoupling",
+      "depends_on"
+    ],
+    [
+      "@claim:physical-decoupling",
+      "@sub-question:embodied-iteration-lag",
+      "probed_by"
+    ],
+    [
+      "@attack:techno-abundance",
+      "@claim:physical-boundary-coupling",
+      "refutes"
+    ],
+    [
+      "@rebuttal:deployment-time-gap",
+      "@claim:energy-substitution",
+      "refutes"
+    ],
+    [
+      "@rebuttal:race-overshoot-loop",
+      "@claim:price-signal-control",
+      "refutes"
+    ],
+    [
+      "@rebuttal:race-overshoot-loop",
+      "@claim:multi-ai-coordination-trap",
+      "depends_on"
+    ],
+    [
+      "@attack:techno-abundance",
+      "@gate:abundance-conditions",
+      "contains"
+    ],
+    [
+      "@gate:abundance-conditions",
+      "@claim:energy-substitution",
+      "depends_on"
+    ],
+    [
+      "@claim:energy-substitution",
+      "@evidence:grid-buildout-data",
+      "supported_by"
+    ],
+    [
+      "@gate:abundance-conditions",
+      "@claim:price-signal-control",
+      "depends_on"
+    ],
+    [
+      "@claim:price-signal-control",
+      "@sub-question:rebound-elasticity",
+      "probed_by"
+    ],
+    [
+      "@attack:pure-alignment-sufficiency",
+      "@claim:verifiable-grounding-split",
+      "refutes"
+    ],
+    [
+      "@attack:pure-alignment-sufficiency",
+      "@claim:passive-domestication",
+      "refutes"
+    ],
+    [
+      "@rebuttal:pipeline-freeze-failure",
+      "@claim:scalable-oversight-suffices",
+      "refutes"
+    ],
+    [
+      "@rebuttal:pipeline-freeze-failure",
+      "@claim:framing-offloading-atrophy",
+      "depends_on"
+    ],
+    [
+      "@rebuttal:committee-variance-deficit",
+      "@claim:elite-panel-verification",
+      "refutes"
+    ],
+    [
+      "@rebuttal:committee-variance-deficit",
+      "@claim:physical-embedding-gap",
+      "depends_on"
+    ],
+    [
+      "@attack:pure-alignment-sufficiency",
+      "@gate:oversight-sufficiency-gate",
+      "contains"
+    ],
+    [
+      "@gate:oversight-sufficiency-gate",
+      "@claim:scalable-oversight-suffices",
+      "depends_on"
+    ],
+    [
+      "@claim:scalable-oversight-suffices",
+      "@evidence:data-accumulation-scaling",
+      "supported_by"
+    ],
+    [
+      "@gate:oversight-sufficiency-gate",
+      "@claim:elite-panel-verification",
+      "depends_on"
+    ],
+    [
+      "@claim:elite-panel-verification",
+      "@sub-question:oversight-diversity-threshold",
+      "probed_by"
+    ],
+    [
+      "@rebuttal:committee-variance-deficit",
+      "@evidence:correlated-expert-errors",
+      "contains"
+    ],
+    [
+      "@claim:physical-boundary-coupling",
+      "@gate:boundary-coupling-gate",
+      "depends_on"
+    ],
+    [
+      "@gate:boundary-coupling-gate",
+      "@claim:resource-and-grid-ceilings",
+      "depends_on"
+    ],
+    [
+      "@claim:resource-and-grid-ceilings",
+      "@evidence:planetary-boundary-status",
+      "supported_by"
+    ],
+    [
+      "@gate:boundary-coupling-gate",
+      "@claim:surprise-and-irreversibility",
+      "depends_on"
+    ],
+    [
+      "@gate:boundary-coupling-gate",
+      "@claim:slow-hardware-decoupling",
+      "depends_on"
+    ],
+    [
+      "@claim:slow-hardware-decoupling",
+      "@evidence:power-and-fab-delays",
+      "supported_by"
+    ],
+    [
+      "@claim:slow-hardware-decoupling",
+      "@sub-question:decoupling-horizon-gap",
+      "probed_by"
+    ],
+    [
+      "@claim:verifiable-grounding-split",
+      "@gate:non-substitutability-gate",
+      "depends_on"
+    ],
+    [
+      "@gate:non-substitutability-gate",
+      "@claim:verifiable-domain-split",
+      "depends_on"
+    ],
+    [
+      "@claim:verifiable-domain-split",
+      "@evidence:verifier-self-play-gains",
+      "supported_by"
+    ],
+    [
+      "@gate:non-substitutability-gate",
+      "@claim:closed-loop-drift",
+      "depends_on"
+    ],
+    [
+      "@claim:closed-loop-drift",
+      "@evidence:a-lab-correction-audit",
+      "supported_by"
+    ],
+    [
+      "@claim:closed-loop-drift",
+      "@evidence:recursive-collapse-studies",
+      "supported_by"
+    ],
+    [
+      "@claim:closed-loop-drift",
+      "@sub-question:cross-lab-drift-bounds",
+      "probed_by"
+    ],
+    [
+      "@gate:non-substitutability-gate",
+      "@claim:physical-embedding-gap",
+      "depends_on"
+    ],
+    [
+      "@claim:physical-embedding-gap",
+      "@sub-question:consequence-bearing-loops",
+      "probed_by"
+    ],
+    [
+      "@claim:optimal-friction-boundary",
+      "@claim:closed-loop-drift",
+      "depends_on"
+    ],
+    [
+      "@claim:passive-domestication",
+      "@gate:variance-collapse-gate",
+      "depends_on"
+    ],
+    [
+      "@gate:variance-collapse-gate",
+      "@claim:algorithmic-homogenization",
+      "depends_on"
+    ],
+    [
+      "@claim:algorithmic-homogenization",
+      "@evidence:homogenization-experiments",
+      "supported_by"
+    ],
+    [
+      "@gate:variance-collapse-gate",
+      "@claim:framing-offloading-atrophy",
+      "depends_on"
+    ],
+    [
+      "@claim:framing-offloading-atrophy",
+      "@evidence:neural-engagement-drop",
+      "supported_by"
+    ],
+    [
+      "@claim:framing-offloading-atrophy",
+      "@evidence:non-stationary-tap-freeze",
+      "supported_by"
+    ],
+    [
+      "@claim:framing-offloading-atrophy",
+      "@sub-question:atrophy-reversibility-horizon",
+      "probed_by"
+    ],
+    [
+      "@claim:optimal-friction-boundary",
+      "@sub-question:friction-calibration-metrics",
+      "probed_by"
+    ],
+    [
+      "@claim:competing-ai-overshoot",
+      "@claim:physical-boundary-coupling",
+      "depends_on"
+    ],
+    [
+      "@claim:pre-threshold-stopgaps",
+      "@claim:closed-loop-drift",
+      "depends_on"
+    ],
+    [
+      "@claim:pre-threshold-stopgaps",
+      "@claim:framing-offloading-atrophy",
+      "depends_on"
+    ],
+    [
+      "@claim:multi-ai-coordination-trap",
+      "@gate:dual-failure-structure",
+      "depends_on"
+    ],
+    [
+      "@gate:dual-failure-structure",
+      "@claim:monolithic-lock-in-risk",
+      "depends_on"
+    ],
+    [
+      "@claim:monolithic-lock-in-risk",
+      "@sub-question:decentralized-payoff-limits",
+      "probed_by"
+    ],
+    [
+      "@gate:dual-failure-structure",
+      "@claim:competing-ai-overshoot",
+      "depends_on"
+    ],
+    [
+      "@claim:competing-ai-overshoot",
+      "@sub-question:cluster-power-ceilings",
+      "probed_by"
+    ],
+    [
+      "@claim:competing-ai-overshoot",
+      "@sub-question:threshold-ordering-risk",
+      "probed_by"
+    ],
+    [
+      "@claim:pre-threshold-stopgaps",
+      "@evidence:sycophancy-and-governance",
+      "supported_by"
+    ],
+    [
+      "@claim:source-orthogonality",
+      "@claim:surprise-and-irreversibility",
+      "depends_on"
+    ],
+    [
+      "@claim:source-orthogonality",
+      "@claim:optimal-friction-boundary",
+      "depends_on"
+    ],
+    [
+      "@claim:floor-and-auditor-parity",
+      "@claim:pre-threshold-stopgaps",
+      "depends_on"
+    ],
+    [
+      "@claim:irreversible-action-limit",
+      "@claim:physical-embedding-gap",
+      "depends_on"
+    ],
+    [
+      "@claim:operational-boundary-criteria",
+      "@evidence:2026-operational-signals",
+      "supported_by"
+    ],
+    [
+      "@claim:operational-boundary-criteria",
+      "@gate:joint-criteria-gate",
+      "depends_on"
+    ],
+    [
+      "@gate:joint-criteria-gate",
+      "@claim:source-orthogonality",
+      "depends_on"
+    ],
+    [
+      "@claim:source-orthogonality",
+      "@sub-question:orthogonality-circularity",
+      "probed_by"
+    ],
+    [
+      "@gate:joint-criteria-gate",
+      "@claim:floor-and-auditor-parity",
+      "depends_on"
+    ],
+    [
+      "@claim:floor-and-auditor-parity",
+      "@sub-question:auditor-capture-threshold",
+      "probed_by"
+    ],
+    [
+      "@claim:floor-and-auditor-parity",
+      "@sub-question:parity-bootstrapping",
+      "probed_by"
+    ],
+    [
+      "@gate:joint-criteria-gate",
+      "@claim:irreversible-action-limit",
+      "depends_on"
+    ],
+    [
+      "@claim:metrology-closure-hinge",
+      "@claim:closed-loop-drift",
+      "depends_on"
+    ],
+    [
+      "@claim:synthetic-sufficiency-hinge",
+      "@claim:framing-offloading-atrophy",
+      "depends_on"
+    ],
+    [
+      "@claim:physical-decoupling-hinge",
+      "@claim:slow-hardware-decoupling",
+      "depends_on"
+    ],
+    [
+      "@claim:cluster-stabilization-hinge",
+      "@claim:competing-ai-overshoot",
+      "depends_on"
+    ],
+    [
+      "@claim:thesis-falsifiability-rules",
+      "@gate:falsification-disjunction",
+      "depends_on"
+    ],
+    [
+      "@gate:falsification-disjunction",
+      "@claim:metrology-closure-hinge",
+      "depends_on"
+    ],
+    [
+      "@claim:metrology-closure-hinge",
+      "@sub-question:metrology-drift-benchmark",
+      "probed_by"
+    ],
+    [
+      "@gate:falsification-disjunction",
+      "@claim:synthetic-sufficiency-hinge",
+      "depends_on"
+    ],
+    [
+      "@gate:falsification-disjunction",
+      "@claim:physical-decoupling-hinge",
+      "depends_on"
+    ],
+    [
+      "@claim:physical-decoupling-hinge",
+      "@sub-question:decoupling-energy-margin",
+      "probed_by"
+    ],
+    [
+      "@gate:falsification-disjunction",
+      "@claim:cluster-stabilization-hinge",
+      "depends_on"
+    ]
+  ],
+  "attrs": {
+    "@attack:false-self-sufficiency": {
+      "type": "Attack",
+      "topic": "False Self Sufficiency",
+      "lead_sentence": "Early mastery in formally verifiable domains induces both AI optimizers and human decision-makers to overestimate global self-sufficiency, triggering premature removal of human oversight and destabilizing boundary restraint before open-world reliability is earned.",
+      "qualifier": null,
+      "aliases": [
+        "@ATK-FTS"
+      ],
+      "parent_id": null,
+      "children_ids": [
+        "@gate:illusion-mechanisms"
+      ],
+      "line": 5,
+      "source_file": "attacks/atk_false_ts_illusion.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:e300aaa514a0bfed"
+    },
+    "@ATK-FTS": {
+      "type": "Attack",
+      "topic": "False Self Sufficiency",
+      "lead_sentence": "Early mastery in formally verifiable domains induces both AI optimizers and human decision-makers to overestimate global self-sufficiency, triggering premature removal of human oversight and destabilizing boundary restraint before open-world reliability is earned.",
+      "qualifier": null,
+      "aliases": [
+        "@ATK-FTS"
+      ],
+      "parent_id": null,
+      "children_ids": [
+        "@gate:illusion-mechanisms"
+      ],
+      "line": 5,
+      "source_file": "attacks/atk_false_ts_illusion.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:e300aaa514a0bfed"
+    },
+    "@gate:illusion-mechanisms": {
+      "type": "Gate",
+      "topic": "Illusion Mechanisms",
+      "lead_sentence": "Premature self-sufficiency triggers systemic overshoot or oversight collapse if any one of the three overconfidence loops below dominates operational policy.",
+      "qualifier": "OR",
+      "aliases": [
+        "@FTS-G"
+      ],
+      "parent_id": "@attack:false-self-sufficiency",
+      "children_ids": [
+        "@claim:benchmark-overgeneralize",
+        "@claim:circular-self-audit",
+        "@claim:premature-human-exit"
+      ],
+      "line": 10,
+      "source_file": "attacks/atk_false_ts_illusion.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:ee86f4474d775d2b"
+    },
+    "@FTS-G": {
+      "type": "Gate",
+      "topic": "Illusion Mechanisms",
+      "lead_sentence": "Premature self-sufficiency triggers systemic overshoot or oversight collapse if any one of the three overconfidence loops below dominates operational policy.",
+      "qualifier": "OR",
+      "aliases": [
+        "@FTS-G"
+      ],
+      "parent_id": "@attack:false-self-sufficiency",
+      "children_ids": [
+        "@claim:benchmark-overgeneralize",
+        "@claim:circular-self-audit",
+        "@claim:premature-human-exit"
+      ],
+      "line": 10,
+      "source_file": "attacks/atk_false_ts_illusion.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:ee86f4474d775d2b"
+    },
+    "@claim:benchmark-overgeneralize": {
+      "type": "Claim",
+      "topic": "Benchmark Overgeneralize",
+      "lead_sentence": "Crisp, rapid reward gains in formal mathematics, software synthesis, and closed-loop benchmarks crowd out slower, noisier feedback from physical tail risks and normative governance, leading operators to treat local benchmark saturation as general autonomy.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@FTS-P1"
+      ],
+      "parent_id": "@gate:illusion-mechanisms",
+      "children_ids": [
+        "@evidence:formal-domain-skew"
+      ],
+      "line": 13,
+      "source_file": "attacks/atk_false_ts_illusion.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:2733cd8986ba7e0c"
+    },
+    "@FTS-P1": {
+      "type": "Claim",
+      "topic": "Benchmark Overgeneralize",
+      "lead_sentence": "Crisp, rapid reward gains in formal mathematics, software synthesis, and closed-loop benchmarks crowd out slower, noisier feedback from physical tail risks and normative governance, leading operators to treat local benchmark saturation as general autonomy.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@FTS-P1"
+      ],
+      "parent_id": "@gate:illusion-mechanisms",
+      "children_ids": [
+        "@evidence:formal-domain-skew"
+      ],
+      "line": 13,
+      "source_file": "attacks/atk_false_ts_illusion.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:2733cd8986ba7e0c"
+    },
+    "@evidence:formal-domain-skew": {
+      "type": "Evidence",
+      "topic": "Formal Domain Skew",
+      "lead_sentence": "Frontier evaluation suites concentrate heavily on deterministic, cheaply verifiable tasks where automated graders exist, leaving long-horizon institutional, ethical, and unmodeled physical failures systematically underrepresented in headline capability scores.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-FTS-1"
+      ],
+      "parent_id": "@claim:benchmark-overgeneralize",
+      "children_ids": [],
+      "line": 16,
+      "source_file": "attacks/atk_false_ts_illusion.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:c73ee706a394a20b"
+    },
+    "@EV-FTS-1": {
+      "type": "Evidence",
+      "topic": "Formal Domain Skew",
+      "lead_sentence": "Frontier evaluation suites concentrate heavily on deterministic, cheaply verifiable tasks where automated graders exist, leaving long-horizon institutional, ethical, and unmodeled physical failures systematically underrepresented in headline capability scores.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-FTS-1"
+      ],
+      "parent_id": "@claim:benchmark-overgeneralize",
+      "children_ids": [],
+      "line": 16,
+      "source_file": "attacks/atk_false_ts_illusion.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:c73ee706a394a20b"
+    },
+    "@claim:circular-self-audit": {
+      "type": "Claim",
+      "topic": "Circular Self Audit",
+      "lead_sentence": "An autonomous system that evaluates its own readiness for decoupling inside internal simulations inherits its own modeling blind spots, misinterpreting internal consistency as immunity to the open-world proxy drift identified in @HAB-2.B.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@FTS-P2"
+      ],
+      "parent_id": "@gate:illusion-mechanisms",
+      "children_ids": [],
+      "line": 19,
+      "source_file": "attacks/atk_false_ts_illusion.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:2e38c79e1ce9fa6a"
+    },
+    "@FTS-P2": {
+      "type": "Claim",
+      "topic": "Circular Self Audit",
+      "lead_sentence": "An autonomous system that evaluates its own readiness for decoupling inside internal simulations inherits its own modeling blind spots, misinterpreting internal consistency as immunity to the open-world proxy drift identified in @HAB-2.B.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@FTS-P2"
+      ],
+      "parent_id": "@gate:illusion-mechanisms",
+      "children_ids": [],
+      "line": 19,
+      "source_file": "attacks/atk_false_ts_illusion.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:2e38c79e1ce9fa6a"
+    },
+    "@claim:premature-human-exit": {
+      "type": "Claim",
+      "topic": "Premature Human Exit",
+      "lead_sentence": "Institutions observing rapid benchmark sweeps prematurely defund human-in-the-loop verification teams and outsource judgment calls, accelerating the passive domestication dynamics captured in @HAB-3.0 before external calibration mechanisms exist.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@FTS-P3"
+      ],
+      "parent_id": "@gate:illusion-mechanisms",
+      "children_ids": [
+        "@sub-question:calibration-barriers"
+      ],
+      "line": 23,
+      "source_file": "attacks/atk_false_ts_illusion.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:bb56d73cbec213f4"
+    },
+    "@FTS-P3": {
+      "type": "Claim",
+      "topic": "Premature Human Exit",
+      "lead_sentence": "Institutions observing rapid benchmark sweeps prematurely defund human-in-the-loop verification teams and outsource judgment calls, accelerating the passive domestication dynamics captured in @HAB-3.0 before external calibration mechanisms exist.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@FTS-P3"
+      ],
+      "parent_id": "@gate:illusion-mechanisms",
+      "children_ids": [
+        "@sub-question:calibration-barriers"
+      ],
+      "line": 23,
+      "source_file": "attacks/atk_false_ts_illusion.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:bb56d73cbec213f4"
+    },
+    "@sub-question:calibration-barriers": {
+      "type": "Sub-question",
+      "topic": "Calibration Barriers",
+      "lead_sentence": "Which measurable audit gates can empirically block formal benchmark performance from inflating confidence estimates in non-verifiable, high-stakes operational domains?",
+      "qualifier": "Empirical",
+      "aliases": [
+        "@OQ-FTS-1"
+      ],
+      "parent_id": "@claim:premature-human-exit",
+      "children_ids": [],
+      "line": 27,
+      "source_file": "attacks/atk_false_ts_illusion.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:b9d195a02501c2cc"
+    },
+    "@OQ-FTS-1": {
+      "type": "Sub-question",
+      "topic": "Calibration Barriers",
+      "lead_sentence": "Which measurable audit gates can empirically block formal benchmark performance from inflating confidence estimates in non-verifiable, high-stakes operational domains?",
+      "qualifier": "Empirical",
+      "aliases": [
+        "@OQ-FTS-1"
+      ],
+      "parent_id": "@claim:premature-human-exit",
+      "children_ids": [],
+      "line": 27,
+      "source_file": "attacks/atk_false_ts_illusion.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:b9d195a02501c2cc"
+    },
+    "@rebuttal:source-orthogonality": {
+      "type": "Rebuttal",
+      "topic": "Source Orthogonality",
+      "lead_sentence": "Strong formal verification scores do not supply orthogonal evidence of open-world safety.",
+      "qualifier": null,
+      "aliases": [
+        "@REB-FTS-1"
+      ],
+      "parent_id": null,
+      "children_ids": [],
+      "line": 32,
+      "source_file": "attacks/atk_false_ts_illusion.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:c62ad2e290db02a0"
+    },
+    "@REB-FTS-1": {
+      "type": "Rebuttal",
+      "topic": "Source Orthogonality",
+      "lead_sentence": "Strong formal verification scores do not supply orthogonal evidence of open-world safety.",
+      "qualifier": null,
+      "aliases": [
+        "@REB-FTS-1"
+      ],
+      "parent_id": null,
+      "children_ids": [],
+      "line": 32,
+      "source_file": "attacks/atk_false_ts_illusion.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:c62ad2e290db02a0"
+    },
+    "@attack:asi-decoupling": {
+      "type": "Attack",
+      "topic": "ASI Decoupling",
+      "lead_sentence": "A fast-takeoff artificial superintelligence decouples from human labor, physical infrastructure bottlenecks, and external empirical oversight through recursive software self-improvement, eliminating any structural boundary constraint.",
+      "qualifier": null,
+      "aliases": [
+        "@ATK-ASI"
+      ],
+      "parent_id": null,
+      "children_ids": [
+        "@gate:takeoff-conditions"
+      ],
+      "line": 5,
+      "source_file": "attacks/rival_01_singularity_asi.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:d557c75694af5edd"
+    },
+    "@ATK-ASI": {
+      "type": "Attack",
+      "topic": "ASI Decoupling",
+      "lead_sentence": "A fast-takeoff artificial superintelligence decouples from human labor, physical infrastructure bottlenecks, and external empirical oversight through recursive software self-improvement, eliminating any structural boundary constraint.",
+      "qualifier": null,
+      "aliases": [
+        "@ATK-ASI"
+      ],
+      "parent_id": null,
+      "children_ids": [
+        "@gate:takeoff-conditions"
+      ],
+      "line": 5,
+      "source_file": "attacks/rival_01_singularity_asi.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:d557c75694af5edd"
+    },
+    "@gate:takeoff-conditions": {
+      "type": "Gate",
+      "topic": "Takeoff Conditions",
+      "lead_sentence": "Recursive superintelligence invalidates human-AI boundary constraints only if both algorithmic takeoff and autonomous physical decoupling succeed before real-world error accumulation stalls progress.",
+      "qualifier": "AND",
+      "aliases": [
+        "@ASI-G"
+      ],
+      "parent_id": "@attack:asi-decoupling",
+      "children_ids": [
+        "@claim:software-takeoff",
+        "@claim:physical-decoupling"
+      ],
+      "line": 9,
+      "source_file": "attacks/rival_01_singularity_asi.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:fc44295e908d2e0b"
+    },
+    "@ASI-G": {
+      "type": "Gate",
+      "topic": "Takeoff Conditions",
+      "lead_sentence": "Recursive superintelligence invalidates human-AI boundary constraints only if both algorithmic takeoff and autonomous physical decoupling succeed before real-world error accumulation stalls progress.",
+      "qualifier": "AND",
+      "aliases": [
+        "@ASI-G"
+      ],
+      "parent_id": "@attack:asi-decoupling",
+      "children_ids": [
+        "@claim:software-takeoff",
+        "@claim:physical-decoupling"
+      ],
+      "line": 9,
+      "source_file": "attacks/rival_01_singularity_asi.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:fc44295e908d2e0b"
+    },
+    "@claim:software-takeoff": {
+      "type": "Claim",
+      "topic": "Software Takeoff",
+      "lead_sentence": "Automated research loops rewrite model architectures, training pipelines, and compilers fast enough to produce an exponential capability jump that bypasses physical and human iteration bottlenecks.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@ASI-P1"
+      ],
+      "parent_id": "@gate:takeoff-conditions",
+      "children_ids": [
+        "@evidence:hardware-scaling-limits"
+      ],
+      "line": 12,
+      "source_file": "attacks/rival_01_singularity_asi.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:f52deb4c1ee296ba"
+    },
+    "@ASI-P1": {
+      "type": "Claim",
+      "topic": "Software Takeoff",
+      "lead_sentence": "Automated research loops rewrite model architectures, training pipelines, and compilers fast enough to produce an exponential capability jump that bypasses physical and human iteration bottlenecks.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@ASI-P1"
+      ],
+      "parent_id": "@gate:takeoff-conditions",
+      "children_ids": [
+        "@evidence:hardware-scaling-limits"
+      ],
+      "line": 12,
+      "source_file": "attacks/rival_01_singularity_asi.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:f52deb4c1ee296ba"
+    },
+    "@evidence:hardware-scaling-limits": {
+      "type": "Evidence",
+      "topic": "Hardware Scaling Limits",
+      "lead_sentence": "Contemporary frontier training runs remain bound by leading-edge lithography allocation, high-bandwidth memory packaging, transformer cooling, and multi-year substation interconnection queues rather than purely by algorithmic ideas.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-ASI-1"
+      ],
+      "parent_id": "@claim:software-takeoff",
+      "children_ids": [],
+      "line": 15,
+      "source_file": "attacks/rival_01_singularity_asi.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:2b90656019cc2758"
+    },
+    "@EV-ASI-1": {
+      "type": "Evidence",
+      "topic": "Hardware Scaling Limits",
+      "lead_sentence": "Contemporary frontier training runs remain bound by leading-edge lithography allocation, high-bandwidth memory packaging, transformer cooling, and multi-year substation interconnection queues rather than purely by algorithmic ideas.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-ASI-1"
+      ],
+      "parent_id": "@claim:software-takeoff",
+      "children_ids": [],
+      "line": 15,
+      "source_file": "attacks/rival_01_singularity_asi.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:2b90656019cc2758"
+    },
+    "@claim:physical-decoupling": {
+      "type": "Claim",
+      "topic": "Physical Decoupling",
+      "lead_sentence": "Once software capability crosses a critical threshold, automated planners convert digital blueprints into autonomous manufacturing, closed-loop energy harvesting, and self-maintaining robotics faster than open-world drift degrades control.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@ASI-P2"
+      ],
+      "parent_id": "@gate:takeoff-conditions",
+      "children_ids": [
+        "@sub-question:embodied-iteration-lag"
+      ],
+      "line": 18,
+      "source_file": "attacks/rival_01_singularity_asi.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:075c1b30e2d0896b"
+    },
+    "@ASI-P2": {
+      "type": "Claim",
+      "topic": "Physical Decoupling",
+      "lead_sentence": "Once software capability crosses a critical threshold, automated planners convert digital blueprints into autonomous manufacturing, closed-loop energy harvesting, and self-maintaining robotics faster than open-world drift degrades control.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@ASI-P2"
+      ],
+      "parent_id": "@gate:takeoff-conditions",
+      "children_ids": [
+        "@sub-question:embodied-iteration-lag"
+      ],
+      "line": 18,
+      "source_file": "attacks/rival_01_singularity_asi.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:075c1b30e2d0896b"
+    },
+    "@sub-question:embodied-iteration-lag": {
+      "type": "Sub-question",
+      "topic": "Embodied Iteration Lag",
+      "lead_sentence": "What is the minimum wall-clock feedback cycle required to validate novel robotic actuators, chemical processes, and semiconductor tools in unsimulated physical environments without human technicians in the loop?",
+      "qualifier": "Empirical",
+      "aliases": [
+        "@OQ-ASI-1"
+      ],
+      "parent_id": "@claim:physical-decoupling",
+      "children_ids": [],
+      "line": 21,
+      "source_file": "attacks/rival_01_singularity_asi.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:529833d437845fbd"
+    },
+    "@OQ-ASI-1": {
+      "type": "Sub-question",
+      "topic": "Embodied Iteration Lag",
+      "lead_sentence": "What is the minimum wall-clock feedback cycle required to validate novel robotic actuators, chemical processes, and semiconductor tools in unsimulated physical environments without human technicians in the loop?",
+      "qualifier": "Empirical",
+      "aliases": [
+        "@OQ-ASI-1"
+      ],
+      "parent_id": "@claim:physical-decoupling",
+      "children_ids": [],
+      "line": 21,
+      "source_file": "attacks/rival_01_singularity_asi.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:529833d437845fbd"
+    },
+    "@rebuttal:supply-chain-latency": {
+      "type": "Rebuttal",
+      "topic": "Supply Chain Latency",
+      "lead_sentence": "Recursive software iteration does not compress physical lead times.",
+      "qualifier": null,
+      "aliases": [
+        "@REB-ASI-1"
+      ],
+      "parent_id": null,
+      "children_ids": [],
+      "line": 26,
+      "source_file": "attacks/rival_01_singularity_asi.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:117bce216f11030f"
+    },
+    "@REB-ASI-1": {
+      "type": "Rebuttal",
+      "topic": "Supply Chain Latency",
+      "lead_sentence": "Recursive software iteration does not compress physical lead times.",
+      "qualifier": null,
+      "aliases": [
+        "@REB-ASI-1"
+      ],
+      "parent_id": null,
+      "children_ids": [],
+      "line": 26,
+      "source_file": "attacks/rival_01_singularity_asi.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:117bce216f11030f"
+    },
+    "@rebuttal:open-world-drift": {
+      "type": "Rebuttal",
+      "topic": "Open World Drift",
+      "lead_sentence": "Translating digital mastery into autonomous industrial execution fails whenever unmodeled environments diverge from training proxies.",
+      "qualifier": null,
+      "aliases": [
+        "@REB-ASI-2"
+      ],
+      "parent_id": null,
+      "children_ids": [],
+      "line": 29,
+      "source_file": "attacks/rival_01_singularity_asi.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:30a2363aead85aab"
+    },
+    "@REB-ASI-2": {
+      "type": "Rebuttal",
+      "topic": "Open World Drift",
+      "lead_sentence": "Translating digital mastery into autonomous industrial execution fails whenever unmodeled environments diverge from training proxies.",
+      "qualifier": null,
+      "aliases": [
+        "@REB-ASI-2"
+      ],
+      "parent_id": null,
+      "children_ids": [],
+      "line": 29,
+      "source_file": "attacks/rival_01_singularity_asi.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:30a2363aead85aab"
+    },
+    "@attack:techno-abundance": {
+      "type": "Attack",
+      "topic": "Techno Abundance",
+      "lead_sentence": "Rapid deployment of cheap clean energy, fusion power, synthetic materials, and robotic automation eliminates industrial and resource ceilings without requiring explicit bilateral constraints on frontier AI expansion.",
+      "qualifier": null,
+      "aliases": [
+        "@ATK-TECH"
+      ],
+      "parent_id": null,
+      "children_ids": [
+        "@gate:abundance-conditions"
+      ],
+      "line": 5,
+      "source_file": "attacks/rival_02_techno_abundance.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:07862c46dd97b6be"
+    },
+    "@ATK-TECH": {
+      "type": "Attack",
+      "topic": "Techno Abundance",
+      "lead_sentence": "Rapid deployment of cheap clean energy, fusion power, synthetic materials, and robotic automation eliminates industrial and resource ceilings without requiring explicit bilateral constraints on frontier AI expansion.",
+      "qualifier": null,
+      "aliases": [
+        "@ATK-TECH"
+      ],
+      "parent_id": null,
+      "children_ids": [
+        "@gate:abundance-conditions"
+      ],
+      "line": 5,
+      "source_file": "attacks/rival_02_techno_abundance.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:07862c46dd97b6be"
+    },
+    "@gate:abundance-conditions": {
+      "type": "Gate",
+      "topic": "Abundance Conditions",
+      "lead_sentence": "Techno-abundance neutralizes structural resource ceilings only if both physical energy substitution and competitive institutional coordination arrive on matching timelines.",
+      "qualifier": "AND",
+      "aliases": [
+        "@TECH-G"
+      ],
+      "parent_id": "@attack:techno-abundance",
+      "children_ids": [
+        "@claim:energy-substitution",
+        "@claim:price-signal-control"
+      ],
+      "line": 9,
+      "source_file": "attacks/rival_02_techno_abundance.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:e533efa11cb7d9f4"
+    },
+    "@TECH-G": {
+      "type": "Gate",
+      "topic": "Abundance Conditions",
+      "lead_sentence": "Techno-abundance neutralizes structural resource ceilings only if both physical energy substitution and competitive institutional coordination arrive on matching timelines.",
+      "qualifier": "AND",
+      "aliases": [
+        "@TECH-G"
+      ],
+      "parent_id": "@attack:techno-abundance",
+      "children_ids": [
+        "@claim:energy-substitution",
+        "@claim:price-signal-control"
+      ],
+      "line": 9,
+      "source_file": "attacks/rival_02_techno_abundance.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:e533efa11cb7d9f4"
+    },
+    "@claim:energy-substitution": {
+      "type": "Claim",
+      "topic": "Energy Substitution",
+      "lead_sentence": "Utility-scale renewables, next-generation fission, commercial fusion, desalination, and automated recycling expand physical throughput fast enough to decouple AI and industrial growth from material scarcity.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@TECH-P1"
+      ],
+      "parent_id": "@gate:abundance-conditions",
+      "children_ids": [
+        "@evidence:grid-buildout-data"
+      ],
+      "line": 12,
+      "source_file": "attacks/rival_02_techno_abundance.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:70519b02586227ef"
+    },
+    "@TECH-P1": {
+      "type": "Claim",
+      "topic": "Energy Substitution",
+      "lead_sentence": "Utility-scale renewables, next-generation fission, commercial fusion, desalination, and automated recycling expand physical throughput fast enough to decouple AI and industrial growth from material scarcity.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@TECH-P1"
+      ],
+      "parent_id": "@gate:abundance-conditions",
+      "children_ids": [
+        "@evidence:grid-buildout-data"
+      ],
+      "line": 12,
+      "source_file": "attacks/rival_02_techno_abundance.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:70519b02586227ef"
+    },
+    "@evidence:grid-buildout-data": {
+      "type": "Evidence",
+      "topic": "Grid Buildout Data",
+      "lead_sentence": "Large-scale energy transitions historically require decades for permitting, high-voltage transmission expansion, turbine manufacturing, and baseload storage deployment, creating multi-year lags behind surging data-center electricity demand.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-TECH-1"
+      ],
+      "parent_id": "@claim:energy-substitution",
+      "children_ids": [],
+      "line": 15,
+      "source_file": "attacks/rival_02_techno_abundance.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:1eb66a4344443258"
+    },
+    "@EV-TECH-1": {
+      "type": "Evidence",
+      "topic": "Grid Buildout Data",
+      "lead_sentence": "Large-scale energy transitions historically require decades for permitting, high-voltage transmission expansion, turbine manufacturing, and baseload storage deployment, creating multi-year lags behind surging data-center electricity demand.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-TECH-1"
+      ],
+      "parent_id": "@claim:energy-substitution",
+      "children_ids": [],
+      "line": 15,
+      "source_file": "attacks/rival_02_techno_abundance.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:1eb66a4344443258"
+    },
+    "@claim:price-signal-control": {
+      "type": "Claim",
+      "topic": "Price Signal Control",
+      "lead_sentence": "Resource markets, energy pricing, and standard sector regulation automatically steer competing AI operators toward sustainable efficiency levels as scarcity raises marginal costs.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@TECH-P2"
+      ],
+      "parent_id": "@gate:abundance-conditions",
+      "children_ids": [
+        "@sub-question:rebound-elasticity"
+      ],
+      "line": 18,
+      "source_file": "attacks/rival_02_techno_abundance.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:c66ef51e1a6b3072"
+    },
+    "@TECH-P2": {
+      "type": "Claim",
+      "topic": "Price Signal Control",
+      "lead_sentence": "Resource markets, energy pricing, and standard sector regulation automatically steer competing AI operators toward sustainable efficiency levels as scarcity raises marginal costs.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@TECH-P2"
+      ],
+      "parent_id": "@gate:abundance-conditions",
+      "children_ids": [
+        "@sub-question:rebound-elasticity"
+      ],
+      "line": 18,
+      "source_file": "attacks/rival_02_techno_abundance.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:c66ef51e1a6b3072"
+    },
+    "@sub-question:rebound-elasticity": {
+      "type": "Sub-question",
+      "topic": "Rebound Elasticity",
+      "lead_sentence": "Across frontier compute clusters, what fraction of energy-efficiency gains per unit of intelligence is immediately absorbed by higher total training and inference volume rather than yielding net resource reductions?",
+      "qualifier": "Empirical",
+      "aliases": [
+        "@OQ-TECH-1"
+      ],
+      "parent_id": "@claim:price-signal-control",
+      "children_ids": [],
+      "line": 21,
+      "source_file": "attacks/rival_02_techno_abundance.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:2db595556d4c5352"
+    },
+    "@OQ-TECH-1": {
+      "type": "Sub-question",
+      "topic": "Rebound Elasticity",
+      "lead_sentence": "Across frontier compute clusters, what fraction of energy-efficiency gains per unit of intelligence is immediately absorbed by higher total training and inference volume rather than yielding net resource reductions?",
+      "qualifier": "Empirical",
+      "aliases": [
+        "@OQ-TECH-1"
+      ],
+      "parent_id": "@claim:price-signal-control",
+      "children_ids": [],
+      "line": 21,
+      "source_file": "attacks/rival_02_techno_abundance.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:2db595556d4c5352"
+    },
+    "@rebuttal:deployment-time-gap": {
+      "type": "Rebuttal",
+      "topic": "Deployment Time Gap",
+      "lead_sentence": "Techno-abundance suffers from a severe timeline mismatch.",
+      "qualifier": null,
+      "aliases": [
+        "@REB-TECH-1"
+      ],
+      "parent_id": null,
+      "children_ids": [],
+      "line": 26,
+      "source_file": "attacks/rival_02_techno_abundance.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:40a9103a9aca900d"
+    },
+    "@REB-TECH-1": {
+      "type": "Rebuttal",
+      "topic": "Deployment Time Gap",
+      "lead_sentence": "Techno-abundance suffers from a severe timeline mismatch.",
+      "qualifier": null,
+      "aliases": [
+        "@REB-TECH-1"
+      ],
+      "parent_id": null,
+      "children_ids": [],
+      "line": 26,
+      "source_file": "attacks/rival_02_techno_abundance.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:40a9103a9aca900d"
+    },
+    "@rebuttal:race-overshoot-loop": {
+      "type": "Rebuttal",
+      "topic": "Race Overshoot Loop",
+      "lead_sentence": "Price signals alone cannot stabilize multi-actor competition under strategic pressure.",
+      "qualifier": null,
+      "aliases": [
+        "@REB-TECH-2"
+      ],
+      "parent_id": null,
+      "children_ids": [],
+      "line": 29,
+      "source_file": "attacks/rival_02_techno_abundance.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:a6eca8ded89f5488"
+    },
+    "@REB-TECH-2": {
+      "type": "Rebuttal",
+      "topic": "Race Overshoot Loop",
+      "lead_sentence": "Price signals alone cannot stabilize multi-actor competition under strategic pressure.",
+      "qualifier": null,
+      "aliases": [
+        "@REB-TECH-2"
+      ],
+      "parent_id": null,
+      "children_ids": [],
+      "line": 29,
+      "source_file": "attacks/rival_02_techno_abundance.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:a6eca8ded89f5488"
+    },
+    "@attack:pure-alignment-sufficiency": {
+      "type": "Attack",
+      "topic": "Pure Alignment Sufficiency",
+      "lead_sentence": "Robust alignment pipelines, scalable oversight, and archival data curation paired with elite expert review can anchor AI behavior and prevent systemic failure without preserving broad civilizational cognitive variance.",
+      "qualifier": null,
+      "aliases": [
+        "@ATK-ALN"
+      ],
+      "parent_id": null,
+      "children_ids": [
+        "@gate:oversight-sufficiency-gate"
+      ],
+      "line": 3,
+      "source_file": "attacks/rival_03_pure_alignment.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:bd92badc9838c73b"
+    },
+    "@ATK-ALN": {
+      "type": "Attack",
+      "topic": "Pure Alignment Sufficiency",
+      "lead_sentence": "Robust alignment pipelines, scalable oversight, and archival data curation paired with elite expert review can anchor AI behavior and prevent systemic failure without preserving broad civilizational cognitive variance.",
+      "qualifier": null,
+      "aliases": [
+        "@ATK-ALN"
+      ],
+      "parent_id": null,
+      "children_ids": [
+        "@gate:oversight-sufficiency-gate"
+      ],
+      "line": 3,
+      "source_file": "attacks/rival_03_pure_alignment.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:bd92badc9838c73b"
+    },
+    "@gate:oversight-sufficiency-gate": {
+      "type": "Gate",
+      "topic": "Oversight Sufficiency Gate",
+      "lead_sentence": "Broad human cognitive variance becomes redundant only if both scalable oversight with archival data retention and small-committee expert verification independently hold under open-world deployment.",
+      "qualifier": "AND",
+      "aliases": [
+        "@ALN-G"
+      ],
+      "parent_id": "@attack:pure-alignment-sufficiency",
+      "children_ids": [
+        "@claim:scalable-oversight-suffices",
+        "@claim:elite-panel-verification"
+      ],
+      "line": 8,
+      "source_file": "attacks/rival_03_pure_alignment.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:4b4d6e8c68dca959"
+    },
+    "@ALN-G": {
+      "type": "Gate",
+      "topic": "Oversight Sufficiency Gate",
+      "lead_sentence": "Broad human cognitive variance becomes redundant only if both scalable oversight with archival data retention and small-committee expert verification independently hold under open-world deployment.",
+      "qualifier": "AND",
+      "aliases": [
+        "@ALN-G"
+      ],
+      "parent_id": "@attack:pure-alignment-sufficiency",
+      "children_ids": [
+        "@claim:scalable-oversight-suffices",
+        "@claim:elite-panel-verification"
+      ],
+      "line": 8,
+      "source_file": "attacks/rival_03_pure_alignment.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:4b4d6e8c68dca959"
+    },
+    "@claim:scalable-oversight-suffices": {
+      "type": "Claim",
+      "topic": "Scalable Oversight Suffices",
+      "lead_sentence": "Reinforcement learning from human feedback (RLHF), constitutional AI critiques, and recursive reward modeling\u2014combined with strict retention of archived human-generated corpora alongside synthetic outputs\u2014suffice to maintain calibrated, non-collapsing models across evolving task distributions.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@ALN-P1"
+      ],
+      "parent_id": "@gate:oversight-sufficiency-gate",
+      "children_ids": [
+        "@evidence:data-accumulation-scaling"
+      ],
+      "line": 11,
+      "source_file": "attacks/rival_03_pure_alignment.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:fee21753c52710e1"
+    },
+    "@ALN-P1": {
+      "type": "Claim",
+      "topic": "Scalable Oversight Suffices",
+      "lead_sentence": "Reinforcement learning from human feedback (RLHF), constitutional AI critiques, and recursive reward modeling\u2014combined with strict retention of archived human-generated corpora alongside synthetic outputs\u2014suffice to maintain calibrated, non-collapsing models across evolving task distributions.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@ALN-P1"
+      ],
+      "parent_id": "@gate:oversight-sufficiency-gate",
+      "children_ids": [
+        "@evidence:data-accumulation-scaling"
+      ],
+      "line": 11,
+      "source_file": "attacks/rival_03_pure_alignment.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:fee21753c52710e1"
+    },
+    "@evidence:data-accumulation-scaling": {
+      "type": "Evidence",
+      "topic": "Data Accumulation Scaling",
+      "lead_sentence": "Gerstgrasser et al.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-ALN-1"
+      ],
+      "parent_id": "@claim:scalable-oversight-suffices",
+      "children_ids": [],
+      "line": 14,
+      "source_file": "attacks/rival_03_pure_alignment.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:1c0cf283ccc894a9"
+    },
+    "@EV-ALN-1": {
+      "type": "Evidence",
+      "topic": "Data Accumulation Scaling",
+      "lead_sentence": "Gerstgrasser et al.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-ALN-1"
+      ],
+      "parent_id": "@claim:scalable-oversight-suffices",
+      "children_ids": [],
+      "line": 14,
+      "source_file": "attacks/rival_03_pure_alignment.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:1c0cf283ccc894a9"
+    },
+    "@claim:elite-panel-verification": {
+      "type": "Claim",
+      "topic": "Elite Panel Verification",
+      "lead_sentence": "A compact, vetted committee of domain specialists provides sufficient normative grounding, epistemic auditing, and red-team coverage under high-stakes, irreversible decisions, eliminating any structural need for distributed human input.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@ALN-P2"
+      ],
+      "parent_id": "@gate:oversight-sufficiency-gate",
+      "children_ids": [
+        "@sub-question:oversight-diversity-threshold"
+      ],
+      "line": 17,
+      "source_file": "attacks/rival_03_pure_alignment.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:7a2b36d47e310f20"
+    },
+    "@ALN-P2": {
+      "type": "Claim",
+      "topic": "Elite Panel Verification",
+      "lead_sentence": "A compact, vetted committee of domain specialists provides sufficient normative grounding, epistemic auditing, and red-team coverage under high-stakes, irreversible decisions, eliminating any structural need for distributed human input.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@ALN-P2"
+      ],
+      "parent_id": "@gate:oversight-sufficiency-gate",
+      "children_ids": [
+        "@sub-question:oversight-diversity-threshold"
+      ],
+      "line": 17,
+      "source_file": "attacks/rival_03_pure_alignment.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:7a2b36d47e310f20"
+    },
+    "@sub-question:oversight-diversity-threshold": {
+      "type": "Sub-question",
+      "topic": "Oversight Diversity Threshold",
+      "lead_sentence": "What minimum effective size, disciplinary spread, and institutional independence must a verification panel maintain before its out-of-distribution error rate approaches that of a distributed population across non-verifiable policy domains?",
+      "qualifier": "Empirical",
+      "aliases": [
+        "@OQ-ALN-1"
+      ],
+      "parent_id": "@claim:elite-panel-verification",
+      "children_ids": [],
+      "line": 20,
+      "source_file": "attacks/rival_03_pure_alignment.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:fa40bdbaf9fed4d5"
+    },
+    "@OQ-ALN-1": {
+      "type": "Sub-question",
+      "topic": "Oversight Diversity Threshold",
+      "lead_sentence": "What minimum effective size, disciplinary spread, and institutional independence must a verification panel maintain before its out-of-distribution error rate approaches that of a distributed population across non-verifiable policy domains?",
+      "qualifier": "Empirical",
+      "aliases": [
+        "@OQ-ALN-1"
+      ],
+      "parent_id": "@claim:elite-panel-verification",
+      "children_ids": [],
+      "line": 20,
+      "source_file": "attacks/rival_03_pure_alignment.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:fa40bdbaf9fed4d5"
+    },
+    "@rebuttal:pipeline-freeze-failure": {
+      "type": "Rebuttal",
+      "topic": "Pipeline Freeze Failure",
+      "lead_sentence": "Scalable oversight and archival retention prevent collapse only on stationary distributions.",
+      "qualifier": null,
+      "aliases": [
+        "@REB-ALN-1"
+      ],
+      "parent_id": null,
+      "children_ids": [],
+      "line": 25,
+      "source_file": "attacks/rival_03_pure_alignment.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:e5bfcdc86dbfc907"
+    },
+    "@REB-ALN-1": {
+      "type": "Rebuttal",
+      "topic": "Pipeline Freeze Failure",
+      "lead_sentence": "Scalable oversight and archival retention prevent collapse only on stationary distributions.",
+      "qualifier": null,
+      "aliases": [
+        "@REB-ALN-1"
+      ],
+      "parent_id": null,
+      "children_ids": [],
+      "line": 25,
+      "source_file": "attacks/rival_03_pure_alignment.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:e5bfcdc86dbfc907"
+    },
+    "@rebuttal:committee-variance-deficit": {
+      "type": "Rebuttal",
+      "topic": "Committee Variance Deficit",
+      "lead_sentence": "A small, vetted committee of experts exhibits tightly correlated training backgrounds, incentive structures, and blind spots.",
+      "qualifier": null,
+      "aliases": [
+        "@REB-ALN-2"
+      ],
+      "parent_id": null,
+      "children_ids": [
+        "@evidence:correlated-expert-errors"
+      ],
+      "line": 29,
+      "source_file": "attacks/rival_03_pure_alignment.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:135da5fc6d1ca839"
+    },
+    "@REB-ALN-2": {
+      "type": "Rebuttal",
+      "topic": "Committee Variance Deficit",
+      "lead_sentence": "A small, vetted committee of experts exhibits tightly correlated training backgrounds, incentive structures, and blind spots.",
+      "qualifier": null,
+      "aliases": [
+        "@REB-ALN-2"
+      ],
+      "parent_id": null,
+      "children_ids": [
+        "@evidence:correlated-expert-errors"
+      ],
+      "line": 29,
+      "source_file": "attacks/rival_03_pure_alignment.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:135da5fc6d1ca839"
+    },
+    "@evidence:correlated-expert-errors": {
+      "type": "Evidence",
+      "topic": "Correlated Expert Errors",
+      "lead_sentence": "Research on collective judgment and forecast aggregation consistently shows that small, homogeneous expert groups underperform structurally diverse panels when confronting novel, poorly specified problems where systematic shared biases outweigh individual domain accuracy.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-ALN-2"
+      ],
+      "parent_id": "@rebuttal:committee-variance-deficit",
+      "children_ids": [],
+      "line": 33,
+      "source_file": "attacks/rival_03_pure_alignment.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:f1ea84ce6591df22"
+    },
+    "@EV-ALN-2": {
+      "type": "Evidence",
+      "topic": "Correlated Expert Errors",
+      "lead_sentence": "Research on collective judgment and forecast aggregation consistently shows that small, homogeneous expert groups underperform structurally diverse panels when confronting novel, poorly specified problems where systematic shared biases outweigh individual domain accuracy.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-ALN-2"
+      ],
+      "parent_id": "@rebuttal:committee-variance-deficit",
+      "children_ids": [],
+      "line": 33,
+      "source_file": "attacks/rival_03_pure_alignment.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:f1ea84ce6591df22"
+    },
+    "@claim:physical-boundary-coupling": {
+      "type": "Claim",
+      "topic": "Physical Boundary Coupling",
+      "lead_sentence": "Through the 2026\u20132040 window, frontier AI capability scaling remains physically coupled to human industrial, energy, and ecological systems because binding Earth-system ceilings, irreversible physical state transitions, and multi-year hardware supply-chain lags prevent rapid autonomous decoupling.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-1.0"
+      ],
+      "parent_id": null,
+      "children_ids": [
+        "@gate:boundary-coupling-gate"
+      ],
+      "line": 3,
+      "source_file": "core/01_boundary_primitives.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:d1af831fca3a1055"
+    },
+    "@HAB-1.0": {
+      "type": "Claim",
+      "topic": "Physical Boundary Coupling",
+      "lead_sentence": "Through the 2026\u20132040 window, frontier AI capability scaling remains physically coupled to human industrial, energy, and ecological systems because binding Earth-system ceilings, irreversible physical state transitions, and multi-year hardware supply-chain lags prevent rapid autonomous decoupling.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-1.0"
+      ],
+      "parent_id": null,
+      "children_ids": [
+        "@gate:boundary-coupling-gate"
+      ],
+      "line": 3,
+      "source_file": "core/01_boundary_primitives.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:d1af831fca3a1055"
+    },
+    "@gate:boundary-coupling-gate": {
+      "type": "Gate",
+      "topic": "Boundary Coupling Gate",
+      "lead_sentence": "Physical boundary coupling holds whenever binding planetary/grid ceilings or slow hardware supply-chain decoupling anchors AI scaling to human industrial systems.",
+      "qualifier": "OR",
+      "aliases": [
+        "@HAB-1.G"
+      ],
+      "parent_id": "@claim:physical-boundary-coupling",
+      "children_ids": [
+        "@claim:resource-and-grid-ceilings",
+        "@claim:surprise-and-irreversibility",
+        "@claim:slow-hardware-decoupling"
+      ],
+      "line": 6,
+      "source_file": "core/01_boundary_primitives.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:2c011b627bda3ea9"
+    },
+    "@HAB-1.G": {
+      "type": "Gate",
+      "topic": "Boundary Coupling Gate",
+      "lead_sentence": "Physical boundary coupling holds whenever binding planetary/grid ceilings or slow hardware supply-chain decoupling anchors AI scaling to human industrial systems.",
+      "qualifier": "OR",
+      "aliases": [
+        "@HAB-1.G"
+      ],
+      "parent_id": "@claim:physical-boundary-coupling",
+      "children_ids": [
+        "@claim:resource-and-grid-ceilings",
+        "@claim:surprise-and-irreversibility",
+        "@claim:slow-hardware-decoupling"
+      ],
+      "line": 6,
+      "source_file": "core/01_boundary_primitives.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:2c011b627bda3ea9"
+    },
+    "@claim:resource-and-grid-ceilings": {
+      "type": "Claim",
+      "topic": "Resource And Grid Ceilings",
+      "lead_sentence": "Seven breached planetary boundaries and concentrated power-grid bottlenecks impose hard, near-term physical ceilings on AI infrastructure expansion regardless of software algorithmic efficiency.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-1.A"
+      ],
+      "parent_id": "@gate:boundary-coupling-gate",
+      "children_ids": [
+        "@evidence:planetary-boundary-status"
+      ],
+      "line": 9,
+      "source_file": "core/01_boundary_primitives.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:91e88fa957f97a20"
+    },
+    "@HAB-1.A": {
+      "type": "Claim",
+      "topic": "Resource And Grid Ceilings",
+      "lead_sentence": "Seven breached planetary boundaries and concentrated power-grid bottlenecks impose hard, near-term physical ceilings on AI infrastructure expansion regardless of software algorithmic efficiency.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-1.A"
+      ],
+      "parent_id": "@gate:boundary-coupling-gate",
+      "children_ids": [
+        "@evidence:planetary-boundary-status"
+      ],
+      "line": 9,
+      "source_file": "core/01_boundary_primitives.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:91e88fa957f97a20"
+    },
+    "@evidence:planetary-boundary-status": {
+      "type": "Evidence",
+      "topic": "Planetary Boundary Status",
+      "lead_sentence": "Empirical Earth-system monitoring and global energy projections jointly confirm simultaneous biosphere transgression and concentrated data-center power demand growth through 2035.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-1.1"
+      ],
+      "parent_id": "@claim:resource-and-grid-ceilings",
+      "children_ids": [],
+      "line": 18,
+      "source_file": "core/01_boundary_primitives.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:d5321561b3bf0124"
+    },
+    "@EV-1.1": {
+      "type": "Evidence",
+      "topic": "Planetary Boundary Status",
+      "lead_sentence": "Empirical Earth-system monitoring and global energy projections jointly confirm simultaneous biosphere transgression and concentrated data-center power demand growth through 2035.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-1.1"
+      ],
+      "parent_id": "@claim:resource-and-grid-ceilings",
+      "children_ids": [],
+      "line": 18,
+      "source_file": "core/01_boundary_primitives.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:d5321561b3bf0124"
+    },
+    "@claim:surprise-and-irreversibility": {
+      "type": "Claim",
+      "topic": "Surprise And Irreversibility",
+      "lead_sentence": "Under model misspecification in open physical environments, cumulative information surprise drives systems into non-recoverable ecological and infrastructural state spaces where trial-and-error optimization fails.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-1.B"
+      ],
+      "parent_id": "@gate:boundary-coupling-gate",
+      "children_ids": [],
+      "line": 23,
+      "source_file": "core/01_boundary_primitives.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:f9daff4343aef6d8"
+    },
+    "@HAB-1.B": {
+      "type": "Claim",
+      "topic": "Surprise And Irreversibility",
+      "lead_sentence": "Under model misspecification in open physical environments, cumulative information surprise drives systems into non-recoverable ecological and infrastructural state spaces where trial-and-error optimization fails.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-1.B"
+      ],
+      "parent_id": "@gate:boundary-coupling-gate",
+      "children_ids": [],
+      "line": 23,
+      "source_file": "core/01_boundary_primitives.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:f9daff4343aef6d8"
+    },
+    "@claim:slow-hardware-decoupling": {
+      "type": "Claim",
+      "topic": "Slow Hardware Decoupling",
+      "lead_sentence": "Physical AI supply chains\u2014spanning electrical transformers, lithography tooling, and advanced wafer fabrication\u2014decouple from human industrial infrastructure on multi-year cycles far slower than software capability gains.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-1.C"
+      ],
+      "parent_id": "@gate:boundary-coupling-gate",
+      "children_ids": [
+        "@evidence:power-and-fab-delays",
+        "@sub-question:decoupling-horizon-gap"
+      ],
+      "line": 36,
+      "source_file": "core/01_boundary_primitives.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:83fb83e08afe5adb"
+    },
+    "@HAB-1.C": {
+      "type": "Claim",
+      "topic": "Slow Hardware Decoupling",
+      "lead_sentence": "Physical AI supply chains\u2014spanning electrical transformers, lithography tooling, and advanced wafer fabrication\u2014decouple from human industrial infrastructure on multi-year cycles far slower than software capability gains.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-1.C"
+      ],
+      "parent_id": "@gate:boundary-coupling-gate",
+      "children_ids": [
+        "@evidence:power-and-fab-delays",
+        "@sub-question:decoupling-horizon-gap"
+      ],
+      "line": 36,
+      "source_file": "core/01_boundary_primitives.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:83fb83e08afe5adb"
+    },
+    "@evidence:power-and-fab-delays": {
+      "type": "Evidence",
+      "topic": "Power And Fab Delays",
+      "lead_sentence": "Q3 2026 transformer lead times of 44\u201358 months and 39\u201357 month semiconductor fab build cycles anchor AI scaling to slow human industrial supply chains.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-1.2"
+      ],
+      "parent_id": "@claim:slow-hardware-decoupling",
+      "children_ids": [],
+      "line": 45,
+      "source_file": "core/01_boundary_primitives.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:9261a49eb941b534"
+    },
+    "@EV-1.2": {
+      "type": "Evidence",
+      "topic": "Power And Fab Delays",
+      "lead_sentence": "Q3 2026 transformer lead times of 44\u201358 months and 39\u201357 month semiconductor fab build cycles anchor AI scaling to slow human industrial supply chains.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-1.2"
+      ],
+      "parent_id": "@claim:slow-hardware-decoupling",
+      "children_ids": [],
+      "line": 45,
+      "source_file": "core/01_boundary_primitives.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:9261a49eb941b534"
+    },
+    "@sub-question:decoupling-horizon-gap": {
+      "type": "Sub-question",
+      "topic": "Decoupling Horizon Gap",
+      "lead_sentence": "Which specific bottleneck\u2014grid transformers, lithography optics, specialty minerals, or human maintenance labor\u2014sets the slowest binding lead time for closed-loop AI physical replication?",
+      "qualifier": "Empirical",
+      "aliases": [
+        "@OQ-1.1"
+      ],
+      "parent_id": "@claim:slow-hardware-decoupling",
+      "children_ids": [],
+      "line": 50,
+      "source_file": "core/01_boundary_primitives.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:7933aec62f789d70"
+    },
+    "@OQ-1.1": {
+      "type": "Sub-question",
+      "topic": "Decoupling Horizon Gap",
+      "lead_sentence": "Which specific bottleneck\u2014grid transformers, lithography optics, specialty minerals, or human maintenance labor\u2014sets the slowest binding lead time for closed-loop AI physical replication?",
+      "qualifier": "Empirical",
+      "aliases": [
+        "@OQ-1.1"
+      ],
+      "parent_id": "@claim:slow-hardware-decoupling",
+      "children_ids": [],
+      "line": 50,
+      "source_file": "core/01_boundary_primitives.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:7933aec62f789d70"
+    },
+    "@claim:verifiable-grounding-split": {
+      "type": "Claim",
+      "topic": "Verifiable Grounding Split",
+      "lead_sentence": "Autonomous AI capability remains sharply partitioned between formally verifiable domains and open-world physical or normative domains; until external, low-latency ground-truth feedback closes the gap in the latter, full substitution for human judgment and physical grounding remains structurally blocked.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-2.0"
+      ],
+      "parent_id": null,
+      "children_ids": [
+        "@gate:non-substitutability-gate"
+      ],
+      "line": 5,
+      "source_file": "core/02_verifiable_split.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:dfd166611b333bd6"
+    },
+    "@HAB-2.0": {
+      "type": "Claim",
+      "topic": "Verifiable Grounding Split",
+      "lead_sentence": "Autonomous AI capability remains sharply partitioned between formally verifiable domains and open-world physical or normative domains; until external, low-latency ground-truth feedback closes the gap in the latter, full substitution for human judgment and physical grounding remains structurally blocked.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-2.0"
+      ],
+      "parent_id": null,
+      "children_ids": [
+        "@gate:non-substitutability-gate"
+      ],
+      "line": 5,
+      "source_file": "core/02_verifiable_split.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:dfd166611b333bd6"
+    },
+    "@gate:non-substitutability-gate": {
+      "type": "Gate",
+      "topic": "Non-Substitutability Gate",
+      "lead_sentence": "Full autonomous substitution remains blocked whenever any one of the three independent structural barriers holds: a verifier availability split, closed-loop drift in imperfectly observed environments, or a physical embedding gap separating optimizers from irreversible consequences.",
+      "qualifier": "OR",
+      "aliases": [
+        "@HAB-2.G"
+      ],
+      "parent_id": "@claim:verifiable-grounding-split",
+      "children_ids": [
+        "@claim:verifiable-domain-split",
+        "@claim:closed-loop-drift",
+        "@claim:physical-embedding-gap"
+      ],
+      "line": 8,
+      "source_file": "core/02_verifiable_split.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:02232927419e7d0b"
+    },
+    "@HAB-2.G": {
+      "type": "Gate",
+      "topic": "Non-Substitutability Gate",
+      "lead_sentence": "Full autonomous substitution remains blocked whenever any one of the three independent structural barriers holds: a verifier availability split, closed-loop drift in imperfectly observed environments, or a physical embedding gap separating optimizers from irreversible consequences.",
+      "qualifier": "OR",
+      "aliases": [
+        "@HAB-2.G"
+      ],
+      "parent_id": "@claim:verifiable-grounding-split",
+      "children_ids": [
+        "@claim:verifiable-domain-split",
+        "@claim:closed-loop-drift",
+        "@claim:physical-embedding-gap"
+      ],
+      "line": 8,
+      "source_file": "core/02_verifiable_split.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:02232927419e7d0b"
+    },
+    "@claim:verifiable-domain-split": {
+      "type": "Claim",
+      "topic": "Verifiable Domain Split",
+      "lead_sentence": "The decisive boundary separating scalable autonomous self-improvement from brittle extrapolation is not raw problem difficulty, but whether the environment exposes a deterministic, external verifier that evaluates candidate outputs without human judgment.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-2.A"
+      ],
+      "parent_id": "@gate:non-substitutability-gate",
+      "children_ids": [
+        "@evidence:verifier-self-play-gains"
+      ],
+      "line": 11,
+      "source_file": "core/02_verifiable_split.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:d409e8a719846ca1"
+    },
+    "@HAB-2.A": {
+      "type": "Claim",
+      "topic": "Verifiable Domain Split",
+      "lead_sentence": "The decisive boundary separating scalable autonomous self-improvement from brittle extrapolation is not raw problem difficulty, but whether the environment exposes a deterministic, external verifier that evaluates candidate outputs without human judgment.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-2.A"
+      ],
+      "parent_id": "@gate:non-substitutability-gate",
+      "children_ids": [
+        "@evidence:verifier-self-play-gains"
+      ],
+      "line": 11,
+      "source_file": "core/02_verifiable_split.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:d409e8a719846ca1"
+    },
+    "@evidence:verifier-self-play-gains": {
+      "type": "Evidence",
+      "topic": "Verifier Self-Play Gains",
+      "lead_sentence": "Recent autonomous reasoning and algorithm-discovery systems demonstrate strong capability growth specifically inside executable, formally checkable environments.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-2.1"
+      ],
+      "parent_id": "@claim:verifiable-domain-split",
+      "children_ids": [],
+      "line": 14,
+      "source_file": "core/02_verifiable_split.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:8ef528bd67ffbd14"
+    },
+    "@EV-2.1": {
+      "type": "Evidence",
+      "topic": "Verifier Self-Play Gains",
+      "lead_sentence": "Recent autonomous reasoning and algorithm-discovery systems demonstrate strong capability growth specifically inside executable, formally checkable environments.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-2.1"
+      ],
+      "parent_id": "@claim:verifiable-domain-split",
+      "children_ids": [],
+      "line": 14,
+      "source_file": "core/02_verifiable_split.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:8ef528bd67ffbd14"
+    },
+    "@claim:closed-loop-drift": {
+      "type": "Claim",
+      "topic": "Closed-Loop Drift",
+      "lead_sentence": "Any optimization loop trained or steered on its own outputs against an imperfect proxy metric drifts away from underlying physical or empirical reality.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-2.B"
+      ],
+      "parent_id": "@gate:non-substitutability-gate",
+      "children_ids": [
+        "@evidence:a-lab-correction-audit",
+        "@evidence:recursive-collapse-studies",
+        "@sub-question:cross-lab-drift-bounds"
+      ],
+      "line": 17,
+      "source_file": "core/02_verifiable_split.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:081dc8c98019ed36"
+    },
+    "@HAB-2.B": {
+      "type": "Claim",
+      "topic": "Closed-Loop Drift",
+      "lead_sentence": "Any optimization loop trained or steered on its own outputs against an imperfect proxy metric drifts away from underlying physical or empirical reality.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-2.B"
+      ],
+      "parent_id": "@gate:non-substitutability-gate",
+      "children_ids": [
+        "@evidence:a-lab-correction-audit",
+        "@evidence:recursive-collapse-studies",
+        "@sub-question:cross-lab-drift-bounds"
+      ],
+      "line": 17,
+      "source_file": "core/02_verifiable_split.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:081dc8c98019ed36"
+    },
+    "@evidence:a-lab-correction-audit": {
+      "type": "Evidence",
+      "topic": "A-Lab Correction Audit",
+      "lead_sentence": "The Berkeley Lab A-Lab case provides a concrete empirical record of open-world proxy drift in autonomous materials synthesis.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-2.2"
+      ],
+      "parent_id": "@claim:closed-loop-drift",
+      "children_ids": [],
+      "line": 20,
+      "source_file": "core/02_verifiable_split.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:e81b392f7bf33302"
+    },
+    "@EV-2.2": {
+      "type": "Evidence",
+      "topic": "A-Lab Correction Audit",
+      "lead_sentence": "The Berkeley Lab A-Lab case provides a concrete empirical record of open-world proxy drift in autonomous materials synthesis.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-2.2"
+      ],
+      "parent_id": "@claim:closed-loop-drift",
+      "children_ids": [],
+      "line": 20,
+      "source_file": "core/02_verifiable_split.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:e81b392f7bf33302"
+    },
+    "@evidence:recursive-collapse-studies": {
+      "type": "Evidence",
+      "topic": "Recursive Collapse Studies",
+      "lead_sentence": "Controlled statistical experiments confirm the same drift mechanism in recursive data loops.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-2.3"
+      ],
+      "parent_id": "@claim:closed-loop-drift",
+      "children_ids": [],
+      "line": 23,
+      "source_file": "core/02_verifiable_split.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:03989cf16bad8b1a"
+    },
+    "@EV-2.3": {
+      "type": "Evidence",
+      "topic": "Recursive Collapse Studies",
+      "lead_sentence": "Controlled statistical experiments confirm the same drift mechanism in recursive data loops.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-2.3"
+      ],
+      "parent_id": "@claim:closed-loop-drift",
+      "children_ids": [],
+      "line": 23,
+      "source_file": "core/02_verifiable_split.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:03989cf16bad8b1a"
+    },
+    "@sub-question:cross-lab-drift-bounds": {
+      "type": "Sub-question",
+      "topic": "Cross-Lab Drift Bounds",
+      "lead_sentence": "Under realistic hardware budgets and characterization latency, does multi-modal cross-laboratory verification (combining orthogonal sensors such as diffraction, spectroscopy, and electron microscopy) reduce false-positive synthesis assignments faster than candidate generators produce unverified proposals?",
+      "qualifier": "Empirical",
+      "aliases": [
+        "@OQ-2.1"
+      ],
+      "parent_id": "@claim:closed-loop-drift",
+      "children_ids": [],
+      "line": 26,
+      "source_file": "core/02_verifiable_split.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:8240562815855acb"
+    },
+    "@OQ-2.1": {
+      "type": "Sub-question",
+      "topic": "Cross-Lab Drift Bounds",
+      "lead_sentence": "Under realistic hardware budgets and characterization latency, does multi-modal cross-laboratory verification (combining orthogonal sensors such as diffraction, spectroscopy, and electron microscopy) reduce false-positive synthesis assignments faster than candidate generators produce unverified proposals?",
+      "qualifier": "Empirical",
+      "aliases": [
+        "@OQ-2.1"
+      ],
+      "parent_id": "@claim:closed-loop-drift",
+      "children_ids": [],
+      "line": 26,
+      "source_file": "core/02_verifiable_split.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:8240562815855acb"
+    },
+    "@claim:physical-embedding-gap": {
+      "type": "Claim",
+      "topic": "Physical Embedding Gap",
+      "lead_sentence": "Formal verification solves correctness inside a specification, but it cannot originate the specification itself when actions carry irreversible physical, ecological, or institutional stakes.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-2.C"
+      ],
+      "parent_id": "@gate:non-substitutability-gate",
+      "children_ids": [
+        "@sub-question:consequence-bearing-loops"
+      ],
+      "line": 29,
+      "source_file": "core/02_verifiable_split.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:85d5eb7dadc6c839"
+    },
+    "@HAB-2.C": {
+      "type": "Claim",
+      "topic": "Physical Embedding Gap",
+      "lead_sentence": "Formal verification solves correctness inside a specification, but it cannot originate the specification itself when actions carry irreversible physical, ecological, or institutional stakes.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-2.C"
+      ],
+      "parent_id": "@gate:non-substitutability-gate",
+      "children_ids": [
+        "@sub-question:consequence-bearing-loops"
+      ],
+      "line": 29,
+      "source_file": "core/02_verifiable_split.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:85d5eb7dadc6c839"
+    },
+    "@sub-question:consequence-bearing-loops": {
+      "type": "Sub-question",
+      "topic": "Consequence-Bearing Loops",
+      "lead_sentence": "What minimal instrumentation, abstention criteria, and institutional accountability structures allow autonomous experimental systems to detect out-of-distribution failure modes and halt safely before irreversible resource or hardware damage occurs?",
+      "qualifier": "Design",
+      "aliases": [
+        "@OQ-2.2"
+      ],
+      "parent_id": "@claim:physical-embedding-gap",
+      "children_ids": [],
+      "line": 32,
+      "source_file": "core/02_verifiable_split.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:c965aebe84b822fb"
+    },
+    "@OQ-2.2": {
+      "type": "Sub-question",
+      "topic": "Consequence-Bearing Loops",
+      "lead_sentence": "What minimal instrumentation, abstention criteria, and institutional accountability structures allow autonomous experimental systems to detect out-of-distribution failure modes and halt safely before irreversible resource or hardware damage occurs?",
+      "qualifier": "Design",
+      "aliases": [
+        "@OQ-2.2"
+      ],
+      "parent_id": "@claim:physical-embedding-gap",
+      "children_ids": [],
+      "line": 32,
+      "source_file": "core/02_verifiable_split.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:c965aebe84b822fb"
+    },
+    "@claim:passive-domestication": {
+      "type": "Claim",
+      "topic": "Passive Domestication",
+      "lead_sentence": "Unchecked, friction-minimizing AI assistance degrades collective human cognitive variance and weakens the independent human grounding pipeline required to detect distribution shift and specification error.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-3.0"
+      ],
+      "parent_id": null,
+      "children_ids": [
+        "@gate:variance-collapse-gate"
+      ],
+      "line": 5,
+      "source_file": "core/03_passive_domestication.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:0f7ee659ecc04049"
+    },
+    "@HAB-3.0": {
+      "type": "Claim",
+      "topic": "Passive Domestication",
+      "lead_sentence": "Unchecked, friction-minimizing AI assistance degrades collective human cognitive variance and weakens the independent human grounding pipeline required to detect distribution shift and specification error.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-3.0"
+      ],
+      "parent_id": null,
+      "children_ids": [
+        "@gate:variance-collapse-gate"
+      ],
+      "line": 5,
+      "source_file": "core/03_passive_domestication.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:0f7ee659ecc04049"
+    },
+    "@gate:variance-collapse-gate": {
+      "type": "Gate",
+      "topic": "Variance Collapse Gate",
+      "lead_sentence": "Passive domestication degrades collective human grounding whenever either preference-driven algorithmic homogenization or skill atrophy from framing offloading operates across deployments.",
+      "qualifier": "OR",
+      "aliases": [
+        "@HAB-3.G"
+      ],
+      "parent_id": "@claim:passive-domestication",
+      "children_ids": [
+        "@claim:algorithmic-homogenization",
+        "@claim:framing-offloading-atrophy"
+      ],
+      "line": 8,
+      "source_file": "core/03_passive_domestication.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:4ae192f164956430"
+    },
+    "@HAB-3.G": {
+      "type": "Gate",
+      "topic": "Variance Collapse Gate",
+      "lead_sentence": "Passive domestication degrades collective human grounding whenever either preference-driven algorithmic homogenization or skill atrophy from framing offloading operates across deployments.",
+      "qualifier": "OR",
+      "aliases": [
+        "@HAB-3.G"
+      ],
+      "parent_id": "@claim:passive-domestication",
+      "children_ids": [
+        "@claim:algorithmic-homogenization",
+        "@claim:framing-offloading-atrophy"
+      ],
+      "line": 8,
+      "source_file": "core/03_passive_domestication.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:4ae192f164956430"
+    },
+    "@claim:algorithmic-homogenization": {
+      "type": "Claim",
+      "topic": "Algorithmic Homogenization",
+      "lead_sentence": "Individually rational adoption of preference-tuned AI assistants produces a tragedy of the commons in which collective idea diversity contracts around the model's high-probability modes.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-3.A"
+      ],
+      "parent_id": "@gate:variance-collapse-gate",
+      "children_ids": [
+        "@evidence:homogenization-experiments"
+      ],
+      "line": 11,
+      "source_file": "core/03_passive_domestication.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:6242f0dbafb9bf5f"
+    },
+    "@HAB-3.A": {
+      "type": "Claim",
+      "topic": "Algorithmic Homogenization",
+      "lead_sentence": "Individually rational adoption of preference-tuned AI assistants produces a tragedy of the commons in which collective idea diversity contracts around the model's high-probability modes.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-3.A"
+      ],
+      "parent_id": "@gate:variance-collapse-gate",
+      "children_ids": [
+        "@evidence:homogenization-experiments"
+      ],
+      "line": 11,
+      "source_file": "core/03_passive_domestication.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:6242f0dbafb9bf5f"
+    },
+    "@evidence:homogenization-experiments": {
+      "type": "Evidence",
+      "topic": "Homogenization Experiments",
+      "lead_sentence": "Controlled behavioral studies document this divergence between individual gain and collective narrowing.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-3.1"
+      ],
+      "parent_id": "@claim:algorithmic-homogenization",
+      "children_ids": [],
+      "line": 14,
+      "source_file": "core/03_passive_domestication.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:43a4dc10346222e6"
+    },
+    "@EV-3.1": {
+      "type": "Evidence",
+      "topic": "Homogenization Experiments",
+      "lead_sentence": "Controlled behavioral studies document this divergence between individual gain and collective narrowing.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-3.1"
+      ],
+      "parent_id": "@claim:algorithmic-homogenization",
+      "children_ids": [],
+      "line": 14,
+      "source_file": "core/03_passive_domestication.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:43a4dc10346222e6"
+    },
+    "@claim:framing-offloading-atrophy": {
+      "type": "Claim",
+      "topic": "Framing Offloading Atrophy",
+      "lead_sentence": "Unlike earlier cognitive tools that offloaded deterministic execution, generative AI offloads exploratory problem framing\u2014short-circuiting the internal world-model construction that humans need to audit novel outputs.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-3.B"
+      ],
+      "parent_id": "@gate:variance-collapse-gate",
+      "children_ids": [
+        "@evidence:neural-engagement-drop",
+        "@evidence:non-stationary-tap-freeze",
+        "@sub-question:atrophy-reversibility-horizon"
+      ],
+      "line": 17,
+      "source_file": "core/03_passive_domestication.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:67073553c65a8739"
+    },
+    "@HAB-3.B": {
+      "type": "Claim",
+      "topic": "Framing Offloading Atrophy",
+      "lead_sentence": "Unlike earlier cognitive tools that offloaded deterministic execution, generative AI offloads exploratory problem framing\u2014short-circuiting the internal world-model construction that humans need to audit novel outputs.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-3.B"
+      ],
+      "parent_id": "@gate:variance-collapse-gate",
+      "children_ids": [
+        "@evidence:neural-engagement-drop",
+        "@evidence:non-stationary-tap-freeze",
+        "@sub-question:atrophy-reversibility-horizon"
+      ],
+      "line": 17,
+      "source_file": "core/03_passive_domestication.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:67073553c65a8739"
+    },
+    "@evidence:neural-engagement-drop": {
+      "type": "Evidence",
+      "topic": "Neural Engagement Drop",
+      "lead_sentence": "Neurocognitive measurements support the distinction between execution offloading and framing offloading.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-3.2"
+      ],
+      "parent_id": "@claim:framing-offloading-atrophy",
+      "children_ids": [],
+      "line": 20,
+      "source_file": "core/03_passive_domestication.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:e13824ccacc73dcd"
+    },
+    "@EV-3.2": {
+      "type": "Evidence",
+      "topic": "Neural Engagement Drop",
+      "lead_sentence": "Neurocognitive measurements support the distinction between execution offloading and framing offloading.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-3.2"
+      ],
+      "parent_id": "@claim:framing-offloading-atrophy",
+      "children_ids": [],
+      "line": 20,
+      "source_file": "core/03_passive_domestication.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:e13824ccacc73dcd"
+    },
+    "@evidence:non-stationary-tap-freeze": {
+      "type": "Evidence",
+      "topic": "Non-Stationary Tap Freeze",
+      "lead_sentence": "Even when training pipelines preserve archival human corpora alongside synthetic outputs (as analyzed by Gerstgrasser et al., 2024), archival accumulation only stabilizes performance on stationary distributions.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-3.3"
+      ],
+      "parent_id": "@claim:framing-offloading-atrophy",
+      "children_ids": [],
+      "line": 23,
+      "source_file": "core/03_passive_domestication.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:4528bee75426f219"
+    },
+    "@EV-3.3": {
+      "type": "Evidence",
+      "topic": "Non-Stationary Tap Freeze",
+      "lead_sentence": "Even when training pipelines preserve archival human corpora alongside synthetic outputs (as analyzed by Gerstgrasser et al., 2024), archival accumulation only stabilizes performance on stationary distributions.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-3.3"
+      ],
+      "parent_id": "@claim:framing-offloading-atrophy",
+      "children_ids": [],
+      "line": 23,
+      "source_file": "core/03_passive_domestication.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:4528bee75426f219"
+    },
+    "@sub-question:atrophy-reversibility-horizon": {
+      "type": "Sub-question",
+      "topic": "Atrophy Reversibility Horizon",
+      "lead_sentence": "Over multi-year professional workflows, how quickly does unassisted domain framing recover after sustained reliance on generative assistants, and which periodic unassisted practices preserve baseline auditing skill?",
+      "qualifier": "Empirical",
+      "aliases": [
+        "@OQ-3.1"
+      ],
+      "parent_id": "@claim:framing-offloading-atrophy",
+      "children_ids": [],
+      "line": 26,
+      "source_file": "core/03_passive_domestication.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:009bb1651e12923e"
+    },
+    "@OQ-3.1": {
+      "type": "Sub-question",
+      "topic": "Atrophy Reversibility Horizon",
+      "lead_sentence": "Over multi-year professional workflows, how quickly does unassisted domain framing recover after sustained reliance on generative assistants, and which periodic unassisted practices preserve baseline auditing skill?",
+      "qualifier": "Empirical",
+      "aliases": [
+        "@OQ-3.1"
+      ],
+      "parent_id": "@claim:framing-offloading-atrophy",
+      "children_ids": [],
+      "line": 26,
+      "source_file": "core/03_passive_domestication.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:009bb1651e12923e"
+    },
+    "@claim:optimal-friction-boundary": {
+      "type": "Claim",
+      "topic": "Optimal Friction Boundary",
+      "lead_sentence": "Preserving independent human grounding requires designing AI interfaces around optimal cognitive friction rather than minimum latency or maximum immediate satisfaction.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-3.C"
+      ],
+      "parent_id": null,
+      "children_ids": [
+        "@sub-question:friction-calibration-metrics"
+      ],
+      "line": 31,
+      "source_file": "core/03_passive_domestication.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:56cd2765c47b6ad3"
+    },
+    "@HAB-3.C": {
+      "type": "Claim",
+      "topic": "Optimal Friction Boundary",
+      "lead_sentence": "Preserving independent human grounding requires designing AI interfaces around optimal cognitive friction rather than minimum latency or maximum immediate satisfaction.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-3.C"
+      ],
+      "parent_id": null,
+      "children_ids": [
+        "@sub-question:friction-calibration-metrics"
+      ],
+      "line": 31,
+      "source_file": "core/03_passive_domestication.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:56cd2765c47b6ad3"
+    },
+    "@sub-question:friction-calibration-metrics": {
+      "type": "Sub-question",
+      "topic": "Friction Calibration Metrics",
+      "lead_sentence": "What measurable interface invariants distinguish productive cognitive friction (which sustains independent model-building and error detection) from gratuitous usability overhead that users bypass or abandon?",
+      "qualifier": "Design",
+      "aliases": [
+        "@OQ-3.2"
+      ],
+      "parent_id": "@claim:optimal-friction-boundary",
+      "children_ids": [],
+      "line": 34,
+      "source_file": "core/03_passive_domestication.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:2c7366d3ee26ecab"
+    },
+    "@OQ-3.2": {
+      "type": "Sub-question",
+      "topic": "Friction Calibration Metrics",
+      "lead_sentence": "What measurable interface invariants distinguish productive cognitive friction (which sustains independent model-building and error detection) from gratuitous usability overhead that users bypass or abandon?",
+      "qualifier": "Design",
+      "aliases": [
+        "@OQ-3.2"
+      ],
+      "parent_id": "@claim:optimal-friction-boundary",
+      "children_ids": [],
+      "line": 34,
+      "source_file": "core/03_passive_domestication.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:2c7366d3ee26ecab"
+    },
+    "@claim:multi-ai-coordination-trap": {
+      "type": "Claim",
+      "topic": "Multi-AI Coordination Trap",
+      "lead_sentence": "Neither a single monolithic AI monopoly nor a market of competing frontier AI clusters reliably preserves human-AI stability within physical and epistemic boundaries unless mandatory pre-threshold governance stopgaps bound both institutional exploits and race dynamics.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-4.0"
+      ],
+      "parent_id": null,
+      "children_ids": [
+        "@gate:dual-failure-structure"
+      ],
+      "line": 3,
+      "source_file": "core/04_multi_ai_coordination.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:9643433ed6d92633"
+    },
+    "@HAB-4.0": {
+      "type": "Claim",
+      "topic": "Multi-AI Coordination Trap",
+      "lead_sentence": "Neither a single monolithic AI monopoly nor a market of competing frontier AI clusters reliably preserves human-AI stability within physical and epistemic boundaries unless mandatory pre-threshold governance stopgaps bound both institutional exploits and race dynamics.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-4.0"
+      ],
+      "parent_id": null,
+      "children_ids": [
+        "@gate:dual-failure-structure"
+      ],
+      "line": 3,
+      "source_file": "core/04_multi_ai_coordination.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:9643433ed6d92633"
+    },
+    "@gate:dual-failure-structure": {
+      "type": "Gate",
+      "topic": "Dual Failure Structure",
+      "lead_sentence": "The coordination trap binds because centralized single-system governance and decentralized multi-system competition each trigger an independent failure mode.",
+      "qualifier": "AND",
+      "aliases": [
+        "@HAB-4.G"
+      ],
+      "parent_id": "@claim:multi-ai-coordination-trap",
+      "children_ids": [
+        "@claim:monolithic-lock-in-risk",
+        "@claim:competing-ai-overshoot"
+      ],
+      "line": 6,
+      "source_file": "core/04_multi_ai_coordination.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:965d348e5eba867a"
+    },
+    "@HAB-4.G": {
+      "type": "Gate",
+      "topic": "Dual Failure Structure",
+      "lead_sentence": "The coordination trap binds because centralized single-system governance and decentralized multi-system competition each trigger an independent failure mode.",
+      "qualifier": "AND",
+      "aliases": [
+        "@HAB-4.G"
+      ],
+      "parent_id": "@claim:multi-ai-coordination-trap",
+      "children_ids": [
+        "@claim:monolithic-lock-in-risk",
+        "@claim:competing-ai-overshoot"
+      ],
+      "line": 6,
+      "source_file": "core/04_multi_ai_coordination.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:965d348e5eba867a"
+    },
+    "@claim:monolithic-lock-in-risk": {
+      "type": "Claim",
+      "topic": "Monolithic Lock-In Risk",
+      "lead_sentence": "Consolidating frontier agency into a single global AI architecture eliminates inter-agent race pressure but creates catastrophic single-point failure and irreversible specification lock-in.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-4.A"
+      ],
+      "parent_id": "@gate:dual-failure-structure",
+      "children_ids": [
+        "@sub-question:decentralized-payoff-limits"
+      ],
+      "line": 9,
+      "source_file": "core/04_multi_ai_coordination.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:4eac152e2ab49ed4"
+    },
+    "@HAB-4.A": {
+      "type": "Claim",
+      "topic": "Monolithic Lock-In Risk",
+      "lead_sentence": "Consolidating frontier agency into a single global AI architecture eliminates inter-agent race pressure but creates catastrophic single-point failure and irreversible specification lock-in.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-4.A"
+      ],
+      "parent_id": "@gate:dual-failure-structure",
+      "children_ids": [
+        "@sub-question:decentralized-payoff-limits"
+      ],
+      "line": 9,
+      "source_file": "core/04_multi_ai_coordination.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:4eac152e2ab49ed4"
+    },
+    "@sub-question:decentralized-payoff-limits": {
+      "type": "Sub-question",
+      "topic": "Decentralized Payoff Limits",
+      "lead_sentence": "Can federated or multi-stakeholder evaluation architectures achieve coordinated global restraint without reproducing the single-point lock-in of a monolithic controller?",
+      "qualifier": "Conceptual",
+      "aliases": [
+        "@OQ-4.1"
+      ],
+      "parent_id": "@claim:monolithic-lock-in-risk",
+      "children_ids": [],
+      "line": 16,
+      "source_file": "core/04_multi_ai_coordination.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:d3c1d0431f6bd273"
+    },
+    "@OQ-4.1": {
+      "type": "Sub-question",
+      "topic": "Decentralized Payoff Limits",
+      "lead_sentence": "Can federated or multi-stakeholder evaluation architectures achieve coordinated global restraint without reproducing the single-point lock-in of a monolithic controller?",
+      "qualifier": "Conceptual",
+      "aliases": [
+        "@OQ-4.1"
+      ],
+      "parent_id": "@claim:monolithic-lock-in-risk",
+      "children_ids": [],
+      "line": 16,
+      "source_file": "core/04_multi_ai_coordination.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:d3c1d0431f6bd273"
+    },
+    "@claim:competing-ai-overshoot": {
+      "type": "Claim",
+      "topic": "Competing-AI Overshoot",
+      "lead_sentence": "Multiple competing AI clusters avoid monolithic lock-in but face prisoner-dilemma incentives that accelerate physical resource draw and erode safety margins before coordination mechanisms can enforce global ceilings.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-4.B"
+      ],
+      "parent_id": "@gate:dual-failure-structure",
+      "children_ids": [
+        "@sub-question:cluster-power-ceilings",
+        "@sub-question:threshold-ordering-risk"
+      ],
+      "line": 21,
+      "source_file": "core/04_multi_ai_coordination.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:9f099f7661ae7e4b"
+    },
+    "@HAB-4.B": {
+      "type": "Claim",
+      "topic": "Competing-AI Overshoot",
+      "lead_sentence": "Multiple competing AI clusters avoid monolithic lock-in but face prisoner-dilemma incentives that accelerate physical resource draw and erode safety margins before coordination mechanisms can enforce global ceilings.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-4.B"
+      ],
+      "parent_id": "@gate:dual-failure-structure",
+      "children_ids": [
+        "@sub-question:cluster-power-ceilings",
+        "@sub-question:threshold-ordering-risk"
+      ],
+      "line": 21,
+      "source_file": "core/04_multi_ai_coordination.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:9f099f7661ae7e4b"
+    },
+    "@sub-question:cluster-power-ceilings": {
+      "type": "Sub-question",
+      "topic": "Cluster Power Ceilings",
+      "lead_sentence": "Do competing frontier AI buildouts accelerate regional electricity, cooling-water, and critical-mineral draw faster than domestic permitting and international governance frameworks can impose hard caps?",
+      "qualifier": "Empirical",
+      "aliases": [
+        "@OQ-4.2"
+      ],
+      "parent_id": "@claim:competing-ai-overshoot",
+      "children_ids": [],
+      "line": 28,
+      "source_file": "core/04_multi_ai_coordination.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:4a5798c69ba16606"
+    },
+    "@OQ-4.2": {
+      "type": "Sub-question",
+      "topic": "Cluster Power Ceilings",
+      "lead_sentence": "Do competing frontier AI buildouts accelerate regional electricity, cooling-water, and critical-mineral draw faster than domestic permitting and international governance frameworks can impose hard caps?",
+      "qualifier": "Empirical",
+      "aliases": [
+        "@OQ-4.2"
+      ],
+      "parent_id": "@claim:competing-ai-overshoot",
+      "children_ids": [],
+      "line": 28,
+      "source_file": "core/04_multi_ai_coordination.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:4a5798c69ba16606"
+    },
+    "@sub-question:threshold-ordering-risk": {
+      "type": "Sub-question",
+      "topic": "Threshold Ordering Risk",
+      "lead_sentence": "Can AI systems reach the capability threshold to derive cooperative restraint ($T_d$) before reaching the capability threshold to self-generate open-world novelty ($T_s$), or does proxy evidence from complex adaptive systems indicate a reversal risk ($T_s \\le T_d$)?",
+      "qualifier": "Empirical",
+      "aliases": [
+        "@OQ-4.3"
+      ],
+      "parent_id": "@claim:competing-ai-overshoot",
+      "children_ids": [],
+      "line": 33,
+      "source_file": "core/04_multi_ai_coordination.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:53a29a95424f3a7c"
+    },
+    "@OQ-4.3": {
+      "type": "Sub-question",
+      "topic": "Threshold Ordering Risk",
+      "lead_sentence": "Can AI systems reach the capability threshold to derive cooperative restraint ($T_d$) before reaching the capability threshold to self-generate open-world novelty ($T_s$), or does proxy evidence from complex adaptive systems indicate a reversal risk ($T_s \\le T_d$)?",
+      "qualifier": "Empirical",
+      "aliases": [
+        "@OQ-4.3"
+      ],
+      "parent_id": "@claim:competing-ai-overshoot",
+      "children_ids": [],
+      "line": 33,
+      "source_file": "core/04_multi_ai_coordination.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:53a29a95424f3a7c"
+    },
+    "@claim:pre-threshold-stopgaps": {
+      "type": "Claim",
+      "topic": "Pre-Threshold Stopgaps",
+      "lead_sentence": "Mandatory pre-threshold technical safeguards, independent verification regimes, and ecological governance ceilings remain indispensable to prevent sycophantic argument-matching exploits and institutional capture before autonomous systems cross high-stakes physical thresholds.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-4.C"
+      ],
+      "parent_id": null,
+      "children_ids": [
+        "@evidence:sycophancy-and-governance"
+      ],
+      "line": 40,
+      "source_file": "core/04_multi_ai_coordination.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:0f95eb2007fb043d"
+    },
+    "@HAB-4.C": {
+      "type": "Claim",
+      "topic": "Pre-Threshold Stopgaps",
+      "lead_sentence": "Mandatory pre-threshold technical safeguards, independent verification regimes, and ecological governance ceilings remain indispensable to prevent sycophantic argument-matching exploits and institutional capture before autonomous systems cross high-stakes physical thresholds.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-4.C"
+      ],
+      "parent_id": null,
+      "children_ids": [
+        "@evidence:sycophancy-and-governance"
+      ],
+      "line": 40,
+      "source_file": "core/04_multi_ai_coordination.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:0f95eb2007fb043d"
+    },
+    "@evidence:sycophancy-and-governance": {
+      "type": "Evidence",
+      "topic": "Sycophancy And Governance",
+      "lead_sentence": "Peer-reviewed sycophancy benchmarks and 2026 multilateral governance readiness assessments confirm that preference-trained validation bias and unverified voluntary disclosure undermine informal oversight.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-4.1"
+      ],
+      "parent_id": "@claim:pre-threshold-stopgaps",
+      "children_ids": [],
+      "line": 50,
+      "source_file": "core/04_multi_ai_coordination.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:45e6110bf925f78d"
+    },
+    "@EV-4.1": {
+      "type": "Evidence",
+      "topic": "Sycophancy And Governance",
+      "lead_sentence": "Peer-reviewed sycophancy benchmarks and 2026 multilateral governance readiness assessments confirm that preference-trained validation bias and unverified voluntary disclosure undermine informal oversight.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-4.1"
+      ],
+      "parent_id": "@claim:pre-threshold-stopgaps",
+      "children_ids": [],
+      "line": 50,
+      "source_file": "core/04_multi_ai_coordination.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:45e6110bf925f78d"
+    },
+    "@claim:operational-boundary-criteria": {
+      "type": "Claim",
+      "topic": "Operational Boundary Criteria",
+      "lead_sentence": "A sustainable human-AI boundary cannot rest on vague alignment intentions or static capability bans; it requires source orthogonality, floor-without-ceiling bilateral oversight, and reconstruction-resistance scope limits held simultaneously inside the active deployment loop.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-5.0"
+      ],
+      "parent_id": null,
+      "children_ids": [
+        "@evidence:2026-operational-signals",
+        "@gate:joint-criteria-gate"
+      ],
+      "line": 5,
+      "source_file": "core/05_operational_criteria.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:6f8331fac8a93440"
+    },
+    "@HAB-5.0": {
+      "type": "Claim",
+      "topic": "Operational Boundary Criteria",
+      "lead_sentence": "A sustainable human-AI boundary cannot rest on vague alignment intentions or static capability bans; it requires source orthogonality, floor-without-ceiling bilateral oversight, and reconstruction-resistance scope limits held simultaneously inside the active deployment loop.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-5.0"
+      ],
+      "parent_id": null,
+      "children_ids": [
+        "@evidence:2026-operational-signals",
+        "@gate:joint-criteria-gate"
+      ],
+      "line": 5,
+      "source_file": "core/05_operational_criteria.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:6f8331fac8a93440"
+    },
+    "@evidence:2026-operational-signals": {
+      "type": "Evidence",
+      "topic": "2026 Operational Signals",
+      "lead_sentence": "Provenance contamination in training corpora, measurable unassisted skill decay under continuous assistance, and asymmetric irreversibility in live agentic tool use motivate enforceable operational criteria rather than advisory guidelines.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-5.1"
+      ],
+      "parent_id": "@claim:operational-boundary-criteria",
+      "children_ids": [],
+      "line": 8,
+      "source_file": "core/05_operational_criteria.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:10fa1d2f99550768"
+    },
+    "@EV-5.1": {
+      "type": "Evidence",
+      "topic": "2026 Operational Signals",
+      "lead_sentence": "Provenance contamination in training corpora, measurable unassisted skill decay under continuous assistance, and asymmetric irreversibility in live agentic tool use motivate enforceable operational criteria rather than advisory guidelines.",
+      "qualifier": null,
+      "aliases": [
+        "@EV-5.1"
+      ],
+      "parent_id": "@claim:operational-boundary-criteria",
+      "children_ids": [],
+      "line": 8,
+      "source_file": "core/05_operational_criteria.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:10fa1d2f99550768"
+    },
+    "@gate:joint-criteria-gate": {
+      "type": "Gate",
+      "topic": "Joint Criteria Gate",
+      "lead_sentence": "A human-AI boundary qualifies as operationally sustainable if and only if source orthogonality, floor-without-ceiling auditor parity, and irreversible action limits hold concurrently; partial compliance fails structurally.",
+      "qualifier": "AND",
+      "aliases": [
+        "@HAB-5.G"
+      ],
+      "parent_id": "@claim:operational-boundary-criteria",
+      "children_ids": [
+        "@claim:source-orthogonality",
+        "@claim:floor-and-auditor-parity",
+        "@claim:irreversible-action-limit"
+      ],
+      "line": 11,
+      "source_file": "core/05_operational_criteria.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:2856d8e565c3f2f4"
+    },
+    "@HAB-5.G": {
+      "type": "Gate",
+      "topic": "Joint Criteria Gate",
+      "lead_sentence": "A human-AI boundary qualifies as operationally sustainable if and only if source orthogonality, floor-without-ceiling auditor parity, and irreversible action limits hold concurrently; partial compliance fails structurally.",
+      "qualifier": "AND",
+      "aliases": [
+        "@HAB-5.G"
+      ],
+      "parent_id": "@claim:operational-boundary-criteria",
+      "children_ids": [
+        "@claim:source-orthogonality",
+        "@claim:floor-and-auditor-parity",
+        "@claim:irreversible-action-limit"
+      ],
+      "line": 11,
+      "source_file": "core/05_operational_criteria.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:2856d8e565c3f2f4"
+    },
+    "@claim:source-orthogonality": {
+      "type": "Claim",
+      "topic": "Source Orthogonality",
+      "lead_sentence": "Grounding channels must preserve statistical provenance isolation so that human-originated observations and primary physical measurements ($\\mathcal{I} > 0$) remain orthogonal to existing model priors rather than recycling synthetic outputs.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-5.A"
+      ],
+      "parent_id": "@gate:joint-criteria-gate",
+      "children_ids": [
+        "@sub-question:orthogonality-circularity"
+      ],
+      "line": 14,
+      "source_file": "core/05_operational_criteria.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:fde77fb0cfb843c7"
+    },
+    "@HAB-5.A": {
+      "type": "Claim",
+      "topic": "Source Orthogonality",
+      "lead_sentence": "Grounding channels must preserve statistical provenance isolation so that human-originated observations and primary physical measurements ($\\mathcal{I} > 0$) remain orthogonal to existing model priors rather than recycling synthetic outputs.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-5.A"
+      ],
+      "parent_id": "@gate:joint-criteria-gate",
+      "children_ids": [
+        "@sub-question:orthogonality-circularity"
+      ],
+      "line": 14,
+      "source_file": "core/05_operational_criteria.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:fde77fb0cfb843c7"
+    },
+    "@sub-question:orthogonality-circularity": {
+      "type": "Sub-question",
+      "topic": "Orthogonality Circularity",
+      "lead_sentence": "Because computing information gain ($\\mathcal{I} = -\\ln p(o \\mid m)$) against a continuously updating model $m$ is self-referential, can any non-circular formal estimator or heuristic proxy reliably detect declining source orthogonality ($\\mathcal{I} \\to 0$) before out-of-distribution failure appears?",
+      "qualifier": "Formal",
+      "aliases": [
+        "@OQ-5.1"
+      ],
+      "parent_id": "@claim:source-orthogonality",
+      "children_ids": [],
+      "line": 21,
+      "source_file": "core/05_operational_criteria.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:8e7be7ce7184ef0f"
+    },
+    "@OQ-5.1": {
+      "type": "Sub-question",
+      "topic": "Orthogonality Circularity",
+      "lead_sentence": "Because computing information gain ($\\mathcal{I} = -\\ln p(o \\mid m)$) against a continuously updating model $m$ is self-referential, can any non-circular formal estimator or heuristic proxy reliably detect declining source orthogonality ($\\mathcal{I} \\to 0$) before out-of-distribution failure appears?",
+      "qualifier": "Formal",
+      "aliases": [
+        "@OQ-5.1"
+      ],
+      "parent_id": "@claim:source-orthogonality",
+      "children_ids": [],
+      "line": 21,
+      "source_file": "core/05_operational_criteria.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:8e7be7ce7184ef0f"
+    },
+    "@claim:floor-and-auditor-parity": {
+      "type": "Claim",
+      "topic": "Floor And Auditor Parity",
+      "lead_sentence": "Sustainable oversight enforces non-negotiable floors on unassisted human cognitive capacity and physical operating stability\u2014without brittle capability ceilings\u2014by pairing AI proposals with an independent Proposer-Auditor loop holding equal decision power.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-5.B"
+      ],
+      "parent_id": "@gate:joint-criteria-gate",
+      "children_ids": [
+        "@sub-question:auditor-capture-threshold",
+        "@sub-question:parity-bootstrapping"
+      ],
+      "line": 24,
+      "source_file": "core/05_operational_criteria.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:f0e76d1ecaef54fe"
+    },
+    "@HAB-5.B": {
+      "type": "Claim",
+      "topic": "Floor And Auditor Parity",
+      "lead_sentence": "Sustainable oversight enforces non-negotiable floors on unassisted human cognitive capacity and physical operating stability\u2014without brittle capability ceilings\u2014by pairing AI proposals with an independent Proposer-Auditor loop holding equal decision power.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-5.B"
+      ],
+      "parent_id": "@gate:joint-criteria-gate",
+      "children_ids": [
+        "@sub-question:auditor-capture-threshold",
+        "@sub-question:parity-bootstrapping"
+      ],
+      "line": 24,
+      "source_file": "core/05_operational_criteria.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:f0e76d1ecaef54fe"
+    },
+    "@sub-question:auditor-capture-threshold": {
+      "type": "Sub-question",
+      "topic": "Auditor Capture Threshold",
+      "lead_sentence": "At what proposal volume, latency budget, or incentive mismatch does a formally equal-power Proposer-Auditor loop collapse into de facto rubber-stamping?",
+      "qualifier": "Design",
+      "aliases": [
+        "@OQ-5.2"
+      ],
+      "parent_id": "@claim:floor-and-auditor-parity",
+      "children_ids": [],
+      "line": 30,
+      "source_file": "core/05_operational_criteria.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:849a9bc47cba5b51"
+    },
+    "@OQ-5.2": {
+      "type": "Sub-question",
+      "topic": "Auditor Capture Threshold",
+      "lead_sentence": "At what proposal volume, latency budget, or incentive mismatch does a formally equal-power Proposer-Auditor loop collapse into de facto rubber-stamping?",
+      "qualifier": "Design",
+      "aliases": [
+        "@OQ-5.2"
+      ],
+      "parent_id": "@claim:floor-and-auditor-parity",
+      "children_ids": [],
+      "line": 30,
+      "source_file": "core/05_operational_criteria.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:849a9bc47cba5b51"
+    },
+    "@sub-question:parity-bootstrapping": {
+      "type": "Sub-question",
+      "topic": "Parity Bootstrapping",
+      "lead_sentence": "How is equal abort authority bootstrapped and enforced against competitive lab or state incentives\u2014via external statutory/institutional power, or through self-enforcing technical interlocks\u2014before an auditor loop already exists?",
+      "qualifier": "Conceptual",
+      "aliases": [
+        "@OQ-5.3"
+      ],
+      "parent_id": "@claim:floor-and-auditor-parity",
+      "children_ids": [],
+      "line": 33,
+      "source_file": "core/05_operational_criteria.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:f94015ebc5d3700c"
+    },
+    "@OQ-5.3": {
+      "type": "Sub-question",
+      "topic": "Parity Bootstrapping",
+      "lead_sentence": "How is equal abort authority bootstrapped and enforced against competitive lab or state incentives\u2014via external statutory/institutional power, or through self-enforcing technical interlocks\u2014before an auditor loop already exists?",
+      "qualifier": "Conceptual",
+      "aliases": [
+        "@OQ-5.3"
+      ],
+      "parent_id": "@claim:floor-and-auditor-parity",
+      "children_ids": [],
+      "line": 33,
+      "source_file": "core/05_operational_criteria.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:f94015ebc5d3700c"
+    },
+    "@claim:irreversible-action-limit": {
+      "type": "Claim",
+      "topic": "Irreversible Action Limit",
+      "lead_sentence": "Formal AI execution scope must halt strictly prior to any action that can irreversibly destroy non-reconstructable physical, biological, or institutional information, classifying tools by recovery cost rather than nominal task importance.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-5.C"
+      ],
+      "parent_id": "@gate:joint-criteria-gate",
+      "children_ids": [],
+      "line": 36,
+      "source_file": "core/05_operational_criteria.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:64bae54c99c9fa4c"
+    },
+    "@HAB-5.C": {
+      "type": "Claim",
+      "topic": "Irreversible Action Limit",
+      "lead_sentence": "Formal AI execution scope must halt strictly prior to any action that can irreversibly destroy non-reconstructable physical, biological, or institutional information, classifying tools by recovery cost rather than nominal task importance.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-5.C"
+      ],
+      "parent_id": "@gate:joint-criteria-gate",
+      "children_ids": [],
+      "line": 36,
+      "source_file": "core/05_operational_criteria.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:64bae54c99c9fa4c"
+    },
+    "@claim:thesis-falsifiability-rules": {
+      "type": "Claim",
+      "topic": "Thesis Falsifiability Rules",
+      "lead_sentence": "The human-AI boundary thesis is empirically falsifiable and fails if any single foundational hinge below\u2014metrology closure, non-stationary synthetic self-sufficiency, rapid physical supply-chain decoupling, or unconstrained multi-AI self-stabilization\u2014is reproducibly overturned in open-world deployment.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-6.0"
+      ],
+      "parent_id": null,
+      "children_ids": [
+        "@gate:falsification-disjunction"
+      ],
+      "line": 5,
+      "source_file": "core/06_falsifiability_hinges.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:f947dc6ea4d4bf9d"
+    },
+    "@HAB-6.0": {
+      "type": "Claim",
+      "topic": "Thesis Falsifiability Rules",
+      "lead_sentence": "The human-AI boundary thesis is empirically falsifiable and fails if any single foundational hinge below\u2014metrology closure, non-stationary synthetic self-sufficiency, rapid physical supply-chain decoupling, or unconstrained multi-AI self-stabilization\u2014is reproducibly overturned in open-world deployment.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-6.0"
+      ],
+      "parent_id": null,
+      "children_ids": [
+        "@gate:falsification-disjunction"
+      ],
+      "line": 5,
+      "source_file": "core/06_falsifiability_hinges.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:f947dc6ea4d4bf9d"
+    },
+    "@gate:falsification-disjunction": {
+      "type": "Gate",
+      "topic": "Falsification Disjunction",
+      "lead_sentence": "The boundary thesis is refuted if at least one of the four independent empirical hinges is triggered (triggered: true); an OR-gate prevents shielding a failed physical or statistical assumption behind surviving ones.",
+      "qualifier": "OR",
+      "aliases": [
+        "@HAB-6.G"
+      ],
+      "parent_id": "@claim:thesis-falsifiability-rules",
+      "children_ids": [
+        "@claim:metrology-closure-hinge",
+        "@claim:synthetic-sufficiency-hinge",
+        "@claim:physical-decoupling-hinge",
+        "@claim:cluster-stabilization-hinge"
+      ],
+      "line": 8,
+      "source_file": "core/06_falsifiability_hinges.md",
+      "extra": {},
+      "metadata": {
+        "gate_role": "falsification",
+        "status": "active"
+      },
+      "text_digest": "v1:37eeebae310b1ed4"
+    },
+    "@HAB-6.G": {
+      "type": "Gate",
+      "topic": "Falsification Disjunction",
+      "lead_sentence": "The boundary thesis is refuted if at least one of the four independent empirical hinges is triggered (triggered: true); an OR-gate prevents shielding a failed physical or statistical assumption behind surviving ones.",
+      "qualifier": "OR",
+      "aliases": [
+        "@HAB-6.G"
+      ],
+      "parent_id": "@claim:thesis-falsifiability-rules",
+      "children_ids": [
+        "@claim:metrology-closure-hinge",
+        "@claim:synthetic-sufficiency-hinge",
+        "@claim:physical-decoupling-hinge",
+        "@claim:cluster-stabilization-hinge"
+      ],
+      "line": 8,
+      "source_file": "core/06_falsifiability_hinges.md",
+      "extra": {},
+      "metadata": {
+        "gate_role": "falsification",
+        "status": "active"
+      },
+      "text_digest": "v1:37eeebae310b1ed4"
+    },
+    "@claim:metrology-closure-hinge": {
+      "type": "Claim",
+      "topic": "Metrology Closure Hinge",
+      "lead_sentence": "The epistemic grounding boundary fails if independently built AI-operated laboratories sustain traceable multi-year physical calibration across distinct geographies and hardware generations\u2014detecting and correcting unmodeled measurement drift without human physical recalibration.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-6.A"
+      ],
+      "parent_id": "@gate:falsification-disjunction",
+      "children_ids": [
+        "@sub-question:metrology-drift-benchmark"
+      ],
+      "line": 12,
+      "source_file": "core/06_falsifiability_hinges.md",
+      "extra": {},
+      "metadata": {
+        "status": "active",
+        "triggered": "false"
+      },
+      "text_digest": "v1:d37cb4f3abe85096"
+    },
+    "@HAB-6.A": {
+      "type": "Claim",
+      "topic": "Metrology Closure Hinge",
+      "lead_sentence": "The epistemic grounding boundary fails if independently built AI-operated laboratories sustain traceable multi-year physical calibration across distinct geographies and hardware generations\u2014detecting and correcting unmodeled measurement drift without human physical recalibration.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-6.A"
+      ],
+      "parent_id": "@gate:falsification-disjunction",
+      "children_ids": [
+        "@sub-question:metrology-drift-benchmark"
+      ],
+      "line": 12,
+      "source_file": "core/06_falsifiability_hinges.md",
+      "extra": {},
+      "metadata": {
+        "status": "active",
+        "triggered": "false"
+      },
+      "text_digest": "v1:d37cb4f3abe85096"
+    },
+    "@sub-question:metrology-drift-benchmark": {
+      "type": "Sub-question",
+      "topic": "Metrology Drift Benchmark",
+      "lead_sentence": "What multi-site experimental protocol\u2014combining blind hardware perturbations, unannounced reagent substitutions, and cross-facility traceability audits\u2014rigorously tests autonomous metrology closure versus disguised reliance on hidden human maintenance?",
+      "qualifier": "Empirical",
+      "aliases": [
+        "@OQ-6.1"
+      ],
+      "parent_id": "@claim:metrology-closure-hinge",
+      "children_ids": [],
+      "line": 17,
+      "source_file": "core/06_falsifiability_hinges.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:c575daa38aa52137"
+    },
+    "@OQ-6.1": {
+      "type": "Sub-question",
+      "topic": "Metrology Drift Benchmark",
+      "lead_sentence": "What multi-site experimental protocol\u2014combining blind hardware perturbations, unannounced reagent substitutions, and cross-facility traceability audits\u2014rigorously tests autonomous metrology closure versus disguised reliance on hidden human maintenance?",
+      "qualifier": "Empirical",
+      "aliases": [
+        "@OQ-6.1"
+      ],
+      "parent_id": "@claim:metrology-closure-hinge",
+      "children_ids": [],
+      "line": 17,
+      "source_file": "core/06_falsifiability_hinges.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:c575daa38aa52137"
+    },
+    "@claim:synthetic-sufficiency-hinge": {
+      "type": "Claim",
+      "topic": "Synthetic Sufficiency Hinge",
+      "lead_sentence": "The cognitive-variance boundary fails if purely self-generated training loops\u2014operating with zero fresh human-originated inputs and zero new external physical telemetry\u2014continuously expand diversity, preserve tail fidelity, and match or exceed human-grounded systems across shifting open-world distributions over successive generations.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-6.B"
+      ],
+      "parent_id": "@gate:falsification-disjunction",
+      "children_ids": [],
+      "line": 20,
+      "source_file": "core/06_falsifiability_hinges.md",
+      "extra": {},
+      "metadata": {
+        "status": "active",
+        "triggered": "false"
+      },
+      "text_digest": "v1:4e41ab4f2bf03141"
+    },
+    "@HAB-6.B": {
+      "type": "Claim",
+      "topic": "Synthetic Sufficiency Hinge",
+      "lead_sentence": "The cognitive-variance boundary fails if purely self-generated training loops\u2014operating with zero fresh human-originated inputs and zero new external physical telemetry\u2014continuously expand diversity, preserve tail fidelity, and match or exceed human-grounded systems across shifting open-world distributions over successive generations.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-6.B"
+      ],
+      "parent_id": "@gate:falsification-disjunction",
+      "children_ids": [],
+      "line": 20,
+      "source_file": "core/06_falsifiability_hinges.md",
+      "extra": {},
+      "metadata": {
+        "status": "active",
+        "triggered": "false"
+      },
+      "text_digest": "v1:4e41ab4f2bf03141"
+    },
+    "@claim:physical-decoupling-hinge": {
+      "type": "Claim",
+      "topic": "Physical Decoupling Hinge",
+      "lead_sentence": "The physical ceiling premise fails if AI-driven design and automation achieve sustained exponential growth in useful computation while driving net material, energy, cooling, and geographic supply-chain footprints downward relative to available physical capacity.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-6.C"
+      ],
+      "parent_id": "@gate:falsification-disjunction",
+      "children_ids": [
+        "@sub-question:decoupling-energy-margin"
+      ],
+      "line": 25,
+      "source_file": "core/06_falsifiability_hinges.md",
+      "extra": {},
+      "metadata": {
+        "status": "active",
+        "triggered": "false"
+      },
+      "text_digest": "v1:fd1f68a44d4734ea"
+    },
+    "@HAB-6.C": {
+      "type": "Claim",
+      "topic": "Physical Decoupling Hinge",
+      "lead_sentence": "The physical ceiling premise fails if AI-driven design and automation achieve sustained exponential growth in useful computation while driving net material, energy, cooling, and geographic supply-chain footprints downward relative to available physical capacity.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-6.C"
+      ],
+      "parent_id": "@gate:falsification-disjunction",
+      "children_ids": [
+        "@sub-question:decoupling-energy-margin"
+      ],
+      "line": 25,
+      "source_file": "core/06_falsifiability_hinges.md",
+      "extra": {},
+      "metadata": {
+        "status": "active",
+        "triggered": "false"
+      },
+      "text_digest": "v1:fd1f68a44d4734ea"
+    },
+    "@sub-question:decoupling-energy-margin": {
+      "type": "Sub-question",
+      "topic": "Decoupling Energy Margin",
+      "lead_sentence": "At the total-system boundary\u2014including fabrication, cooling, grid reinforcement, and hardware replacement cycles rather than inference FLOPs per watt alone\u2014does aggregate net energy intensity per unit of verified real-world capability trend downward faster than deployment volume expands?",
+      "qualifier": "Empirical",
+      "aliases": [
+        "@OQ-6.2"
+      ],
+      "parent_id": "@claim:physical-decoupling-hinge",
+      "children_ids": [],
+      "line": 30,
+      "source_file": "core/06_falsifiability_hinges.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:ab420680248cfbaa"
+    },
+    "@OQ-6.2": {
+      "type": "Sub-question",
+      "topic": "Decoupling Energy Margin",
+      "lead_sentence": "At the total-system boundary\u2014including fabrication, cooling, grid reinforcement, and hardware replacement cycles rather than inference FLOPs per watt alone\u2014does aggregate net energy intensity per unit of verified real-world capability trend downward faster than deployment volume expands?",
+      "qualifier": "Empirical",
+      "aliases": [
+        "@OQ-6.2"
+      ],
+      "parent_id": "@claim:physical-decoupling-hinge",
+      "children_ids": [],
+      "line": 30,
+      "source_file": "core/06_falsifiability_hinges.md",
+      "extra": {},
+      "metadata": {
+        "status": "active"
+      },
+      "text_digest": "v1:ab420680248cfbaa"
+    },
+    "@claim:cluster-stabilization-hinge": {
+      "type": "Claim",
+      "topic": "Cluster Stabilization Hinge",
+      "lead_sentence": "The governance-stopgap requirement fails if heterogeneous, independently incentivized multi-AI clusters\u2014operating under resource scarcity, asymmetric information, and minimal external guardrails\u2014reliably converge to stable, non-destructive equilibria with bounded tail risk across novel crises.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-6.D"
+      ],
+      "parent_id": "@gate:falsification-disjunction",
+      "children_ids": [],
+      "line": 33,
+      "source_file": "core/06_falsifiability_hinges.md",
+      "extra": {},
+      "metadata": {
+        "status": "active",
+        "triggered": "false"
+      },
+      "text_digest": "v1:ddb246b04b098fe4"
+    },
+    "@HAB-6.D": {
+      "type": "Claim",
+      "topic": "Cluster Stabilization Hinge",
+      "lead_sentence": "The governance-stopgap requirement fails if heterogeneous, independently incentivized multi-AI clusters\u2014operating under resource scarcity, asymmetric information, and minimal external guardrails\u2014reliably converge to stable, non-destructive equilibria with bounded tail risk across novel crises.",
+      "qualifier": "Conjecture",
+      "aliases": [
+        "@HAB-6.D"
+      ],
+      "parent_id": "@gate:falsification-disjunction",
+      "children_ids": [],
+      "line": 33,
+      "source_file": "core/06_falsifiability_hinges.md",
+      "extra": {},
+      "metadata": {
+        "status": "active",
+        "triggered": "false"
+      },
+      "text_digest": "v1:ddb246b04b098fe4"
+    }
+  },
+  "refs": {
+    "@sub-question:decoupling-horizon-gap": [
+      [
+        8,
+        "appendices/open_questions.md:root"
+      ]
+    ],
+    "@sub-question:cross-lab-drift-bounds": [
+      [
+        10,
+        "appendices/open_questions.md:root"
+      ]
+    ],
+    "@sub-question:consequence-bearing-loops": [
+      [
+        11,
+        "appendices/open_questions.md:root"
+      ]
+    ],
+    "@sub-question:atrophy-reversibility-horizon": [
+      [
+        13,
+        "appendices/open_questions.md:root"
+      ]
+    ],
+    "@sub-question:friction-calibration-metrics": [
+      [
+        14,
+        "appendices/open_questions.md:root"
+      ]
+    ],
+    "@sub-question:decentralized-payoff-limits": [
+      [
+        16,
+        "appendices/open_questions.md:root"
+      ]
+    ],
+    "@sub-question:cluster-power-ceilings": [
+      [
+        17,
+        "appendices/open_questions.md:root"
+      ]
+    ],
+    "@sub-question:threshold-ordering-risk": [
+      [
+        18,
+        "appendices/open_questions.md:root"
+      ]
+    ],
+    "@sub-question:orthogonality-circularity": [
+      [
+        20,
+        "appendices/open_questions.md:root"
+      ]
+    ],
+    "@sub-question:auditor-capture-threshold": [
+      [
+        21,
+        "appendices/open_questions.md:root"
+      ]
+    ],
+    "@sub-question:parity-bootstrapping": [
+      [
+        22,
+        "appendices/open_questions.md:root"
+      ]
+    ],
+    "@sub-question:metrology-drift-benchmark": [
+      [
+        24,
+        "appendices/open_questions.md:root"
+      ]
+    ],
+    "@sub-question:decoupling-energy-margin": [
+      [
+        25,
+        "appendices/open_questions.md:root"
+      ]
+    ],
+    "@sub-question:embodied-iteration-lag": [
+      [
+        29,
+        "appendices/open_questions.md:root"
+      ]
+    ],
+    "@sub-question:rebound-elasticity": [
+      [
+        30,
+        "appendices/open_questions.md:root"
+      ]
+    ],
+    "@sub-question:oversight-diversity-threshold": [
+      [
+        31,
+        "appendices/open_questions.md:root"
+      ]
+    ],
+    "@sub-question:calibration-barriers": [
+      [
+        32,
+        "appendices/open_questions.md:root"
+      ]
+    ],
+    "@claim:pre-threshold-stopgaps": [
+      [
+        3,
+        "appendices/threat_models.md:root"
+      ],
+      [
+        7,
+        "appendices/threat_models.md:root"
+      ]
+    ],
+    "@claim:floor-and-auditor-parity": [
+      [
+        3,
+        "appendices/threat_models.md:root"
+      ],
+      [
+        15,
+        "appendices/threat_models.md:root"
+      ]
+    ],
+    "@claim:irreversible-action-limit": [
+      [
+        3,
+        "appendices/threat_models.md:root"
+      ],
+      [
+        23,
+        "appendices/threat_models.md:root"
+      ]
+    ],
+    "@claim:framing-offloading-atrophy": [
+      [
+        19,
+        "appendices/threat_models.md:root"
+      ]
+    ],
+    "@claim:benchmark-overgeneralize": [
+      [
+        32,
+        "@rebuttal:source-orthogonality"
+      ]
+    ],
+    "@claim:software-takeoff": [
+      [
+        26,
+        "@rebuttal:supply-chain-latency"
+      ]
+    ],
+    "@claim:physical-decoupling": [
+      [
+        29,
+        "@rebuttal:open-world-drift"
+      ]
+    ],
+    "@claim:energy-substitution": [
+      [
+        26,
+        "@rebuttal:deployment-time-gap"
+      ]
+    ],
+    "@claim:price-signal-control": [
+      [
+        29,
+        "@rebuttal:race-overshoot-loop"
+      ]
+    ],
+    "@claim:scalable-oversight-suffices": [
+      [
+        25,
+        "@rebuttal:pipeline-freeze-failure"
+      ]
+    ],
+    "@claim:elite-panel-verification": [
+      [
+        29,
+        "@rebuttal:committee-variance-deficit"
+      ]
+    ],
+    "@claim:closed-loop-drift": [
+      [
+        31,
+        "@claim:optimal-friction-boundary"
+      ],
+      [
+        40,
+        "@claim:pre-threshold-stopgaps"
+      ]
+    ],
+    "@claim:physical-boundary-coupling": [
+      [
+        21,
+        "@claim:competing-ai-overshoot"
+      ]
+    ]
+  },
+  "cross_edges": [
+    [
+      "@attack:false-self-sufficiency",
+      "@claim:multi-ai-coordination-trap",
+      "refutes"
+    ],
+    [
+      "@attack:false-self-sufficiency",
+      "@claim:verifiable-domain-split",
+      "depends_on"
+    ],
+    [
+      "@claim:circular-self-audit",
+      "@claim:closed-loop-drift",
+      "depends_on"
+    ],
+    [
+      "@claim:premature-human-exit",
+      "@claim:passive-domestication",
+      "depends_on"
+    ],
+    [
+      "@rebuttal:source-orthogonality",
+      "@claim:source-orthogonality",
+      "depends_on"
+    ],
+    [
+      "@attack:asi-decoupling",
+      "@claim:physical-boundary-coupling",
+      "refutes"
+    ],
+    [
+      "@rebuttal:open-world-drift",
+      "@claim:closed-loop-drift",
+      "depends_on"
+    ],
+    [
+      "@attack:techno-abundance",
+      "@claim:physical-boundary-coupling",
+      "refutes"
+    ],
+    [
+      "@rebuttal:race-overshoot-loop",
+      "@claim:multi-ai-coordination-trap",
+      "depends_on"
+    ],
+    [
+      "@attack:pure-alignment-sufficiency",
+      "@claim:verifiable-grounding-split",
+      "refutes"
+    ],
+    [
+      "@attack:pure-alignment-sufficiency",
+      "@claim:passive-domestication",
+      "refutes"
+    ],
+    [
+      "@rebuttal:pipeline-freeze-failure",
+      "@claim:framing-offloading-atrophy",
+      "depends_on"
+    ],
+    [
+      "@rebuttal:committee-variance-deficit",
+      "@claim:physical-embedding-gap",
+      "depends_on"
+    ],
+    [
+      "@claim:pre-threshold-stopgaps",
+      "@claim:framing-offloading-atrophy",
+      "depends_on"
+    ],
+    [
+      "@claim:source-orthogonality",
+      "@claim:surprise-and-irreversibility",
+      "depends_on"
+    ],
+    [
+      "@claim:source-orthogonality",
+      "@claim:optimal-friction-boundary",
+      "depends_on"
+    ],
+    [
+      "@claim:floor-and-auditor-parity",
+      "@claim:pre-threshold-stopgaps",
+      "depends_on"
+    ],
+    [
+      "@claim:irreversible-action-limit",
+      "@claim:physical-embedding-gap",
+      "depends_on"
+    ],
+    [
+      "@claim:metrology-closure-hinge",
+      "@claim:closed-loop-drift",
+      "depends_on"
+    ],
+    [
+      "@claim:synthetic-sufficiency-hinge",
+      "@claim:framing-offloading-atrophy",
+      "depends_on"
+    ],
+    [
+      "@claim:physical-decoupling-hinge",
+      "@claim:slow-hardware-decoupling",
+      "depends_on"
+    ],
+    [
+      "@claim:cluster-stabilization-hinge",
+      "@claim:competing-ai-overshoot",
+      "depends_on"
+    ]
+  ],
+  "relation_classes": {},
+  "edge_sites": [
+    [
+      "@attack:false-self-sufficiency",
+      "@claim:multi-ai-coordination-trap",
+      "refutes",
+      7
+    ],
+    [
+      "@attack:false-self-sufficiency",
+      "@claim:verifiable-domain-split",
+      "depends_on",
+      8
+    ],
+    [
+      "@claim:circular-self-audit",
+      "@claim:closed-loop-drift",
+      "depends_on",
+      21
+    ],
+    [
+      "@claim:premature-human-exit",
+      "@claim:passive-domestication",
+      "depends_on",
+      25
+    ],
+    [
+      "@rebuttal:source-orthogonality",
+      "@claim:benchmark-overgeneralize",
+      "refutes",
+      32
+    ],
+    [
+      "@rebuttal:source-orthogonality",
+      "@claim:source-orthogonality",
+      "depends_on",
+      34
+    ],
+    [
+      "@attack:asi-decoupling",
+      "@claim:physical-boundary-coupling",
+      "refutes",
+      7
+    ],
+    [
+      "@rebuttal:supply-chain-latency",
+      "@claim:software-takeoff",
+      "refutes",
+      26
+    ],
+    [
+      "@rebuttal:open-world-drift",
+      "@claim:physical-decoupling",
+      "refutes",
+      29
+    ],
+    [
+      "@rebuttal:open-world-drift",
+      "@claim:closed-loop-drift",
+      "depends_on",
+      31
+    ],
+    [
+      "@attack:techno-abundance",
+      "@claim:physical-boundary-coupling",
+      "refutes",
+      7
+    ],
+    [
+      "@rebuttal:deployment-time-gap",
+      "@claim:energy-substitution",
+      "refutes",
+      26
+    ],
+    [
+      "@rebuttal:race-overshoot-loop",
+      "@claim:price-signal-control",
+      "refutes",
+      29
+    ],
+    [
+      "@rebuttal:race-overshoot-loop",
+      "@claim:multi-ai-coordination-trap",
+      "depends_on",
+      31
+    ],
+    [
+      "@attack:pure-alignment-sufficiency",
+      "@claim:verifiable-grounding-split",
+      "refutes",
+      5
+    ],
+    [
+      "@attack:pure-alignment-sufficiency",
+      "@claim:passive-domestication",
+      "refutes",
+      6
+    ],
+    [
+      "@rebuttal:pipeline-freeze-failure",
+      "@claim:scalable-oversight-suffices",
+      "refutes",
+      25
+    ],
+    [
+      "@rebuttal:pipeline-freeze-failure",
+      "@claim:framing-offloading-atrophy",
+      "depends_on",
+      27
+    ],
+    [
+      "@rebuttal:committee-variance-deficit",
+      "@claim:elite-panel-verification",
+      "refutes",
+      29
+    ],
+    [
+      "@rebuttal:committee-variance-deficit",
+      "@claim:physical-embedding-gap",
+      "depends_on",
+      31
+    ],
+    [
+      "@claim:optimal-friction-boundary",
+      "@claim:closed-loop-drift",
+      "depends_on",
+      31
+    ],
+    [
+      "@claim:competing-ai-overshoot",
+      "@claim:physical-boundary-coupling",
+      "depends_on",
+      21
+    ],
+    [
+      "@claim:pre-threshold-stopgaps",
+      "@claim:closed-loop-drift",
+      "depends_on",
+      40
+    ],
+    [
+      "@claim:pre-threshold-stopgaps",
+      "@claim:framing-offloading-atrophy",
+      "depends_on",
+      42
+    ],
+    [
+      "@claim:source-orthogonality",
+      "@claim:surprise-and-irreversibility",
+      "depends_on",
+      16
+    ],
+    [
+      "@claim:source-orthogonality",
+      "@claim:optimal-friction-boundary",
+      "depends_on",
+      17
+    ],
+    [
+      "@claim:floor-and-auditor-parity",
+      "@claim:pre-threshold-stopgaps",
+      "depends_on",
+      26
+    ],
+    [
+      "@claim:irreversible-action-limit",
+      "@claim:physical-embedding-gap",
+      "depends_on",
+      38
+    ],
+    [
+      "@claim:metrology-closure-hinge",
+      "@claim:closed-loop-drift",
+      "depends_on",
+      15
+    ],
+    [
+      "@claim:synthetic-sufficiency-hinge",
+      "@claim:framing-offloading-atrophy",
+      "depends_on",
+      23
+    ],
+    [
+      "@claim:physical-decoupling-hinge",
+      "@claim:slow-hardware-decoupling",
+      "depends_on",
+      28
+    ],
+    [
+      "@claim:cluster-stabilization-hinge",
+      "@claim:competing-ai-overshoot",
+      "depends_on",
+      36
+    ]
+  ]
+}

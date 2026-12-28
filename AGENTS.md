@@ -9,7 +9,8 @@ Quick reference for AI sessions inspecting, querying, or editing this `proseDAG`
 - `core/01_boundary_primitives.md` .. `06_falsifiability_hinges.md` — Six standalone thesis modules.
 - `attacks/` — Zero-touch adversarial counter-models (`rival_01`–`rival_03`, `atk_false_ts_illusion`) and `TEMPLATE.md`.
 - `appendices/` — Non-edge `[ref: ...]` catalogs (`open_questions.md`, `threat_models.md`).
-- `tools/prosedag_cli.py` — Vendored standalone `proseDAG` runner (MIT license in `tools/LICENSE.prosedag`; requires only `markdown-it-py`).
+- `dist/graph.json` — Pre-exported JSON snapshot of the graph (queryable with pure Python stdlib).
+- `tools/prosedag_cli.py` — Vendored standalone `proseDAG` runner (MIT license in `tools/LICENSE.prosedag`; no `prosedag` install needed).
 - `tools/eval_gates.py` — Live `AND`/`OR` gate survivability and attack-status evaluator.
 - `tools/build_paper.py` — Compiles `core/01..06` into a linear Markdown paper via `proseDAG` export.
 
@@ -22,25 +23,26 @@ Quick reference for AI sessions inspecting, querying, or editing this `proseDAG`
 
 ## Validation & Query Commands
 
-Install the single runtime dependency (`pip install markdown-it-py`), then run:
+No `proseDAG` installation is required (`tools/prosedag_cli.py` is vendored; only `markdown-it-py` is needed if not already present):
 
 ```bash
-PROSEDAG="python3 tools/prosedag_cli.py"
+python3 tools/prosedag_cli.py . --config config/graph_config.json check --strict-metadata --strict-qualifiers --json
+python3 tools/prosedag_cli.py . --config config/graph_config.json lint --strict-lint
+python3 tools/prosedag_cli.py . --config config/graph_config.json export --format json | python3 tools/eval_gates.py
 
-$PROSEDAG . --config config/graph_config.json check --strict-metadata --strict-qualifiers --json
-$PROSEDAG . --config config/graph_config.json lint --strict-lint
-$PROSEDAG . --config config/graph_config.json export --format json | python3 tools/eval_gates.py
+# Zero-dependency gate evaluation from snapshot
+python3 tools/eval_gates.py --input dist/graph.json
 
 # Single-node and graph inspection
-$PROSEDAG . --config config/graph_config.json show @HAB-4.0
-$PROSEDAG . --config config/graph_config.json ancestors @HAB-5.A
-$PROSEDAG . --config config/graph_config.json descendants @HAB-1.0
-$PROSEDAG . --config config/graph_config.json edges @ATK-FTS
-$PROSEDAG . --config config/graph_config.json refs @OQ-4.3
-$PROSEDAG . --config config/graph_config.json search "sycophancy"
+python3 tools/prosedag_cli.py . --config config/graph_config.json show @HAB-4.0
+python3 tools/prosedag_cli.py . --config config/graph_config.json ancestors @HAB-5.A
+python3 tools/prosedag_cli.py . --config config/graph_config.json descendants @HAB-1.0
+python3 tools/prosedag_cli.py . --config config/graph_config.json edges @ATK-FTS
+python3 tools/prosedag_cli.py . --config config/graph_config.json refs @OQ-4.3
+python3 tools/prosedag_cli.py . --config config/graph_config.json search "sycophancy"
 
 # Build linear Markdown paper
-python3 tools/build_paper.py --prosedag-cmd "$PROSEDAG" --out dist/human_ai_boundaries_paper.md
+python3 tools/build_paper.py --prosedag-cmd "python3 tools/prosedag_cli.py" --out dist/human_ai_boundaries_paper.md
 ```
 
-When adding or renaming nodes, update `config/symbol_registry.md` (and `appendices/open_questions.md` for new `@OQ-*` nodes) and re-run `check`, `lint`, and `eval_gates.py`.
+When adding or renaming nodes, update `config/symbol_registry.md` (and `appendices/open_questions.md` for new `@OQ-*` nodes), refresh `dist/graph.json`, and re-run `check`, `lint`, and `eval_gates.py`.
