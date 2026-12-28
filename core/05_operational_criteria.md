@@ -25,13 +25,20 @@ By late 2026, three observable shifts separate fragile human-AI deployments from
     > [meta: status] active
     > [edge: depends_on] -> @HAB-4.C
 
-    By 2026, two opposite governance failures appear side by side: rigid ceiling rules that freeze useful tooling behind slow manual bottlenecks, and advisory human-in-the-loop checkboxes where exhausted reviewers rubber-stamp machine proposals without independent standing. Within protected floors (maintained via scheduled tool-free drills, blinded verification, and hard environmental envelopes), AI capability may scale without artificial caps. Every consequential proposal enters a Proposer-Auditor loop in which accountable human auditors—supported by architecturally distinct verification systems and independent data access—hold equal abort authority with no throughput quota rewarding rubber-stamping.
+    By 2026, two opposite governance failures appear side by side: rigid ceiling rules that freeze useful tooling behind slow manual bottlenecks, and advisory human-in-the-loop checkboxes where exhausted reviewers rubber-stamp machine proposals without independent standing. Within protected floors (maintained via scheduled tool-free drills, blinded verification, and hard environmental envelopes), AI capability may scale without artificial caps. Every consequential deliberative proposal enters a Proposer-Auditor loop in which accountable human auditors—supported by architecturally distinct verification systems, independent data access, and structurally opposing objective orientations (preventing symmetric co-maximization toward either unchecked risk-taking or indiscriminate over-blocking)—hold equal abort authority with no throughput quota rewarding rubber-stamping.
 
-    - **Sub-question [Design] (Auditor Capture Threshold) [@OQ-5.2]:** At what proposal volume, latency budget, or incentive mismatch does a formally equal-power Proposer-Auditor loop collapse into de facto rubber-stamping?
+    This mechanism is explicitly scoped to **deliberative timescales** where a full verification cycle can complete before execution. Sub-deliberation automated control loops (such as high-frequency trading, active cyber defense, grid-relay switching, or real-time collision avoidance) cannot run a live Proposer-Auditor cycle; even where individual steps appear reversible, they must execute strictly inside deliberatively pre-audited hard envelopes, rate limits, and automatic circuit breakers rather than relying solely on `@HAB-5.C` or post-hoc review. Whether embodied physical and institutional contact preserves domain-scoped auditor signal once formal capability parity erodes remains an open empirical hypothesis rather than an assured backstop, and capability-independent immersion contamination remains coupled to source-provenance isolation under `@HAB-5.A`.
+
+    - **Sub-question [Design] (Auditor Capture Threshold) [@OQ-5.2]:** At what proposal volume, latency budget (minimum deliberation window), or incentive mismatch does a formally equal-power Proposer-Auditor loop collapse into de facto rubber-stamping?
       > [meta: status] active
 
     - **Sub-question [Conceptual] (Parity Bootstrapping) [@OQ-5.3]:** How is equal abort authority bootstrapped and enforced against competitive lab or state incentives—via external statutory/institutional power, or through self-enforcing technical interlocks—before an auditor loop already exists?
       > [meta: status] active
+
+    - **Sub-question [Empirical] (Conflict-Node Objective Opacity) [@OQ-5.4]:** In low-conflict operating regimes, what externally observable signals distinguish globally consistent objective alignment from locally coherent approximations—and in which high-dimensional cascade domains does generation-versus-verification asymmetry fail—before a high-stakes conflict node is reached?
+      > [meta: status] active
+
+      Evaluating this also requires testing whether embodied human contact with physical, institutional, and operational ground truth provides durable discrepancy signals in domains where formal reasoning verification becomes as computationally expensive as plan generation.
 
   - **Claim [Conjecture] (Irreversible Action Limit) [@HAB-5.C]:** Formal AI execution scope must halt strictly prior to any action that can irreversibly destroy non-reconstructable physical, biological, or institutional information, classifying tools by recovery cost rather than nominal task importance.
     > [meta: status] active

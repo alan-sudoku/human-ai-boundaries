@@ -1,6 +1,6 @@
 # Symbol Registry
 
-Canonical workspace alias registry for `human-ai-boundaries`. All 87 aliases are ASCII-only and globally unique across `core/` and `attacks/`.
+Canonical workspace alias registry for `human-ai-boundaries`. All 89 aliases are ASCII-only and globally unique across `core/` and `attacks/`.
 
 ## Namespace Conventions
 
@@ -51,6 +51,7 @@ Canonical workspace alias registry for `human-ai-boundaries`. All 87 aliases are
 | `@HAB-4.B` | `core/04_multi_ai_coordination.md` | `Claim [Conjecture]` | Competing-AI Overshoot |
 | `@OQ-4.2` | `core/04_multi_ai_coordination.md` | `Sub-question [Empirical]` | Cluster Power Ceilings |
 | `@OQ-4.3` | `core/04_multi_ai_coordination.md` | `Sub-question [Empirical]` | Threshold Ordering Risk |
+| `@OQ-4.4` | `core/04_multi_ai_coordination.md` | `Sub-question [Empirical]` | Institutional Bypass Threshold |
 | `@HAB-4.C` | `core/04_multi_ai_coordination.md` | `Claim [Conjecture]` | Pre-Threshold Stopgaps |
 | `@EV-4.1` | `core/04_multi_ai_coordination.md` | `Evidence` | Sycophancy And Governance |
 | `@HAB-5.0` | `core/05_operational_criteria.md` | `Claim [Conjecture]` | Operational Boundary Criteria |
@@ -61,6 +62,7 @@ Canonical workspace alias registry for `human-ai-boundaries`. All 87 aliases are
 | `@HAB-5.B` | `core/05_operational_criteria.md` | `Claim [Conjecture]` | Floor And Auditor Parity |
 | `@OQ-5.2` | `core/05_operational_criteria.md` | `Sub-question [Design]` | Auditor Capture Threshold |
 | `@OQ-5.3` | `core/05_operational_criteria.md` | `Sub-question [Conceptual]` | Parity Bootstrapping |
+| `@OQ-5.4` | `core/05_operational_criteria.md` | `Sub-question [Empirical]` | Conflict-Node Objective Opacity |
 | `@HAB-5.C` | `core/05_operational_criteria.md` | `Claim [Conjecture]` | Irreversible Action Limit |
 | `@HAB-6.0` | `core/06_falsifiability_hinges.md` | `Claim [Conjecture]` | Thesis Falsifiability Rules |
 | `@HAB-6.G` | `core/06_falsifiability_hinges.md` | `Gate [OR]` | Falsification Disjunction |
