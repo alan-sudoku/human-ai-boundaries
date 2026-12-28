@@ -37,8 +37,8 @@ python3 tools/eval_gates.py --input dist/graph.json
 python3 tools/prosedag_cli.py . --config config/graph_config.json show @HAB-4.0
 python3 tools/prosedag_cli.py . --config config/graph_config.json ancestors @HAB-5.A
 python3 tools/prosedag_cli.py . --config config/graph_config.json descendants @HAB-1.0
-python3 tools/prosedag_cli.py . --config config/graph_config.json edges @ATK-FTS
-python3 tools/prosedag_cli.py . --config config/graph_config.json refs @OQ-4.3
+python3 tools/prosedag_cli.py . --config config/graph_config.json edges
+python3 tools/prosedag_cli.py . --config config/graph_config.json refs
 python3 tools/prosedag_cli.py . --config config/graph_config.json search "sycophancy"
 
 # Build linear Markdown paper
