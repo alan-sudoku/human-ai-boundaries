@@ -5,7 +5,7 @@ Quick reference for AI sessions inspecting, querying, or editing this `proseDAG`
 ## Repository Map
 
 - `config/graph_config.json` — Active `proseDAG` ontology (node types, qualifiers, relations, `status`/`triggered`/`gate_role` metadata, containment defaults).
-- `config/symbol_registry.md` — Canonical alias index (`87` ASCII-only aliases across `core/` and `attacks/`).
+- `config/symbol_registry.md` — Canonical alias index (`89` ASCII-only aliases across `core/` and `attacks/`).
 - `core/01_boundary_primitives.md` .. `06_falsifiability_hinges.md` — Six standalone thesis modules.
 - `attacks/` — Zero-touch adversarial counter-models (`rival_01`–`rival_03`, `atk_false_ts_illusion`) and `TEMPLATE.md`.
 - `appendices/` — Non-edge `[ref: ...]` catalogs (`open_questions.md`, `threat_models.md`).

@@ -1,6 +1,6 @@
 # Symbol Registry
 
-Canonical workspace alias registry for `human-ai-boundaries`. All 87 aliases are ASCII-only and globally unique across `core/` and `attacks/`.
+Canonical workspace alias registry for `human-ai-boundaries`. All 89 aliases are ASCII-only and globally unique across `core/` and `attacks/`.
 
 ## Namespace Conventions
 
@@ -38,6 +38,8 @@ Canonical workspace alias registry for `human-ai-boundaries`. All 87 aliases are
 | `@HAB-3.G` | `core/03_passive_domestication.md` | `Gate [OR]` | Variance Collapse Gate |
 | `@HAB-3.A` | `core/03_passive_domestication.md` | `Claim [Conjecture]` | Algorithmic Homogenization |
 | `@EV-3.1` | `core/03_passive_domestication.md` | `Evidence` | Homogenization Experiments |
+| `@EV-3.4` | `core/03_passive_domestication.md` | `Evidence` | Performative Feedback Analogues |
+| `@OQ-3.3` | `core/03_passive_domestication.md` | `Sub-question [Empirical]` | Infrastructure Confounding Attribution |
 | `@HAB-3.B` | `core/03_passive_domestication.md` | `Claim [Conjecture]` | Framing Offloading Atrophy |
 | `@EV-3.2` | `core/03_passive_domestication.md` | `Evidence` | Neural Engagement Drop |
 | `@EV-3.3` | `core/03_passive_domestication.md` | `Evidence` | Non-Stationary Tap Freeze |
