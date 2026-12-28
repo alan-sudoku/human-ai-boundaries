@@ -219,8 +219,8 @@ class TestEvalGates(unittest.TestCase):
             check=True,
         )
         report = json.loads(proc.stdout)
-        self.assertEqual(report["total_nodes"], 92)
-        self.assertEqual(report["total_edges"], 105)
+        self.assertEqual(report["total_nodes"], 93)
+        self.assertEqual(report["total_edges"], 106)
 
         attacks = {a["attack"]: a for a in report["attacks"]}
         self.assertTrue(attacks["@ATK-FTS"]["active_threat"])
@@ -235,7 +235,7 @@ class TestEvalGates(unittest.TestCase):
     def test_format_markdown(self) -> None:
         data = json.loads(self._export_live_graph_json())
         md = eval_gates.format_markdown(eval_gates.evaluate_graph(data))
-        self.assertIn("# Gate Survivability Report (92 nodes, 105 edges)", md)
+        self.assertIn("# Gate Survivability Report (93 nodes, 106 edges)", md)
         self.assertIn("## Adversarial Counter-Models", md)
         self.assertIn("`@ATK-FTS`", md)
 
@@ -444,7 +444,7 @@ class TestEvalGates(unittest.TestCase):
         self.assertEqual(gates["@HAB-4.G"]["evidence_count"], 0)
 
         self.assertEqual(gates["@HAB-5.G"]["epistemic_state"], "UNCONTESTED")
-        self.assertEqual(gates["@HAB-5.G"]["open_oqs"], ["@OQ-5.1", "@OQ-5.2", "@OQ-5.3", "@OQ-5.4"])
+        self.assertEqual(gates["@HAB-5.G"]["open_oqs"], ["@OQ-5.1", "@OQ-5.2", "@OQ-5.3", "@OQ-5.4", "@OQ-5.5"])
         self.assertEqual(gates["@HAB-5.G"]["evidence_count"], 1)
 
         self.assertEqual(gates["@HAB-6.G"]["epistemic_state"], "UNCONTESTED")
@@ -470,7 +470,7 @@ class TestEvalGates(unittest.TestCase):
 
         md = eval_gates.format_markdown(report)
         self.assertIn("**CONTESTED (4 open OQs)**", md)
-        self.assertIn("**UNCONTESTED (4 open OQs)**", md)
+        self.assertIn("**UNCONTESTED (5 open OQs)**", md)
         self.assertIn("**UNCONTESTED (2 open OQs)**", md)
         self.assertIn("**PROVISIONAL (1 open OQ)**", md)
         self.assertIn("**PROVISIONAL (2 open OQs)**", md)
@@ -579,7 +579,7 @@ class TestBuildViewer(unittest.TestCase):
                 text=True,
                 check=True,
             )
-            self.assertIn("92 nodes, 105 edges", proc.stdout)
+            self.assertIn("93 nodes, 106 edges", proc.stdout)
             self.assertTrue(out_path.exists())
 
             html = out_path.read_text(encoding="utf-8")
@@ -589,10 +589,10 @@ class TestBuildViewer(unittest.TestCase):
             self.assertNotIn("fetch(", html)
 
             payload = self._extract_embedded_json(html)
-            self.assertEqual(payload["summary"]["total_nodes"], 92)
-            self.assertEqual(payload["summary"]["total_edges"], 105)
-            self.assertEqual(len(payload["nodes"]), 92)
-            self.assertEqual(len(payload["edges"]), 105)
+            self.assertEqual(payload["summary"]["total_nodes"], 93)
+            self.assertEqual(payload["summary"]["total_edges"], 106)
+            self.assertEqual(len(payload["nodes"]), 93)
+            self.assertEqual(len(payload["edges"]), 106)
 
             by_alias = {n["alias"]: n for n in payload["nodes"]}
             self.assertIn("@ATK-FTS", by_alias)

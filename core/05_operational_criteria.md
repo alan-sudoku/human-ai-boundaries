@@ -29,6 +29,8 @@ By late 2026, three observable shifts separate fragile human-AI deployments from
 
     This mechanism is explicitly scoped to **deliberative timescales** where a full verification cycle can complete before execution. Sub-deliberation automated control loops (such as high-frequency trading, active cyber defense, grid-relay switching, or real-time collision avoidance) cannot run a live Proposer-Auditor cycle; even where individual steps appear reversible, they must execute strictly inside deliberatively pre-audited hard envelopes, rate limits, and automatic circuit breakers rather than relying solely on `@HAB-5.C` or post-hoc review. Whether embodied physical and institutional contact preserves domain-scoped auditor signal once formal capability parity erodes remains an open empirical hypothesis rather than an assured backstop, and capability-independent immersion contamination remains coupled to source-provenance isolation under `@HAB-5.A`.
 
+    Provenance auditing (`@HAB-5.A`) and oversight monitoring are strictly bounded to **structural and aggregate telemetry**—source lineage, variance distributions, and cascade patterns—together with **current-state individual competence verification** in scheduled tool-free drills (`@HAB-5.B`) and locally scoped, unpooled friction checks consistent with `@HAB-3.C`. Deployments must **not** perform predictive individual intent modeling, auditor veto-modeling, or pre-emptive behavioral nudging aimed at anticipating or steering specific human choices or overrides before they occur. Predictive modeling of accountable auditors undermines independent abort authority, and pre-emptive nudging induces performative distribution shift (`@EV-3.4`), where intervention alters the very behavioral distribution being monitored.
+
     - **Sub-question [Design] (Auditor Capture Threshold) [@OQ-5.2]:** At what proposal volume, latency budget (minimum deliberation window), or incentive mismatch does a formally equal-power Proposer-Auditor loop collapse into de facto rubber-stamping?
       > [meta: status] active
 
@@ -39,6 +41,9 @@ By late 2026, three observable shifts separate fragile human-AI deployments from
       > [meta: status] active
 
       Evaluating this also requires testing whether embodied human contact with physical, institutional, and operational ground truth provides durable discrepancy signals in domains where formal reasoning verification becomes as computationally expensive as plan generation.
+
+    - **Sub-question [Design] (Structural vs. Individual Monitoring Boundary) [@OQ-5.5]:** In 2026–2040 institutional deployments, where does the operational boundary sit between permitted structural/aggregate telemetry plus current-state competence verification (including detecting per-user sub-floor homogenization masked by population-level averages) and prohibited predictive modeling of individual future choices, auditor vetoes, or pre-emptive behavioral nudging?
+      > [meta: status] active
 
   - **Claim [Conjecture] (Irreversible Action Limit) [@HAB-5.C]:** Formal AI execution scope must halt strictly prior to any action that can irreversibly destroy non-reconstructable physical, biological, or institutional information, classifying tools by recovery cost rather than nominal task importance.
     > [meta: status] active
