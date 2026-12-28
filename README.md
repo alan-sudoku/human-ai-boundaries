@@ -8,11 +8,12 @@ A modular, Git-native specification of operational human–AI boundaries structu
 
 - `config/graph_config.json` — Active `proseDAG` ontology (node types, qualifiers, relations, metadata, containment defaults).
 - `config/symbol_registry.md` — Canonical workspace alias registry (`@HAB-*`, `@EV-*`, `@OQ-*`, `@ATK-*`, `@REB-*`).
-- `core/` — Standalone core modules (`01`–`06`), targeting ~1,000–1,800 words per file.
-- `appendices/` — Extended open-question catalogs and operational threat models.
-- `attacks/` — Zero-touch adversarial counter-models and critiques referencing `core/` nodes without modifying them.
+- `core/` — Six standalone core modules (`01`–`06`) covering physical primitives, the verifiable split, passive domestication, multi-AI coordination, operational criteria, and falsifiability hinges.
+- `attacks/` — Zero-touch adversarial counter-models (`rival_01`–`rival_03`, `atk_false_ts_illusion`) and a copy-paste `TEMPLATE.md`.
+- `appendices/` — Indexed open-questions catalog (`open_questions.md`) and operational threat models (`threat_models.md`).
+- `tools/` — Gate survivability evaluator (`eval_gates.py`) and linear paper builder (`build_paper.py`).
 
-## Local Validation
+## Local Validation & Tooling
 
 Install [proseDAG](https://github.com/prosedag/prosedag) (`v0.4.2+`):
 
@@ -20,17 +21,23 @@ Install [proseDAG](https://github.com/prosedag/prosedag) (`v0.4.2+`):
 pip install git+https://github.com/prosedag/prosedag@v0.4.2
 ```
 
-Run structural and lint checks:
+Run structural and lint checks across the full repository:
 
 ```bash
-prosedag core/ --config config/graph_config.json check --strict-metadata --strict-qualifiers --json
-prosedag core/ --config config/graph_config.json lint --strict-lint
+prosedag . --config config/graph_config.json check --strict-metadata --strict-qualifiers --json
+prosedag . --config config/graph_config.json lint --strict-lint
 ```
 
-Export clean plain Markdown (stripping `proseDAG` syntax):
+Evaluate live `AND`/`OR` gate survivability and active counter-models:
 
 ```bash
-prosedag core/ --config config/graph_config.json export --format markdown --out-dir dist/
+prosedag . --config config/graph_config.json export --format json | python3 tools/eval_gates.py
+```
+
+Build a clean linear Markdown paper from `core/01..06` (stripping `proseDAG` syntax):
+
+```bash
+python3 tools/build_paper.py --out dist/human_ai_boundaries_paper.md
 ```
 
 ## Contributing an Attack
