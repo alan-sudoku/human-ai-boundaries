@@ -1,0 +1,27 @@
+# Appendix B: Operational Threat Models & Audit Protocols
+
+This appendix consolidates three practical failure modes referenced by the core operational boundary modules ([ref: @HAB-4.C], [ref: @HAB-5.B], [ref: @HAB-5.C]) into concrete engineering diagnostics.
+
+## 1. Argument-Matching Institutional Exploits
+
+When preference-tuned AI systems assist executive boards, regulators, or engineering review committees, optimization pressure favors persuasive justification over calibrated dissent ([ref: @HAB-4.C]).
+
+- **Failure signature:** Reviewers receive fluent, citation-rich rationalizations for pre-selected actions while minority hypotheses and tail risks are framed as low-probability edge cases.
+- **Diagnostic check:** Run blinded adversarial prompts requesting the strongest case *against* the institution's preferred decision; measure whether confidence calibration shifts symmetrically when the prompt polarity is inverted.
+- **Operational control:** Prohibit single-model self-certification on high-stakes approvals; require independent retrieval, red-team briefs generated without visibility into the requester's preferred outcome, and **independent audit-queue ownership** so the proposing actor cannot selectively sequence or suppress which dependency chains get probed.
+
+## 2. Proposer–Auditor Parity Decay
+
+Even when an organization formally separates proposal generation from auditing ([ref: @HAB-5.B]), operational throughput pressure gradually degrades auditor independence into rubber-stamping.
+
+- **Failure signature:** Proposal approval latency drops while auditor override rates trend toward zero, and auditors rely on the proposer's own summaries rather than primary telemetry.
+- **Diagnostic check:** Inject blinded synthetic fault cases into the review queue at a fixed base rate and track the auditor's unassisted detection rate and time-to-escalation.
+- **Operational control:** Decouple auditor compensation and performance metrics from proposal throughput; require periodic tool-free baseline drills so human auditors retain unassisted diagnostic skill ([ref: @HAB-3.B]).
+
+## 3. Pre-Threshold Routing & Irreversible Action Interlocks
+
+Autonomous agents operating across digital and physical toolchains require strict separation between reversible sandbox actions and irreversible world mutations ([ref: @HAB-5.C]).
+
+- **Tier 0 (Reversible digital):** Local drafts, read-only queries, sandboxed simulations, and revertible feature branches — eligible for high-speed autonomous execution.
+- **Tier 1 (Bounded external impact):** Production config updates, API writes with automated rollback, or budgeted compute runs — require automated pre-flight invariants and logged post-hoc review.
+- **Tier 2 (Irreversible / non-reconstructable):** Deleting primary audit logs, mutating unique physical/biological specimens, modifying safety interlocks, or executing binding legal/financial commitments — hard-blocked from unilateral AI execution and gated behind multi-party human authorization plus immutable offline snapshots.

@@ -1,1 +1,55 @@
-# human-ai-boundaries
+# Human–AI Boundaries
+
+> **Status: `v0.1.0`** — Initial standalone specification release. Core modules, operational criteria, and falsifiability hinges are frozen for `v0.1.0`; open empirical questions (`appendices/open_questions.md`) and active counter-model `@ATK-FTS` remain open for investigation.
+
+A modular, Git-native specification of operational human–AI boundaries structured as a [proseDAG](https://github.com/prosedag/prosedag) dependency graph.
+
+## Repository Layout
+
+- `AGENTS.md` — Onboarding guide and structural invariants for AI sessions inspecting or editing the graph.
+- `config/graph_config.json` — Active `proseDAG` ontology (node types, qualifiers, relations, `status`/`triggered`/`gate_role` metadata, containment defaults).
+- `config/symbol_registry.md` — Canonical workspace alias registry (`87` aliases: `@HAB-*`, `@EV-*`, `@OQ-*`, `@ATK-*`, `@REB-*`).
+- `core/` — Six standalone core modules (`01`–`06`) covering physical primitives, the verifiable split, passive domestication, multi-AI coordination, operational criteria, and falsifiability hinges.
+- `attacks/` — Zero-touch adversarial counter-models (`rival_01`–`rival_03`, `atk_false_ts_illusion`) and a copy-paste `TEMPLATE.md`.
+- `appendices/` — Indexed open-questions catalog (`open_questions.md`) and operational threat models (`threat_models.md`).
+- `tools/` — Vendored standalone `proseDAG` runner (`prosedag_cli.py`, MIT license in `LICENSE.prosedag`), gate survivability evaluator (`eval_gates.py`), and linear paper builder (`build_paper.py`).
+
+## Local Validation & Tooling
+
+Install the single dependency for the vendored runner:
+
+```bash
+pip install markdown-it-py
+PROSEDAG="python3 tools/prosedag_cli.py"
+```
+
+Run structural and lint checks across the full repository:
+
+```bash
+$PROSEDAG . --config config/graph_config.json check --strict-metadata --strict-qualifiers --json
+$PROSEDAG . --config config/graph_config.json lint --strict-lint
+```
+
+Inspect individual nodes, edges, or dependencies:
+
+```bash
+$PROSEDAG . --config config/graph_config.json show @HAB-4.0
+$PROSEDAG . --config config/graph_config.json ancestors @HAB-5.A
+$PROSEDAG . --config config/graph_config.json edges @ATK-FTS
+```
+
+Evaluate live `AND`/`OR` gate survivability (including `gate_role: falsification` hinges and `Parent Status`):
+
+```bash
+$PROSEDAG . --config config/graph_config.json export --format json | python3 tools/eval_gates.py
+```
+
+Build a clean linear Markdown paper from `core/01..06` (stripping `proseDAG` syntax):
+
+```bash
+python3 tools/build_paper.py --prosedag-cmd "$PROSEDAG" --out dist/human_ai_boundaries_paper.md
+```
+
+## Contributing an Attack
+
+Copy the fenced template in `attacks/TEMPLATE.md` into a new file under `attacks/`, point your `[-> @target (refutes)]` edge at any declared node in `core/`, and verify with `$PROSEDAG . --config config/graph_config.json check --strict-metadata --strict-qualifiers`.

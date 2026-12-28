@@ -1,0 +1,12 @@
+# Attack Template
+
+Copy the block below into a new file under `attacks/` (for example, `attacks/atk_my_critique.md`), replace `@TARGET-ID` with a declared node alias from `core/`, and validate with `prosedag`.
+
+```markdown
+# Attack: <Short Critique Title>
+
+**Attack (Critique Topic) [@ATK-CUSTOM-1]:** Concise statement of the counter-model or falsifying condition [-> @TARGET-ID (refutes)].
+> [meta: status] active
+
+- **Evidence (Supporting Observation) [@EV-CUSTOM-1]:** Empirical or formal basis for the critique.
+```

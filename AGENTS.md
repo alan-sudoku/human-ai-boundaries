@@ -1,0 +1,46 @@
+# Agent Guide (`human-ai-boundaries`)
+
+Quick reference for AI sessions inspecting, querying, or editing this `proseDAG` repository.
+
+## Repository Map
+
+- `config/graph_config.json` — Active `proseDAG` ontology (node types, qualifiers, relations, `status`/`triggered`/`gate_role` metadata, containment defaults).
+- `config/symbol_registry.md` — Canonical alias index (`87` ASCII-only aliases across `core/` and `attacks/`).
+- `core/01_boundary_primitives.md` .. `06_falsifiability_hinges.md` — Six standalone thesis modules.
+- `attacks/` — Zero-touch adversarial counter-models (`rival_01`–`rival_03`, `atk_false_ts_illusion`) and `TEMPLATE.md`.
+- `appendices/` — Non-edge `[ref: ...]` catalogs (`open_questions.md`, `threat_models.md`).
+- `tools/prosedag_cli.py` — Vendored standalone `proseDAG` runner (MIT license in `tools/LICENSE.prosedag`; requires only `markdown-it-py`).
+- `tools/eval_gates.py` — Live `AND`/`OR` gate survivability and attack-status evaluator.
+- `tools/build_paper.py` — Compiles `core/01..06` into a linear Markdown paper via `proseDAG` export.
+
+## Key Structural Invariants
+
+- **Keep `@ATK-FTS` open:** `@FTS-P2` and `@FTS-P3` are intentionally unrebutted pending further analysis. `tools/eval_gates.py` reports `@ATK-FTS` as `ACTIVE THREAT`, `@HAB-4.G` as `Gate Status: SURVIVES`, and `@HAB-4.0` as `DEFEATED (refuted_by: @ATK-FTS)`. Do not add premature rebuttals unless explicitly asked.
+- **Falsification gate semantics:** `@HAB-6.G` is tagged `gate_role: falsification`. Its children (`@HAB-6.A`–`@HAB-6.D`) are tagged `triggered: false` until empirically overturned; `eval_gates.py` treats a falsification `OR` gate as `SURVIVES` only while zero hinges are triggered.
+- **Support `OR` gates:** `@HAB-1.G`, `@HAB-2.G`, and `@HAB-3.G` are `OR` gates. Normative remedies `@HAB-3.C` and `@HAB-4.C` intentionally sit outside their descriptive parent gates.
+- **Appendix pointers:** Use `[ref: @ALIAS]` in `appendices/` so catalog entries do not add causal edges.
+
+## Validation & Query Commands
+
+Install the single runtime dependency (`pip install markdown-it-py`), then run:
+
+```bash
+PROSEDAG="python3 tools/prosedag_cli.py"
+
+$PROSEDAG . --config config/graph_config.json check --strict-metadata --strict-qualifiers --json
+$PROSEDAG . --config config/graph_config.json lint --strict-lint
+$PROSEDAG . --config config/graph_config.json export --format json | python3 tools/eval_gates.py
+
+# Single-node and graph inspection
+$PROSEDAG . --config config/graph_config.json show @HAB-4.0
+$PROSEDAG . --config config/graph_config.json ancestors @HAB-5.A
+$PROSEDAG . --config config/graph_config.json descendants @HAB-1.0
+$PROSEDAG . --config config/graph_config.json edges @ATK-FTS
+$PROSEDAG . --config config/graph_config.json refs @OQ-4.3
+$PROSEDAG . --config config/graph_config.json search "sycophancy"
+
+# Build linear Markdown paper
+python3 tools/build_paper.py --prosedag-cmd "$PROSEDAG" --out dist/human_ai_boundaries_paper.md
+```
+
+When adding or renaming nodes, update `config/symbol_registry.md` (and `appendices/open_questions.md` for new `@OQ-*` nodes) and re-run `check`, `lint`, and `eval_gates.py`.
