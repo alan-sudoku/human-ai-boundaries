@@ -12,7 +12,6 @@ A modular, Git-native specification of operational human–AI boundaries structu
 - `core/` — Six standalone core modules (`01`–`06`) covering physical primitives, the verifiable split, passive domestication, multi-AI coordination, operational criteria, and falsifiability hinges.
 - `attacks/` — Zero-touch adversarial counter-models (`rival_01`–`rival_03`, `atk_false_ts_illusion`) and a copy-paste `TEMPLATE.md`.
 - `appendices/` — Indexed open-questions catalog (`open_questions.md`) and operational threat models (`threat_models.md`).
-- `dist/graph.json` — Pre-exported JSON snapshot of the full graph for zero-dependency inspection.
 - `tools/` — Vendored standalone `proseDAG` runner (`prosedag_cli.py`, MIT license in `LICENSE.prosedag`), gate survivability evaluator (`eval_gates.py`), and linear paper builder (`build_paper.py`).
 
 ## Local Validation & Tooling
@@ -39,14 +38,15 @@ Evaluate live `AND`/`OR` gate survivability (including `gate_role: falsification
 ```bash
 python3 tools/prosedag_cli.py . --config config/graph_config.json export --format json | python3 tools/eval_gates.py
 
-# Or run directly against the pre-exported snapshot (pure Python stdlib, zero dependencies):
+# Or export a JSON snapshot on demand:
+mkdir -p dist && python3 tools/prosedag_cli.py . --config config/graph_config.json export --format json > dist/graph.json
 python3 tools/eval_gates.py --input dist/graph.json
 ```
 
 Build a clean linear Markdown paper from `core/01..06` (stripping `proseDAG` syntax):
 
 ```bash
-python3 tools/build_paper.py --prosedag-cmd "python3 tools/prosedag_cli.py" --out dist/human_ai_boundaries_paper.md
+python3 tools/build_paper.py --out dist/human_ai_boundaries_paper.md
 ```
 
 ## Contributing an Attack

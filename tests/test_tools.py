@@ -183,10 +183,37 @@ class TestEvalGates(unittest.TestCase):
         self.assertIn("Error parsing JSON input", proc_bad_json.stderr)
         self.assertNotIn("Traceback", proc_bad_json.stderr)
 
-    def test_snapshot_invariants_and_cli_json(self) -> None:
-        snapshot = REPO_ROOT / "dist" / "graph.json"
+    def _export_live_graph_json(self) -> str:
         proc = subprocess.run(
-            [sys.executable, str(TOOLS_DIR / "eval_gates.py"), "--input", str(snapshot), "--json"],
+            [
+                sys.executable,
+                str(TOOLS_DIR / "prosedag_cli.py"),
+                str(REPO_ROOT),
+                "--config",
+                str(REPO_ROOT / "config" / "graph_config.json"),
+                "export",
+                "--format",
+                "json",
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        return proc.stdout
+
+    def test_live_export_invariants_and_cli_json(self) -> None:
+        exported = self._export_live_graph_json()
+        raw_graph = json.loads(exported)
+        edge_map = {(src, dst): rel for src, dst, rel in raw_graph["edges"]}
+        self.assertEqual(edge_map[("@attack:false-self-sufficiency", "@gate:illusion-mechanisms")], "depends_on")
+        self.assertEqual(
+            edge_map[("@rebuttal:committee-variance-deficit", "@evidence:correlated-expert-errors")],
+            "supported_by",
+        )
+
+        proc = subprocess.run(
+            [sys.executable, str(TOOLS_DIR / "eval_gates.py"), "--json"],
+            input=exported,
             capture_output=True,
             text=True,
             check=True,
@@ -206,7 +233,7 @@ class TestEvalGates(unittest.TestCase):
         self.assertTrue(gates["@HAB-6.G"]["survives"])
 
     def test_format_markdown(self) -> None:
-        data = json.loads((REPO_ROOT / "dist" / "graph.json").read_text(encoding="utf-8"))
+        data = json.loads(self._export_live_graph_json())
         md = eval_gates.format_markdown(eval_gates.evaluate_graph(data))
         self.assertIn("# Gate Survivability Report (87 nodes, 100 edges)", md)
         self.assertIn("## Adversarial Counter-Models", md)
