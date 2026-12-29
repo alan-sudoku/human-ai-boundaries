@@ -427,34 +427,55 @@ class TestEvalGates(unittest.TestCase):
         self.assertEqual(gates["@HAB-1.G"]["neutralized_refuters"], ["@ATK-ASI", "@ATK-TECH"])
         self.assertEqual(gates["@HAB-1.G"]["open_oqs"], ["@OQ-1.1"])
         self.assertEqual(gates["@HAB-1.G"]["evidence_count"], 2)
+        self.assertEqual(gates["@HAB-1.G"]["surviving_evidence_count"], 2)
+        self.assertEqual(gates["@HAB-1.G"]["parent_evidence_count"], 0)
+        self.assertEqual(gates["@HAB-1.G"]["defeated_evidence_count"], 0)
 
         self.assertEqual(gates["@HAB-2.G"]["epistemic_state"], "PROVISIONAL")
         self.assertEqual(gates["@HAB-2.G"]["neutralized_refuters"], ["@ATK-ALN"])
         self.assertEqual(gates["@HAB-2.G"]["open_oqs"], ["@OQ-2.1", "@OQ-2.2"])
         self.assertEqual(gates["@HAB-2.G"]["evidence_count"], 3)
+        self.assertEqual(gates["@HAB-2.G"]["surviving_evidence_count"], 3)
+        self.assertEqual(gates["@HAB-2.G"]["parent_evidence_count"], 0)
+        self.assertEqual(gates["@HAB-2.G"]["defeated_evidence_count"], 0)
 
         self.assertEqual(gates["@HAB-3.G"]["epistemic_state"], "PROVISIONAL")
         self.assertEqual(gates["@HAB-3.G"]["neutralized_refuters"], ["@ATK-ALN"])
         self.assertEqual(gates["@HAB-3.G"]["open_oqs"], ["@OQ-3.1", "@OQ-3.3"])
         self.assertEqual(gates["@HAB-3.G"]["evidence_count"], 4)
+        self.assertEqual(gates["@HAB-3.G"]["surviving_evidence_count"], 4)
+        self.assertEqual(gates["@HAB-3.G"]["parent_evidence_count"], 0)
+        self.assertEqual(gates["@HAB-3.G"]["defeated_evidence_count"], 0)
 
         self.assertEqual(gates["@HAB-4.G"]["epistemic_state"], "CONTESTED")
         self.assertEqual(gates["@HAB-4.G"]["active_refuters"], ["@ATK-FTS"])
         self.assertEqual(gates["@HAB-4.G"]["open_oqs"], ["@OQ-4.1", "@OQ-4.2", "@OQ-4.3", "@OQ-4.4"])
         self.assertEqual(gates["@HAB-4.G"]["evidence_count"], 0)
+        self.assertEqual(gates["@HAB-4.G"]["surviving_evidence_count"], 0)
+        self.assertEqual(gates["@HAB-4.G"]["parent_evidence_count"], 0)
+        self.assertEqual(gates["@HAB-4.G"]["defeated_evidence_count"], 0)
 
         self.assertEqual(gates["@HAB-5.G"]["epistemic_state"], "UNCONTESTED")
         self.assertEqual(gates["@HAB-5.G"]["open_oqs"], ["@OQ-5.1", "@OQ-5.2", "@OQ-5.3", "@OQ-5.4", "@OQ-5.5"])
         self.assertEqual(gates["@HAB-5.G"]["evidence_count"], 1)
+        self.assertEqual(gates["@HAB-5.G"]["surviving_evidence_count"], 0)
+        self.assertEqual(gates["@HAB-5.G"]["parent_evidence_count"], 1)
+        self.assertEqual(gates["@HAB-5.G"]["defeated_evidence_count"], 0)
 
         self.assertEqual(gates["@HAB-6.G"]["epistemic_state"], "UNCONTESTED")
         self.assertEqual(gates["@HAB-6.G"]["open_oqs"], ["@OQ-6.1", "@OQ-6.2"])
         self.assertEqual(gates["@HAB-6.G"]["evidence_count"], 0)
+        self.assertEqual(gates["@HAB-6.G"]["surviving_evidence_count"], 0)
+        self.assertEqual(gates["@HAB-6.G"]["parent_evidence_count"], 0)
+        self.assertEqual(gates["@HAB-6.G"]["defeated_evidence_count"], 0)
 
         self.assertEqual(gates["@FTS-G"]["epistemic_state"], "CONTESTED")
         self.assertEqual(gates["@FTS-G"]["active_refuters"], ["@REB-FTS-1"])
         self.assertEqual(gates["@FTS-G"]["open_oqs"], ["@OQ-FTS-1"])
         self.assertEqual(gates["@FTS-G"]["evidence_count"], 1)
+        self.assertEqual(gates["@FTS-G"]["surviving_evidence_count"], 0)
+        self.assertEqual(gates["@FTS-G"]["parent_evidence_count"], 0)
+        self.assertEqual(gates["@FTS-G"]["defeated_evidence_count"], 1)
 
         for defeated_gate, rebs, oqs in (
             ("@ALN-G", ["@REB-ALN-1", "@REB-ALN-2"], ["@OQ-ALN-1"]),
@@ -465,16 +486,135 @@ class TestEvalGates(unittest.TestCase):
             self.assertEqual(gates[defeated_gate]["active_refuters"], rebs)
             self.assertEqual(gates[defeated_gate]["open_oqs"], oqs)
             self.assertEqual(gates[defeated_gate]["evidence_count"], 1)
+            self.assertEqual(gates[defeated_gate]["surviving_evidence_count"], 0)
+            self.assertEqual(gates[defeated_gate]["parent_evidence_count"], 0)
+            self.assertEqual(gates[defeated_gate]["defeated_evidence_count"], 1)
 
         self.assertEqual(report["unscoped_open_oqs"], ["@OQ-3.2", "@OQ-3.4"])
 
         md = eval_gates.format_markdown(report)
+        self.assertIn("EV (S/T)", md)
+        self.assertIn("| 0/1 |", md)
+        self.assertIn("| 2/2 |", md)
+        self.assertIn("| 3/3 |", md)
+        self.assertIn("| 4/4 |", md)
+        self.assertIn("| 0/0 |", md)
         self.assertIn("**CONTESTED (4 open OQs)**", md)
         self.assertIn("**UNCONTESTED (5 open OQs)**", md)
         self.assertIn("**UNCONTESTED (2 open OQs)**", md)
         self.assertIn("**PROVISIONAL (1 open OQ)**", md)
         self.assertIn("**PROVISIONAL (2 open OQs)**", md)
         self.assertIn("`@OQ-3.2`, `@OQ-3.4`", md)
+
+
+    def test_evidence_breakdown_synthetic_cases(self) -> None:
+        data = {
+            "nodes": [
+                "@c:parent", "@g:or", "@c:surv", "@c:def", "@c:def_nested",
+                "@c:pruned_child", "@r:def", "@r:nested",
+                "@ev:parent", "@ev:parent_def", "@ev:gate", "@ev:surv", "@ev:def",
+                "@ev:nested", "@ev:shared", "@ev:pruned", "@ev:pruned_child",
+            ],
+            "edges": [
+                ["@c:parent", "@ev:parent", "supported_by"],
+                ["@c:parent", "@ev:parent_def", "supported_by"],
+                ["@g:or", "@ev:gate", "supported_by"],
+                ["@c:surv", "@ev:surv", "supported_by"],
+                ["@c:surv", "@ev:shared", "supported_by"],
+                ["@c:surv", "@ev:pruned", "supported_by"],
+                ["@c:def", "@ev:def", "supported_by"],
+                ["@c:def", "@ev:shared", "supported_by"],
+                ["@c:def", "@ev:parent_def", "supported_by"],
+                ["@c:def_nested", "@ev:nested", "supported_by"],
+                ["@c:pruned_child", "@ev:pruned_child", "supported_by"],
+                ["@r:def", "@c:def", "refutes"],
+                ["@r:nested", "@c:def_nested", "refutes"],
+            ],
+            "attrs": {
+                "@c:parent": {"type": "Claim", "aliases": ["@P"], "children_ids": ["@g:or"]},
+                "@g:or": {
+                    "type": "Gate",
+                    "qualifier": "OR",
+                    "aliases": ["@G-OR"],
+                    "parent_id": "@c:parent",
+                    "children_ids": ["@c:surv", "@c:def", "@c:pruned_child"],
+                },
+                "@c:surv": {"type": "Claim", "aliases": ["@SURV"], "children_ids": ["@c:def_nested"]},
+                "@c:def": {"type": "Claim", "aliases": ["@DEF"]},
+                "@c:def_nested": {"type": "Claim", "aliases": ["@DEF-NEST"]},
+                "@c:pruned_child": {"type": "Claim", "aliases": ["@PRUNED-C"], "metadata": {"status": "pruned"}},
+                "@r:def": {"type": "Rebuttal", "aliases": ["@R-DEF"]},
+                "@r:nested": {"type": "Rebuttal", "aliases": ["@R-NEST"]},
+                "@ev:parent": {"type": "Evidence", "aliases": ["@EV-PARENT"]},
+                "@ev:parent_def": {"type": "Evidence", "aliases": ["@EV-PARENT-DEF"]},
+                "@ev:gate": {"type": "Evidence", "aliases": ["@EV-GATE"]},
+                "@ev:surv": {"type": "Evidence", "aliases": ["@EV-SURV"]},
+                "@ev:def": {"type": "Evidence", "aliases": ["@EV-DEF"]},
+                "@ev:nested": {"type": "Evidence", "aliases": ["@EV-NEST"]},
+                "@ev:shared": {"type": "Evidence", "aliases": ["@EV-SHARED"]},
+                "@ev:pruned": {"type": "Evidence", "aliases": ["@EV-PRUNED"], "metadata": {"status": "pruned"}},
+                "@ev:pruned_child": {"type": "Evidence", "aliases": ["@EV-PRUNED-C"]},
+            },
+        }
+        g = eval_gates.evaluate_graph(data)["gates"][0]
+        self.assertTrue(g["survives"])
+        # Total scoped non-pruned EV: parent, parent_def, gate, surv, shared, def, nested = 7
+        self.assertEqual(g["evidence_count"], 7)
+        # Surviving: gate, surv, shared = 3
+        self.assertEqual(g["surviving_evidence_count"], 3)
+        # Parent (excluding surviving): parent, parent_def = 2
+        self.assertEqual(g["parent_evidence_count"], 2)
+        # Defeated (excluding surviving & parent): def, nested = 2
+        self.assertEqual(g["defeated_evidence_count"], 2)
+        self.assertEqual(
+            g["surviving_evidence_count"] + g["parent_evidence_count"] + g["defeated_evidence_count"],
+            g["evidence_count"],
+        )
+
+    def test_evidence_breakdown_nested_falsification_gate(self) -> None:
+        data = {
+            "nodes": [
+                "@c:p", "@g:outer_sup", "@g:inner_fals",
+                "@c:trig", "@c:untrig", "@ev:trig", "@ev:untrig",
+            ],
+            "edges": [
+                ["@c:trig", "@ev:trig", "supported_by"],
+                ["@c:untrig", "@ev:untrig", "supported_by"],
+            ],
+            "attrs": {
+                "@c:p": {"type": "Claim", "aliases": ["@P"], "children_ids": ["@g:outer_sup"]},
+                "@g:outer_sup": {
+                    "type": "Gate",
+                    "qualifier": "OR",
+                    "aliases": ["@G-OUTER"],
+                    "parent_id": "@c:p",
+                    "metadata": {"gate_role": "support"},
+                    "children_ids": ["@g:inner_fals"],
+                },
+                "@g:inner_fals": {
+                    "type": "Gate",
+                    "qualifier": "AND",
+                    "aliases": ["@G-FALS-AND"],
+                    "parent_id": "@g:outer_sup",
+                    "metadata": {"gate_role": "falsification"},
+                    "children_ids": ["@c:trig", "@c:untrig"],
+                },
+                "@c:trig": {"type": "Claim", "aliases": ["@TRIG"], "metadata": {"triggered": "true"}},
+                "@c:untrig": {"type": "Claim", "aliases": ["@UNTRIG"], "metadata": {"triggered": "false"}},
+                "@ev:trig": {"type": "Evidence", "aliases": ["@EV-TRIG"]},
+                "@ev:untrig": {"type": "Evidence", "aliases": ["@EV-UNTRIG"]},
+            },
+        }
+        gates = {g["gate"]: g for g in eval_gates.evaluate_graph(data)["gates"]}
+        # Both outer support gate and inner falsification AND gate survive (only 1 of 2 hinges triggered),
+        # and BOTH must classify @EV-TRIG as defeated and @EV-UNTRIG as surviving.
+        for alias in ("@G-OUTER", "@G-FALS-AND"):
+            g = gates[alias]
+            self.assertTrue(g["survives"])
+            self.assertEqual(g["evidence_count"], 2)
+            self.assertEqual(g["surviving_evidence_count"], 1)
+            self.assertEqual(g["parent_evidence_count"], 0)
+            self.assertEqual(g["defeated_evidence_count"], 1)
 
 
 class TestBuildPaper(unittest.TestCase):
@@ -627,6 +767,19 @@ class TestBuildViewer(unittest.TestCase):
             self.assertEqual(by_alias["@HAB-4.G"]["active_refuters"], ["@ATK-FTS"])
             self.assertEqual(by_alias["@HAB-1.G"]["neutralized_refuters"], ["@ATK-ASI", "@ATK-TECH"])
             self.assertEqual(by_alias["@HAB-1.G"]["evidence_count"], 2)
+            self.assertEqual(by_alias["@HAB-1.G"]["surviving_evidence_count"], 2)
+            self.assertEqual(by_alias["@HAB-1.G"]["parent_evidence_count"], 0)
+            self.assertEqual(by_alias["@HAB-1.G"]["defeated_evidence_count"], 0)
+            self.assertEqual(by_alias["@HAB-5.G"]["evidence_count"], 1)
+            self.assertEqual(by_alias["@HAB-5.G"]["surviving_evidence_count"], 0)
+            self.assertEqual(by_alias["@HAB-5.G"]["parent_evidence_count"], 1)
+            self.assertEqual(by_alias["@HAB-5.G"]["defeated_evidence_count"], 0)
+            self.assertEqual(by_alias["@FTS-G"]["evidence_count"], 1)
+            self.assertEqual(by_alias["@FTS-G"]["surviving_evidence_count"], 0)
+            self.assertEqual(by_alias["@FTS-G"]["defeated_evidence_count"], 1)
+            self.assertEqual(by_alias["@ALN-G"]["surviving_evidence_count"], 0)
+            self.assertEqual(by_alias["@ALN-G"]["defeated_evidence_count"], 1)
+            self.assertIn("evidence (S/T)", html)
 
     def test_input_and_json_only_mode(self) -> None:
         sample = {

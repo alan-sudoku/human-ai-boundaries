@@ -122,6 +122,25 @@ def evaluate_graph(data: dict[str, Any]) -> dict[str, Any]:
                     stack.append(nxt)
         return scope
 
+    def _collect_ev(member_id: str) -> set[str]:
+        return {
+            ev
+            for ev in supported_by.get(member_id, [])
+            if attrs.get(ev, {}).get("type") == "Evidence" and not _is_pruned(attrs, ev)
+        }
+
+    def _collect_subtree_ev(root_id: str, target_set: set[str], seen: set[str]) -> None:
+        stack = [root_id]
+        while stack:
+            cur = stack.pop()
+            if cur in seen or cur not in node_set or _is_pruned(attrs, cur):
+                continue
+            seen.add(cur)
+            target_set.update(_collect_ev(cur))
+            for nxt in attrs.get(cur, {}).get("children_ids") or []:
+                if nxt not in seen and nxt in node_set and not _is_pruned(attrs, nxt):
+                    stack.append(nxt)
+
     memo: dict[str, tuple[bool, str]] = {}
     visiting: set[str] = set()
 
@@ -275,15 +294,74 @@ def evaluate_graph(data: dict[str, Any]) -> dict[str, Any]:
                 for oq in probed_by.get(member, []):
                     if attrs.get(oq, {}).get("type") == "Sub-question" and not _is_pruned(attrs, oq):
                         oq_ids.add(oq)
-                for ev in supported_by.get(member, []):
-                    if attrs.get(ev, {}).get("type") == "Evidence" and not _is_pruned(attrs, ev):
-                        evidence_ids.add(ev)
+                evidence_ids.update(_collect_ev(member))
+
+            surviving_evidence_ids: set[str] = set()
+            parent_evidence_ids: set[str] = set()
+            defeated_evidence_ids: set[str] = set()
+
+            if not _is_pruned(attrs, n):
+                if parent_id and parent_id in node_set and not _is_pruned(attrs, parent_id):
+                    parent_evidence_ids.update(_collect_ev(parent_id))
+
+                if survives:
+                    surviving_evidence_ids.update(_collect_ev(n))
+                else:
+                    defeated_evidence_ids.update(_collect_ev(n))
+
+                seen_surviving: set[str] = {n}
+                seen_defeated: set[str] = {n}
+                if parent_id:
+                    seen_surviving.add(parent_id)
+                    seen_defeated.add(parent_id)
+
+                if not survives:
+                    for child in attrs.get(n, {}).get("children_ids") or []:
+                        _collect_subtree_ev(child, defeated_evidence_ids, seen_defeated)
+                else:
+                    stack_surv: list[tuple[str, bool]] = [
+                        (c, gate_role == "falsification")
+                        for c in (attrs.get(n, {}).get("children_ids") or [])
+                    ]
+                    while stack_surv:
+                        cur, parent_is_falsification = stack_surv.pop()
+                        if cur in seen_surviving or cur not in node_set or _is_pruned(attrs, cur):
+                            continue
+                        cur_info = attrs.get(cur, {})
+                        cur_survives = results.get(cur, (False, ""))[0]
+                        if (
+                            parent_is_falsification
+                            and cur_info.get("type") in ("Claim", "Gate")
+                            and _is_triggered(cur_info.get("metadata") or {})
+                        ):
+                            cur_survives = False
+                        if cur_survives:
+                            seen_surviving.add(cur)
+                            surviving_evidence_ids.update(_collect_ev(cur))
+                            cur_is_falsification = (
+                                cur_info.get("type") == "Gate"
+                                and (cur_info.get("metadata") or {}).get("gate_role", "support") == "falsification"
+                            )
+                            for nxt in cur_info.get("children_ids") or []:
+                                if nxt not in seen_surviving and nxt in node_set and not _is_pruned(attrs, nxt):
+                                    stack_surv.append((nxt, cur_is_falsification))
+                        else:
+                            _collect_subtree_ev(cur, defeated_evidence_ids, seen_defeated)
 
             scoped_oq_ids.update(oq_ids)
             active_refuters = sorted({primary_alias(r, attrs) for r in active_refuter_ids})
             neutralized_refuters = sorted({primary_alias(r, attrs) for r in neutralized_refuter_ids})
             open_oqs = sorted({primary_alias(o, attrs) for o in oq_ids})
             evidence_aliases = {primary_alias(e, attrs) for e in evidence_ids}
+            surviving_evidence_aliases = {primary_alias(e, attrs) for e in surviving_evidence_ids}
+            parent_evidence_aliases = (
+                {primary_alias(e, attrs) for e in parent_evidence_ids} - surviving_evidence_aliases
+            )
+            defeated_evidence_aliases = (
+                {primary_alias(e, attrs) for e in defeated_evidence_ids}
+                - surviving_evidence_aliases
+                - parent_evidence_aliases
+            )
             epistemic_state = _classify_epistemic_state(
                 survives, reason, gate_role, active_refuters, neutralized_refuters, open_oqs
             )
@@ -299,6 +377,9 @@ def evaluate_graph(data: dict[str, Any]) -> dict[str, Any]:
                 "neutralized_refuters": neutralized_refuters,
                 "open_oqs": open_oqs,
                 "evidence_count": len(evidence_aliases),
+                "surviving_evidence_count": len(surviving_evidence_aliases),
+                "parent_evidence_count": len(parent_evidence_aliases),
+                "defeated_evidence_count": len(defeated_evidence_aliases),
                 "reason": reason,
                 "parent": parent_alias,
                 "parent_survives": parent_survives,
@@ -346,7 +427,7 @@ def format_markdown(report: dict[str, Any]) -> str:
         f"# Gate Survivability Report ({report['total_nodes']} nodes, {report['total_edges']} edges)",
         "",
         "## Gates",
-        "| Gate | Type | Role | Parent | Gate Status | Epistemic State | Refuters (A/N) | OQs | EV | Parent Status | Reason |",
+        "| Gate | Type | Role | Parent | Gate Status | Epistemic State | Refuters (A/N) | OQs | EV (S/T) | Parent Status | Reason |",
         "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
     ]
     for g in report["gates"]:
@@ -354,7 +435,7 @@ def format_markdown(report: dict[str, Any]) -> str:
         epistemic = _format_epistemic_label(g)
         refuters_cell = f"{len(g['active_refuters'])}/{len(g['neutralized_refuters'])}"
         oq_cell = str(len(g["open_oqs"]))
-        ev_cell = str(g["evidence_count"])
+        ev_cell = f"{g['surviving_evidence_count']}/{g['evidence_count']}"
         if g["parent_survives"] is None:
             pstatus = "-"
         elif g["parent_survives"]:
@@ -364,6 +445,11 @@ def format_markdown(report: dict[str, Any]) -> str:
         lines.append(
             f"| `{g['gate']}` | `{g['qualifier']}` | `{g['role']}` | `{g['parent']}` | **{status}** | **{epistemic}** | {refuters_cell} | {oq_cell} | {ev_cell} | {pstatus} | {g['reason']} |"
         )
+
+    lines.extend([
+        "",
+        "_EV (S/T): surviving-branch / total scoped `@EV-*` nodes (excludes parent-level and defeated-branch EV from S; T retains full gate scope)._",
+    ])
 
     unscoped = report.get("unscoped_open_oqs") or []
     if unscoped:
