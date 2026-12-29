@@ -1,6 +1,6 @@
 # Symbol Registry
 
-Canonical workspace alias registry for `human-ai-boundaries`. All 94 aliases are ASCII-only and globally unique across `core/` and `attacks/`.
+Canonical workspace alias registry for `human-ai-boundaries`. All registered aliases are ASCII-only and globally unique across `core/` and `attacks/`.
 
 ## Namespace Conventions
 
