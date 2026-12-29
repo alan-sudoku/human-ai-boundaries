@@ -1,6 +1,6 @@
 # Symbol Registry
 
-Canonical workspace alias registry for `human-ai-boundaries`. All 93 aliases are ASCII-only and globally unique across `core/` and `attacks/`.
+Canonical workspace alias registry for `human-ai-boundaries`. All 94 aliases are ASCII-only and globally unique across `core/` and `attacks/`.
 
 ## Namespace Conventions
 
@@ -62,6 +62,7 @@ Canonical workspace alias registry for `human-ai-boundaries`. All 93 aliases are
 | `@HAB-5.G` | `core/05_operational_criteria.md` | `Gate [AND]` | Joint Criteria Gate |
 | `@HAB-5.A` | `core/05_operational_criteria.md` | `Claim [Conjecture]` | Source Orthogonality |
 | `@OQ-5.1` | `core/05_operational_criteria.md` | `Sub-question [Formal]` | Orthogonality Circularity |
+| `@OQ-5.6` | `core/05_operational_criteria.md` | `Sub-question [Empirical]` | Unmediated Activity Orthogonality |
 | `@HAB-5.B` | `core/05_operational_criteria.md` | `Claim [Conjecture]` | Floor And Auditor Parity |
 | `@OQ-5.2` | `core/05_operational_criteria.md` | `Sub-question [Design]` | Auditor Capture Threshold |
 | `@OQ-5.3` | `core/05_operational_criteria.md` | `Sub-question [Conceptual]` | Parity Bootstrapping |
