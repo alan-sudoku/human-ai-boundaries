@@ -219,8 +219,8 @@ class TestEvalGates(unittest.TestCase):
             check=True,
         )
         report = json.loads(proc.stdout)
-        self.assertEqual(report["total_nodes"], 93)
-        self.assertEqual(report["total_edges"], 106)
+        self.assertEqual(report["total_nodes"], 94)
+        self.assertEqual(report["total_edges"], 107)
 
         attacks = {a["attack"]: a for a in report["attacks"]}
         self.assertTrue(attacks["@ATK-FTS"]["active_threat"])
@@ -235,7 +235,7 @@ class TestEvalGates(unittest.TestCase):
     def test_format_markdown(self) -> None:
         data = json.loads(self._export_live_graph_json())
         md = eval_gates.format_markdown(eval_gates.evaluate_graph(data))
-        self.assertIn("# Gate Survivability Report (93 nodes, 106 edges)", md)
+        self.assertIn("# Gate Survivability Report (94 nodes, 107 edges)", md)
         self.assertIn("## Adversarial Counter-Models", md)
         self.assertIn("`@ATK-FTS`", md)
 
@@ -456,7 +456,7 @@ class TestEvalGates(unittest.TestCase):
         self.assertEqual(gates["@HAB-4.G"]["defeated_evidence_count"], 0)
 
         self.assertEqual(gates["@HAB-5.G"]["epistemic_state"], "UNCONTESTED")
-        self.assertEqual(gates["@HAB-5.G"]["open_oqs"], ["@OQ-5.1", "@OQ-5.2", "@OQ-5.3", "@OQ-5.4", "@OQ-5.5"])
+        self.assertEqual(gates["@HAB-5.G"]["open_oqs"], ["@OQ-5.1", "@OQ-5.2", "@OQ-5.3", "@OQ-5.4", "@OQ-5.5", "@OQ-5.6"])
         self.assertEqual(gates["@HAB-5.G"]["evidence_count"], 1)
         self.assertEqual(gates["@HAB-5.G"]["surviving_evidence_count"], 0)
         self.assertEqual(gates["@HAB-5.G"]["parent_evidence_count"], 1)
@@ -500,7 +500,7 @@ class TestEvalGates(unittest.TestCase):
         self.assertIn("| 4/4 |", md)
         self.assertIn("| 0/0 |", md)
         self.assertIn("**CONTESTED (4 open OQs)**", md)
-        self.assertIn("**UNCONTESTED (5 open OQs)**", md)
+        self.assertIn("**UNCONTESTED (6 open OQs)**", md)
         self.assertIn("**UNCONTESTED (2 open OQs)**", md)
         self.assertIn("**PROVISIONAL (1 open OQ)**", md)
         self.assertIn("**PROVISIONAL (2 open OQs)**", md)
@@ -719,7 +719,7 @@ class TestBuildViewer(unittest.TestCase):
                 text=True,
                 check=True,
             )
-            self.assertIn("93 nodes, 106 edges", proc.stdout)
+            self.assertIn("94 nodes, 107 edges", proc.stdout)
             self.assertTrue(out_path.exists())
 
             html = out_path.read_text(encoding="utf-8")
@@ -729,10 +729,10 @@ class TestBuildViewer(unittest.TestCase):
             self.assertNotIn("fetch(", html)
 
             payload = self._extract_embedded_json(html)
-            self.assertEqual(payload["summary"]["total_nodes"], 93)
-            self.assertEqual(payload["summary"]["total_edges"], 106)
-            self.assertEqual(len(payload["nodes"]), 93)
-            self.assertEqual(len(payload["edges"]), 106)
+            self.assertEqual(payload["summary"]["total_nodes"], 94)
+            self.assertEqual(payload["summary"]["total_edges"], 107)
+            self.assertEqual(len(payload["nodes"]), 94)
+            self.assertEqual(len(payload["edges"]), 107)
 
             by_alias = {n["alias"]: n for n in payload["nodes"]}
             self.assertIn("@ATK-FTS", by_alias)
