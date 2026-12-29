@@ -11,7 +11,7 @@ A modular, Git-native specification of operational human–AI boundaries structu
 - `config/symbol_registry.md` — Canonical workspace alias registry (`93` aliases: `@HAB-*`, `@EV-*`, `@OQ-*`, `@ATK-*`, `@REB-*`, `@<slug>-G`, `@<slug>-P*`).
 - `core/` — Six standalone core modules (`01`–`06`) covering physical primitives, the verifiable split, passive domestication, multi-AI coordination, operational criteria, and falsifiability hinges.
 - `attacks/` — Zero-touch adversarial counter-models (`rival_01`–`rival_03`, `atk_false_ts_illusion`) and a copy-paste `TEMPLATE.md`.
-- `appendices/` — Indexed open-questions catalog (`open_questions.md`), operational threat models (`threat_models.md`), and retraction log (`retraction_log.md`).
+- `appendices/` — Indexed open-questions catalog (`open_questions.md`), operational threat models (`threat_models.md`), retraction log (`retraction_log.md`), and scope/assumptions (`scope_and_assumptions.md`).
 - `tools/` — Vendored standalone `proseDAG` runner (`prosedag_cli.py`, MIT license in `LICENSE.prosedag`), gate survivability evaluator (`eval_gates.py`), and linear paper builder (`build_paper.py`).
 
 ## Local Validation & Tooling
