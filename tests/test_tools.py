@@ -17,6 +17,25 @@ sys.path.insert(0, str(TOOLS_DIR))
 import eval_gates  # noqa: E402
 
 
+def _export_live_graph_json() -> str:
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(TOOLS_DIR / "prosedag_cli.py"),
+            str(REPO_ROOT),
+            "--config",
+            str(REPO_ROOT / "config" / "graph_config.json"),
+            "export",
+            "--format",
+            "json",
+        ],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return proc.stdout
+
+
 class TestEvalGates(unittest.TestCase):
     def test_primary_alias_prefers_first_alias(self) -> None:
         attrs = {
@@ -184,22 +203,7 @@ class TestEvalGates(unittest.TestCase):
         self.assertNotIn("Traceback", proc_bad_json.stderr)
 
     def _export_live_graph_json(self) -> str:
-        proc = subprocess.run(
-            [
-                sys.executable,
-                str(TOOLS_DIR / "prosedag_cli.py"),
-                str(REPO_ROOT),
-                "--config",
-                str(REPO_ROOT / "config" / "graph_config.json"),
-                "export",
-                "--format",
-                "json",
-            ],
-            capture_output=True,
-            text=True,
-            check=True,
-        )
-        return proc.stdout
+        return _export_live_graph_json()
 
     def test_live_export_invariants_and_cli_json(self) -> None:
         exported = self._export_live_graph_json()
@@ -219,8 +223,12 @@ class TestEvalGates(unittest.TestCase):
             check=True,
         )
         report = json.loads(proc.stdout)
-        self.assertEqual(report["total_nodes"], 94)
-        self.assertEqual(report["total_edges"], 107)
+        expected_nodes = len(raw_graph["nodes"])
+        expected_edges = len(raw_graph["edges"])
+        self.assertGreater(expected_nodes, 0)
+        self.assertGreater(expected_edges, 0)
+        self.assertEqual(report["total_nodes"], expected_nodes)
+        self.assertEqual(report["total_edges"], expected_edges)
 
         attacks = {a["attack"]: a for a in report["attacks"]}
         self.assertTrue(attacks["@ATK-FTS"]["active_threat"])
@@ -235,7 +243,8 @@ class TestEvalGates(unittest.TestCase):
     def test_format_markdown(self) -> None:
         data = json.loads(self._export_live_graph_json())
         md = eval_gates.format_markdown(eval_gates.evaluate_graph(data))
-        self.assertIn("# Gate Survivability Report (94 nodes, 107 edges)", md)
+        expected_header = f"# Gate Survivability Report ({len(data['nodes'])} nodes, {len(data['edges'])} edges)"
+        self.assertIn(expected_header, md)
         self.assertIn("## Adversarial Counter-Models", md)
         self.assertIn("`@ATK-FTS`", md)
 
@@ -628,7 +637,8 @@ class TestBuildPaper(unittest.TestCase):
                 text=True,
                 check=True,
             )
-            self.assertIn("6 modules", proc.stdout)
+            expected_core_modules = len(list((REPO_ROOT / "core").glob("*.md")))
+            self.assertIn(f"{expected_core_modules} modules", proc.stdout)
             self.assertTrue(out_path.exists())
             content = out_path.read_text(encoding="utf-8")
             self.assertTrue(content.startswith("# Human–AI Boundaries"))
@@ -710,6 +720,13 @@ class TestBuildViewer(unittest.TestCase):
         return json.loads(html[start:end])
 
     def test_live_build_from_outside_repo_root(self) -> None:
+        live_graph = json.loads(_export_live_graph_json())
+        expected_nodes = len(live_graph["nodes"])
+        expected_edges = len(live_graph["edges"])
+        expected_core_modules = len(list((REPO_ROOT / "core").glob("*.md")))
+        expected_attack_modules = len(
+            [f for f in (REPO_ROOT / "attacks").glob("*.md") if f.name != "TEMPLATE.md"]
+        )
         with tempfile.TemporaryDirectory() as tmpdir:
             out_path = pathlib.Path(tmpdir) / "nested" / "graph.html"
             proc = subprocess.run(
@@ -719,7 +736,7 @@ class TestBuildViewer(unittest.TestCase):
                 text=True,
                 check=True,
             )
-            self.assertIn("94 nodes, 107 edges", proc.stdout)
+            self.assertIn(f"{expected_nodes} nodes, {expected_edges} edges", proc.stdout)
             self.assertTrue(out_path.exists())
 
             html = out_path.read_text(encoding="utf-8")
@@ -729,10 +746,10 @@ class TestBuildViewer(unittest.TestCase):
             self.assertNotIn("fetch(", html)
 
             payload = self._extract_embedded_json(html)
-            self.assertEqual(payload["summary"]["total_nodes"], 94)
-            self.assertEqual(payload["summary"]["total_edges"], 107)
-            self.assertEqual(len(payload["nodes"]), 94)
-            self.assertEqual(len(payload["edges"]), 107)
+            self.assertEqual(payload["summary"]["total_nodes"], expected_nodes)
+            self.assertEqual(payload["summary"]["total_edges"], expected_edges)
+            self.assertEqual(len(payload["nodes"]), expected_nodes)
+            self.assertEqual(len(payload["edges"]), expected_edges)
 
             by_alias = {n["alias"]: n for n in payload["nodes"]}
             self.assertIn("@ATK-FTS", by_alias)
@@ -750,8 +767,8 @@ class TestBuildViewer(unittest.TestCase):
             self.assertIn("@HAB-4.G", payload["alias_to_id"])
 
             # Relative module normalization (no absolute local paths; core/attacks separated)
-            self.assertEqual(len(payload["summary"]["core_modules"]), 6)
-            self.assertEqual(len(payload["summary"]["attack_modules"]), 4)
+            self.assertEqual(len(payload["summary"]["core_modules"]), expected_core_modules)
+            self.assertEqual(len(payload["summary"]["attack_modules"]), expected_attack_modules)
             self.assertEqual(payload["summary"]["other_modules"], [])
             self.assertEqual(payload["summary"]["unscoped_open_oqs"], ["@OQ-3.2", "@OQ-3.4"])
             for n in payload["nodes"]:

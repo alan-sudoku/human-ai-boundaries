@@ -8,11 +8,11 @@ A modular, Git-native specification of operational human–AI boundaries structu
 
 - `AGENTS.md` — Onboarding guide and structural invariants for AI sessions inspecting or editing the graph.
 - `config/graph_config.json` — Active `proseDAG` ontology (node types, qualifiers, relations, `status`/`triggered`/`gate_role` metadata, containment defaults).
-- `config/symbol_registry.md` — Canonical workspace alias registry (`94` aliases: `@HAB-*`, `@EV-*`, `@OQ-*`, `@ATK-*`, `@REB-*`, `@<slug>-G`, `@<slug>-P*`).
+- `config/symbol_registry.md` — Canonical workspace alias registry (`@HAB-*`, `@EV-*`, `@OQ-*`, `@ATK-*`, `@REB-*`, `@<slug>-G`, `@<slug>-P*`).
 - `core/` — Six standalone core modules (`01`–`06`) covering physical primitives, the verifiable split, passive domestication, multi-AI coordination, operational criteria, and falsifiability hinges.
 - `attacks/` — Zero-touch adversarial counter-models (`rival_01`–`rival_03`, `atk_false_ts_illusion`) and a copy-paste `TEMPLATE.md`.
 - `appendices/` — Indexed open-questions catalog (`open_questions.md`), operational threat models (`threat_models.md`), retraction log (`retraction_log.md`), and scope/assumptions (`scope_and_assumptions.md`).
-- `tools/` — Vendored standalone `proseDAG` runner (`prosedag_cli.py`, MIT license in `LICENSE.prosedag`), gate survivability evaluator (`eval_gates.py`), and linear paper builder (`build_paper.py`).
+- `tools/` — Vendored standalone `proseDAG` runner (`prosedag_cli.py`, MIT license in `LICENSE.prosedag`), gate survivability evaluator (`eval_gates.py`), linear paper builder (`build_paper.py`), and offline interactive graph viewer builder (`build_viewer.py`).
 
 ## Local Validation & Tooling
 
@@ -43,10 +43,11 @@ mkdir -p dist && python3 tools/prosedag_cli.py . --config config/graph_config.js
 python3 tools/eval_gates.py --input dist/graph.json
 ```
 
-Build a clean linear Markdown paper from `core/01..06` (stripping `proseDAG` syntax):
+Build a clean linear Markdown paper from `core/01..06` (stripping `proseDAG` syntax) or a self-contained offline interactive HTML graph viewer:
 
 ```bash
 python3 tools/build_paper.py --out dist/human_ai_boundaries_paper.md
+python3 tools/build_viewer.py --out dist/graph_viewer.html
 ```
 
 ## Contributing an Attack
