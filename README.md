@@ -16,7 +16,7 @@ A modular, Git-native specification of operational human–AI boundaries structu
 
 ## Local Validation & Tooling
 
-No `proseDAG` installation is required—the standalone runner is vendored directly at `tools/prosedag_cli.py` (if `markdown_it` is missing on a bare Python environment, run `pip install markdown-it-py`).
+No `proseDAG` installation is required—the standalone runner is vendored directly at `tools/prosedag_cli.py` (if the `markdown-it-py` package—imported as `markdown_it`—is missing on a bare Python environment, run `pip install markdown-it-py`).
 
 Run structural and lint checks across the full repository:
 

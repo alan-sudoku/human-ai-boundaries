@@ -23,7 +23,7 @@ Quick reference for AI sessions inspecting, querying, or editing this `proseDAG`
 
 ## Validation & Query Commands
 
-No `proseDAG` installation is required (`tools/prosedag_cli.py` is vendored; only `markdown-it-py` is needed if not already present). Derived artifacts under `dist/` are not tracked in Git—export JSON on demand whenever you need a machine-readable graph snapshot:
+No `proseDAG` installation is required (`tools/prosedag_cli.py` is vendored; only the `markdown-it-py` package (imported as `markdown_it`) is needed if not already present). Derived artifacts under `dist/` are not tracked in Git—export JSON on demand whenever you need a machine-readable graph snapshot:
 
 ```bash
 python3 tools/prosedag_cli.py . --config config/graph_config.json check --strict-metadata --strict-qualifiers --json

@@ -211,7 +211,7 @@ class TestEvalGates(unittest.TestCase):
         edge_map = {(src, dst): rel for src, dst, rel in raw_graph["edges"]}
         self.assertEqual(edge_map[("@attack:false-self-sufficiency", "@gate:illusion-mechanisms")], "depends_on")
         self.assertEqual(
-            edge_map[("@rebuttal:committee-variance-deficit", "@evidence:correlated-expert-errors")],
+            edge_map[("@rebuttal:panel-variance-deficit", "@evidence:correlated-expert-errors")],
             "supported_by",
         )
 
