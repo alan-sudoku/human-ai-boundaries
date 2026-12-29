@@ -2,7 +2,7 @@
 
 This module specifies a standalone counter-model attacking the boundary constraints in `@HAB-1.0`. It tests if clean-energy abundance, industrial automation, and market price signals can decouple resource ceilings without imposing structural human-AI governance limits.
 
-**Attack (Techno Abundance) [@ATK-TECH]:** Rapid deployment of cheap clean energy, fusion power, synthetic materials, and robotic automation eliminates industrial and resource ceilings without requiring explicit bilateral constraints on frontier AI expansion.
+**Attack (Techno Abundance) [@ATK-TECH]:** Rapid deployment of cheap clean energy, fusion power, synthetic materials, and robotic automation removes industrial and resource ceilings. Frontier AI expansion then needs no explicit bilateral constraints.
 > [meta: status] active
 > [edge: refutes] -> @HAB-1.0
 
@@ -18,14 +18,14 @@ This module specifies a standalone counter-model attacking the boundary constrai
   - **Claim [Conjecture] (Price Signal Control) [@TECH-P2]:** Resource markets, energy pricing, and standard sector regulation automatically steer competing AI operators toward sustainable efficiency levels as scarcity raises marginal costs.
     > [meta: status] active
 
-    - **Sub-question [Empirical] (Rebound Elasticity) [@OQ-TECH-1]:** Across frontier compute clusters, what fraction of energy-efficiency gains per unit of intelligence is immediately absorbed by higher total training and inference volume rather than yielding net resource reductions?
+    - **Sub-question [Empirical] (Rebound Elasticity) [@OQ-TECH-1]:** Across frontier compute clusters, what fraction of energy-efficiency gains per unit of intelligence goes directly to higher total training and inference volume instead of net resource reductions?
       > [meta: status] active
 
 ## Structural Rebuttals
 
-**Rebuttal (Deployment Time Gap) [@REB-TECH-1]:** Techno-abundance suffers from a severe timeline mismatch. Commercial fusion, continental grid upgrades, and closed-loop automated manufacturing operate on multi-decade capital cycles, but frontier compute demand scales on 12- to 24-month hardware refresh cycles. Even where long-run substitution is physically feasible, near-term industrial bottlenecks bite long before post-scarcity energy supply comes online, and falling unit costs frequently trigger rebound demand rather than net relief. [-> @TECH-P1 (refutes)]
+**Rebuttal (Deployment Time Gap) [@REB-TECH-1]:** Techno-abundance suffers from a severe timeline mismatch. Commercial fusion, continental grid upgrades, and closed-loop automated manufacturing operate on multi-decade capital cycles, but frontier compute demand scales on 12- to 24-month hardware refresh cycles. Even where long-run substitution is physically feasible, near-term industrial bottlenecks bite long before post-scarcity energy supply comes online. Lower unit costs also trigger rebound demand instead of net relief. [-> @TECH-P1 (refutes)]
 > [meta: status] active
 
-**Rebuttal (Race Overshoot Loop) [@REB-TECH-2]:** Price signals alone cannot stabilize multi-actor competition under strategic pressure. When rival labs or states treat temporary compute advantage as decisive, each actor accepts higher marginal energy and capital costs rather than conceding market or security share. This reproduces the competitive overshoot dynamics formalized in `@HAB-4.0`, where local optimization drives collective drawdown faster than voluntary regulation or price mechanisms can correct. [-> @TECH-P2 (refutes)]
+**Rebuttal (Race Overshoot Loop) [@REB-TECH-2]:** Price signals alone cannot stabilize multi-actor competition under strategic pressure. Rival labs or states that treat temporary compute advantage as decisive accept higher marginal energy and capital costs instead of conceding market or security share. This reproduces the competitive overshoot dynamics in `@HAB-4.0`. Local optimization then drives collective drawdown faster than voluntary regulation or price mechanisms can correct. [-> @TECH-P2 (refutes)]
 > [meta: status] active
 > [edge: depends_on] -> @HAB-4.0
