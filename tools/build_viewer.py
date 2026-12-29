@@ -236,6 +236,9 @@ def enrich_graph(
             node_obj["neutralized_refuters"] = g["neutralized_refuters"]
             node_obj["open_oqs"] = g["open_oqs"]
             node_obj["evidence_count"] = g["evidence_count"]
+            node_obj["surviving_evidence_count"] = g["surviving_evidence_count"]
+            node_obj["parent_evidence_count"] = g["parent_evidence_count"]
+            node_obj["defeated_evidence_count"] = g["defeated_evidence_count"]
             node_obj["reason"] = g["reason"]
             node_obj["parent_alias"] = g["parent"]
             node_obj["parent_survives"] = g["parent_survives"]
@@ -1365,7 +1368,7 @@ def render_html(graph_payload: dict[str, Any]) -> str:
 
     // Gate metrics
     if (n.type === "Gate") {
-      const gBox = addSection("Gate Metrics (Issue #24)");
+      const gBox = addSection("Gate Metrics");
       addKv(gBox, "epistemic_state", String(n.epistemic_state || "—"));
       addKv(gBox, "survives", String(n.survives));
       addKv(gBox, "role", String(n.gate_role || "support"));
@@ -1373,7 +1376,14 @@ def render_html(graph_payload: dict[str, Any]) -> str:
       addKv(gBox, "active_refuters", (n.active_refuters || []).join(", ") || "none");
       addKv(gBox, "neutralized_refuters", (n.neutralized_refuters || []).join(", ") || "none");
       addKv(gBox, "open_oqs", (n.open_oqs || []).join(", ") || "none");
-      addKv(gBox, "evidence_count", String(n.evidence_count ?? 0));
+      const evSurv = n.surviving_evidence_count ?? 0;
+      const evTotal = n.evidence_count ?? 0;
+      const evParent = n.parent_evidence_count ?? 0;
+      const evDefeated = n.defeated_evidence_count ?? 0;
+      addKv(gBox, "evidence (S/T)", evSurv + " / " + evTotal);
+      if (evParent > 0 || evDefeated > 0) {
+        addKv(gBox, "evidence_breakdown", "parent: " + evParent + ", defeated: " + evDefeated);
+      }
       addKv(
         gBox,
         "parent",
