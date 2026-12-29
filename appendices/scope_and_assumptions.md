@@ -1,6 +1,6 @@
 # Appendix D: Scope Boundaries & Background Assumptions
 
-This appendix collects the repository-wide validity envelope, operational scope boundaries, and explicit exclusions for `human-ai-boundaries` (`v0.1.0`) in one non-graph document, complementing `appendices/retraction_log.md` (Appendix C). Every pointer uses non-edge `[ref: @ALIAS]` syntax so this file remains in `files_without_nodes` with zero causal edges and zero node declarations.
+This appendix collects the repository-wide validity envelope, operational scope boundaries, and explicit exclusions for `human-ai-boundaries` (`v0.2.0`) in one non-graph document, complementing `appendices/retraction_log.md` (Appendix C). Every pointer uses non-edge `[ref: @ALIAS]` syntax so this file remains in `files_without_nodes` with zero causal edges and zero node declarations.
 
 > **Non-exhaustive by design:** Enumerating key validity boundaries here is intentionally **non-exhaustive**. It documents the primary assumptions and exclusions governing `core/` without introducing a finite list of `Assumption` nodes that could imply false completeness (Issue `#26`, deferred).
 >

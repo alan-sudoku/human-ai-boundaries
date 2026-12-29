@@ -1,6 +1,6 @@
 # Human–AI Boundaries
 
-> **Status: `v0.1.0`** — Initial standalone specification release. Core modules, operational criteria, and falsifiability hinges are frozen for `v0.1.0`; open empirical questions (`appendices/open_questions.md`) and active counter-model `@ATK-FTS` remain open for investigation.
+> **Status: `v0.2.0`** — Standalone specification release with open-world epistemic gate evaluation, surviving-branch EV breakdown, offline interactive graph viewer, and Appendices C–D (`retraction_log.md`, `scope_and_assumptions.md`). Open empirical questions (`appendices/open_questions.md`) and active counter-model `@ATK-FTS` remain open for investigation.
 
 A modular, Git-native specification of operational human–AI boundaries structured as a [proseDAG](https://github.com/prosedag/prosedag) dependency graph.
 
